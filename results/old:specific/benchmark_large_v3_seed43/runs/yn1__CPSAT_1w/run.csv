@@ -1,0 +1,2 @@
+instance,method,reference,initial,incumbent,primal_gap,bound,status,runtime,feasible,incumbents_checked,incumbents_infeasible,peak_rss_mb,threads,time_last_improvement,num_workers,cpsat_status,final_bound,build_time,makespan_julia,n_solutions
+yn1,CPSAT_1w,884,1005,892,0.00904977375565611,764,FEASIBLE,1200.02435887558,true,1,0,314.6,1,581.9569558755799,1,FEASIBLE,764,0.004788875579833984,892,101

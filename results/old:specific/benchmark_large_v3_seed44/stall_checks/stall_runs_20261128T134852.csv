@@ -1,0 +1,2 @@
+instance,method,stalled,runtime,start,end,total_lost_s,sleep_overlap_s,reasons
+ta21,PolicyC_Dynamic_v3,False,528.2,2026-11-28 13:40:00,2026-11-28 13:48:48,0.0,0.0,

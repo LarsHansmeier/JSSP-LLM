@@ -1,0 +1,664 @@
+iteration,type,candidate,k,budget,n_released,n_critical,n_blocks,n_free_y,n_tabu,n_border_ops,bb_candidate_index,improved
+1,BB,borders from block 1 (of 8),35,1043,40,40,8,1034,0,27,,true
+2,M,machine 8,123,3593,244,48,7,3590,0,,,true
+3,BB,borders from block 1 (of 13),57,1679,64,64,13,1673,0,44,,true
+4,TW,window 192 (r = 703),93,2702,101,6,3,2701,0,,,true
+5,BB,borders from block 1 (of 3),97,2817,117,39,3,2812,0,12,,true
+6,J,job 6,100,2920,109,8,3,2916,0,,,true
+7,BB,borders from block 1 (of 5),135,3923,165,36,5,3913,0,18,,true
+8,M,machine 9,106,3087,211,35,3,3074,0,,,true
+9,BB,borders from block 1 (of 5),34,1002,37,37,5,974,0,19,,true
+10,TW,window 198 (r = 709),23,691,24,2,5,689,0,,,false
+11,BB,borders from block 1 (of 5),34,989,39,38,5,970,1,18,,true
+12,J,job 6,57,1655,59,4,8,1653,0,,,false
+13,BB,borders from block 1 (of 8),89,2597,103,52,8,2570,1,29,,true
+14,M,machine 9,126,3669,247,35,4,3662,0,,,true
+15,BB,borders from block 1 (of 8),31,908,33,33,8,888,0,30,,true
+16,TW,window 49 (r = 148),125,3647,142,7,3,3635,0,,,false
+17,BB,borders from block 1 (of 3),32,956,42,38,3,947,1,10,,true
+18,J,job 6,61,1769,63,12,12,1758,0,,,false
+19,BB,borders from block 1 (of 12),15,454,16,16,12,440,1,16,,false
+20,M,machine 9,99,2876,191,58,12,2874,2,,,false
+21,BB,borders from block 1 (of 12),132,3847,157,77,12,3835,3,44,,false
+22,TW,window 25 (r = 44),29,866,30,4,12,850,4,,,false
+23,BB,borders from block 1 (of 12),42,1246,46,46,12,1245,5,44,,false
+24,J,job 6,108,3148,118,13,12,3132,6,,,true
+25,BB,borders from block 1 (of 16),24,711,26,26,16,709,0,26,,true
+26,M,machine 20,33,969,63,20,7,954,0,,,true
+27,BB,borders from block 1 (of 4),92,2681,105,34,4,2666,0,16,,true
+28,TW,window 53 (r = 150),31,922,32,3,5,913,0,,,false
+29,BB,borders from block 1 (of 5),105,3046,124,34,5,3031,1,18,,false
+30,J,job 10,31,907,31,0,5,888,2,,,false
+31,BB,borders from block 1 (of 5),122,3544,146,34,5,3533,3,18,,false
+32,M,machine 9,104,3025,203,34,5,3024,4,,,false
+33,BB,borders from block 1 (of 5),33,973,39,34,5,967,5,18,,false
+34,TW,window 52 (r = 150),109,3176,121,6,5,3153,6,,,false
+35,BB,borders from block 1 (of 5),89,2586,104,34,5,2586,7,18,,false
+36,J,job 10,109,3175,119,8,5,3156,8,,,true
+37,BB,borders from block 1 (of 9),106,3083,125,52,9,3067,0,31,,true
+38,M,machine 9,37,1085,68,34,15,1074,0,,,false
+39,BB,borders from block 1 (of 15),116,3365,141,75,15,3358,1,43,,true
+40,TW,window 172 (r = 595),49,1424,50,5,8,1406,0,,,false
+41,BB,borders from block 1 (of 8),81,2372,94,42,8,2360,1,23,,true
+42,J,job 13,72,2100,76,4,8,2096,0,,,true
+43,BB,borders from block 1 (of 8),25,748,27,27,8,729,0,25,,true
+44,M,machine 9,134,3907,265,35,5,3905,0,,,true
+45,BB,borders from block 1 (of 13),103,2990,123,69,13,2977,0,41,,true
+46,TW,window 207 (r = 713),33,985,34,3,4,968,0,,,false
+47,BB,borders from block 1 (of 4),39,1145,45,34,4,1139,1,16,,true
+48,J,job 11,75,2202,80,9,7,2200,0,,,false
+49,BB,borders from block 1 (of 7),114,3322,136,52,7,3322,1,24,,false
+50,M,machine 9,56,1652,106,32,4,1649,2,,,false
+51,BB,borders from block 1 (of 4),35,1025,42,39,4,1011,3,15,,false
+52,TW,window 499 (r = 1711),30,895,31,5,7,879,4,,,false
+53,BB,borders from block 1 (of 7),26,777,28,28,7,751,5,24,,false
+54,J,job 11,77,2251,82,11,7,2250,6,,,false
+55,BB,borders from block 1 (of 7),104,3027,123,52,7,3010,7,24,,false
+56,M,machine 9,114,3328,222,39,4,3327,8,,,true
+57,BB,borders from block 1 (of 13),57,1667,64,64,13,1663,0,44,,true
+58,TW,window 242 (r = 831),15,452,15,3,9,432,0,,,false
+59,BB,borders from block 1 (of 9),13,383,14,14,9,379,1,14,,false
+60,J,job 20,22,658,22,2,9,636,2,,,false
+61,BB,borders from block 1 (of 9),83,2417,95,48,9,2407,3,30,,false
+62,M,machine 20,47,1386,92,31,9,1362,4,,,false
+63,BB,borders from block 1 (of 9),99,2881,116,48,9,2874,5,30,,false
+64,TW,window 49 (r = 150),19,562,19,4,9,546,6,,,false
+65,BB,borders from block 1 (of 9),52,1527,60,48,9,1526,7,30,,false
+66,J,job 20,96,2790,103,6,9,2772,8,,,true
+67,BB,borders from block 1 (of 9),129,3747,153,53,9,3743,0,30,,true
+68,M,machine 9,23,691,40,22,5,680,0,,,false
+69,BB,borders from block 1 (of 5),121,3528,147,37,5,3522,1,17,,true
+70,TW,window 306 (r = 1072),73,2132,77,9,5,2106,0,,,false
+71,BB,borders from block 1 (of 5),51,1500,60,43,5,1490,1,16,,false
+72,J,job 10,93,2697,99,4,5,2675,2,,,false
+73,BB,borders from block 1 (of 5),110,3193,130,43,5,3182,3,16,,false
+74,M,machine 9,25,734,43,29,5,734,4,,,false
+75,BB,borders from block 1 (of 5),30,887,34,34,5,874,5,16,,false
+76,TW,window 310 (r = 1105),127,3687,144,16,5,3687,6,,,true
+77,BB,borders from block 1 (of 19),134,3914,162,107,19,3902,0,59,,true
+78,J,job 10,99,2899,108,3,7,2892,0,,,false
+79,BB,borders from block 1 (of 7),65,1901,71,37,7,1888,1,22,,true
+80,M,machine 9,30,898,60,19,11,870,0,,,false
+81,BB,borders from block 1 (of 11),130,3779,158,62,11,3764,1,37,,false
+82,TW,window 564 (r = 1890),37,1080,38,9,11,1071,2,,,false
+83,BB,borders from block 1 (of 11),108,3160,128,62,11,3149,3,37,,false
+84,J,job 10,48,1403,49,1,11,1383,4,,,false
+85,BB,borders from block 1 (of 11),11,341,12,12,11,330,5,12,,false
+86,M,machine 9,58,1703,110,36,11,1695,6,,,false
+87,BB,borders from block 1 (of 11),104,3038,123,62,11,3032,7,37,,false
+88,TW,window 241 (r = 809),9,269,9,3,11,260,8,,,false
+89,BB,borders from block 1 (of 11),55,1598,61,61,11,1579,9,37,,false
+90,J,job 10,53,1563,55,1,11,1545,10,,,false
+91,BB,borders from block 1 (of 11),98,2855,115,62,11,2835,11,37,,false
+92,M,machine 9,72,2100,137,44,11,2097,12,,,true
+93,BB,borders from block 1 (of 4),15,454,16,16,4,439,0,15,,false
+94,TW,window 1 (r = 0),84,2453,90,5,4,2432,1,,,false
+95,BB,borders from block 1 (of 4),33,978,40,38,4,964,2,15,,false
+96,J,job 10,114,3311,125,9,4,3295,3,,,false
+97,BB,borders from block 1 (of 4),38,1108,45,38,4,1095,4,15,,false
+98,M,machine 9,133,3861,259,38,4,3860,5,,,true
+99,BB,borders from block 1 (of 5),19,560,20,20,5,543,0,17,,false
+100,TW,window 228 (r = 783),32,932,32,3,5,905,1,,,false
+101,BB,borders from block 1 (of 5),70,2056,83,40,5,2048,2,17,,false
+102,J,job 16,124,3609,138,8,5,3594,3,,,false
+103,BB,borders from block 1 (of 5),51,1507,62,40,5,1485,4,17,,false
+104,M,machine 9,69,2017,131,37,5,2004,5,,,false
+105,BB,borders from block 1 (of 5),112,3273,135,40,5,3261,6,17,,false
+106,TW,window 502 (r = 1687),93,2705,101,11,5,2701,7,,,false
+107,BB,borders from block 1 (of 5),132,3853,166,40,5,3834,8,17,,false
+108,J,job 16,75,2194,79,5,5,2174,9,,,false
+109,BB,borders from block 1 (of 5),94,2748,119,40,5,2746,10,17,,false
+110,M,machine 9,19,563,34,21,5,545,11,,,false
+111,BB,borders from block 1 (of 5),111,3231,138,40,5,3210,12,17,,false
+112,TW,window 75 (r = 234),11,332,11,2,5,317,13,,,false
+113,BB,borders from block 1 (of 5),134,3911,168,40,5,3897,14,17,,false
+114,J,job 16,9,277,9,1,5,261,15,,,false
+115,BB,borders from block 1 (of 5),90,2633,113,40,5,2631,16,17,,false
+116,M,machine 9,82,2380,158,37,5,2379,17,,,false
+117,BB,borders from block 1 (of 5),26,776,29,29,5,763,18,17,,false
+118,TW,window 141 (r = 458),127,3685,142,8,5,3669,19,,,false
+119,BB,borders from block 1 (of 5),131,3806,164,40,5,3795,20,17,,false
+120,J,job 16,15,445,15,1,5,435,21,,,false
+121,BB,borders from block 1 (of 5),11,342,12,12,5,329,22,11,,false
+122,M,machine 9,95,2765,185,39,5,2745,23,,,false
+123,BB,borders from block 1 (of 5),35,1038,42,40,5,1026,24,17,,false
+124,TW,window 139 (r = 444),129,3749,145,8,5,3738,25,,,false
+125,BB,borders from block 1 (of 5),29,843,32,32,5,823,26,17,,false
+126,J,job 16,86,2498,91,5,5,2475,27,,,false
+127,BB,borders from block 1 (of 5),48,1416,58,40,5,1398,28,17,,false
+128,M,machine 9,106,3088,211,40,5,3074,29,,,false
+129,BB,borders from block 1 (of 5),81,2351,98,40,5,2330,30,17,,false
+130,TW,window 4 (r = 0),82,2395,88,5,5,2382,31,,,false
+131,BB,borders from block 1 (of 5),20,591,21,21,5,568,32,17,,false
+132,J,job 16,22,661,22,1,5,636,33,,,false
+133,BB,borders from block 1 (of 5),32,953,38,38,5,942,34,17,,false
+134,M,machine 9,135,3938,270,40,5,3915,35,,,false
+135,BB,borders from block 1 (of 5),68,1989,80,40,5,1968,36,17,,false
+136,TW,window 46 (r = 142),40,1171,41,3,5,1162,37,,,false
+137,J,job 16,18,550,18,1,5,522,38,,,false
+138,J,job 16,36,1046,36,1,5,1028,39,,,false
+139,BB,borders from block 1 (of 5),14,414,15,15,5,410,40,13,,false
+140,M,machine 9,35,1017,65,29,5,1005,41,,,false
+141,BB,borders from block 1 (of 5),133,3869,167,40,5,3869,42,17,,false
+142,TW,window 168 (r = 548),100,2921,110,7,5,2913,43,,,false
+143,BB,borders from block 1 (of 5),57,1680,69,40,5,1676,44,17,,false
+144,J,job 16,69,2010,72,5,5,1992,45,,,false
+145,BB,borders from block 1 (of 5),37,1084,44,40,5,1081,46,17,,false
+146,M,machine 9,80,2333,155,37,5,2310,47,,,false
+147,BB,borders from block 1 (of 5),65,1892,77,40,5,1888,48,17,,false
+148,TW,window 477 (r = 1600),118,3432,131,18,5,3425,49,,,true
+149,BB,borders from block 1 (of 9),80,2333,94,59,9,2333,0,30,,false
+150,J,job 10,135,3936,153,11,9,3926,1,,,true
+151,BB,borders from block 1 (of 5),17,511,18,18,5,496,0,17,,false
+152,M,machine 9,18,548,34,21,5,545,1,,,false
+153,BB,borders from block 1 (of 5),34,1012,41,39,5,1002,2,17,,false
+154,TW,window 244 (r = 818),52,1534,54,4,5,1509,3,,,false
+155,BB,borders from block 1 (of 5),88,2562,112,39,5,2557,4,17,,true
+156,J,job 10,136,3946,153,13,6,3926,0,,,false
+157,BB,borders from block 1 (of 6),64,1860,81,50,6,1847,1,20,,true
+158,M,machine 8,56,1647,105,32,5,1635,0,,,false
+159,BB,borders from block 1 (of 5),27,789,31,31,5,780,1,17,,false
+160,TW,window 199 (r = 654),99,2881,108,7,5,2864,2,,,true
+161,BB,borders from block 1 (of 5),35,1027,41,33,5,1010,0,17,,false
+162,J,job 10,25,742,25,1,5,720,1,,,false
+163,BB,borders from block 1 (of 5),53,1555,69,33,5,1555,2,17,,true
+164,M,machine 9,77,2250,152,31,2,2232,0,,,false
+165,BB,borders from block 1 (of 2),96,2796,118,34,2,2786,1,8,,false
+166,TW,window 466 (r = 1569),26,759,26,2,2,740,2,,,false
+167,BB,borders from block 1 (of 2),104,3025,127,34,2,3020,3,8,,false
+168,J,job 10,20,597,20,1,2,580,4,,,false
+169,BB,borders from block 1 (of 2),101,2956,122,34,2,2940,5,8,,false
+170,M,machine 9,125,3629,245,34,2,3615,6,,,false
+171,BB,borders from block 1 (of 2),116,3371,141,34,2,3362,7,8,,false
+172,TW,window 206 (r = 663),112,3259,124,8,2,3237,8,,,false
+173,BB,borders from block 1 (of 2),41,1207,48,34,2,1193,9,8,,false
+174,J,job 10,94,2727,101,3,2,2724,10,,,false
+175,BB,borders from block 1 (of 2),36,1049,42,34,2,1026,11,8,,false
+176,M,machine 9,132,3845,257,34,2,3837,12,,,false
+177,BB,borders from block 1 (of 2),26,760,31,31,2,749,13,8,,false
+178,TW,window 236 (r = 803),56,1651,59,5,2,1638,14,,,false
+179,BB,borders from block 1 (of 2),73,2118,85,34,2,2117,15,8,,false
+180,J,job 10,35,1027,35,1,2,1000,16,,,false
+181,M,machine 9,26,767,45,28,2,765,17,,,false
+182,M,machine 9,19,551,34,20,2,545,18,,,false
+183,BB,borders from block 1 (of 2),91,2651,108,34,2,2650,19,8,,false
+184,TW,window 186 (r = 615),106,3089,117,7,2,3077,20,,,false
+185,BB,borders from block 1 (of 2),43,1273,51,34,2,1271,21,8,,false
+186,J,job 10,106,3102,116,4,2,3084,22,,,false
+187,BB,borders from block 1 (of 2),46,1359,54,34,2,1350,23,8,,false
+188,M,machine 9,13,385,19,16,2,380,24,,,false
+189,BB,borders from block 1 (of 2),40,1169,47,34,2,1165,25,8,,false
+190,TW,window 241 (r = 804),51,1498,53,4,2,1480,26,,,false
+191,BB,borders from block 1 (of 2),112,3269,137,34,2,3255,27,8,,false
+192,J,job 10,17,519,17,1,2,493,28,,,false
+193,BB,borders from block 1 (of 2),19,559,21,21,2,543,29,8,,false
+194,M,machine 8,125,3632,245,18,2,3615,30,,,false
+195,BB,borders from block 1 (of 2),82,2379,96,34,2,2366,31,8,,false
+196,TW,window 202 (r = 654),63,1842,67,5,2,1840,32,,,false
+197,BB,borders from block 1 (of 2),120,3489,146,34,2,3476,33,8,,false
+198,J,job 10,61,1794,64,2,2,1784,34,,,false
+199,BB,borders from block 1 (of 2),16,480,18,18,2,456,35,8,,false
+200,M,machine 9,11,324,14,14,2,315,36,,,false
+201,BB,borders from block 1 (of 2),95,2773,115,34,2,2769,37,8,,false
+202,TW,window 168 (r = 536),125,3638,141,8,2,3635,38,,,false
+203,BB,borders from block 1 (of 2),122,3544,147,34,2,3533,39,8,,false
+204,J,job 10,32,929,32,1,2,916,40,,,false
+205,BB,borders from block 1 (of 2),116,3382,137,34,2,3375,41,8,,false
+206,M,machine 9,104,3023,202,33,2,3017,42,,,false
+207,BB,borders from block 1 (of 2),120,3495,153,34,2,3481,43,8,,false
+208,TW,window 465 (r = 1567),61,1790,64,5,2,1772,44,,,false
+209,BB,borders from block 1 (of 2),56,1648,73,34,2,1623,45,8,,false
+210,J,job 7,46,1344,47,1,2,1329,46,,,false
+211,BB,borders from block 1 (of 2),67,1964,87,34,2,1953,47,8,,false
+212,M,machine 9,34,1014,65,29,2,1005,48,,,false
+213,BB,borders from block 1 (of 2),79,2308,100,34,2,2307,49,8,,false
+214,TW,window 261 (r = 879),33,977,34,3,2,966,50,,,false
+215,BB,borders from block 1 (of 2),48,1411,65,34,2,1404,51,8,,false
+216,J,job 7,136,3945,153,5,2,3926,52,,,false
+217,BB,borders from block 1 (of 2),31,909,37,34,2,886,53,8,,false
+218,M,machine 9,45,1322,90,29,2,1305,54,,,false
+219,BB,borders from block 1 (of 2),67,1946,86,34,2,1922,55,8,,false
+220,TW,window 190 (r = 617),103,3002,113,7,2,2984,56,,,false
+221,J,job 7,66,1937,69,2,2,1914,57,,,false
+222,J,job 7,136,3962,154,5,2,3948,58,,,false
+223,BB,borders from block 1 (of 2),31,926,38,34,2,914,59,8,,false
+224,M,machine 9,56,1636,105,30,2,1635,60,,,false
+225,BB,borders from block 1 (of 2),22,643,25,25,2,642,61,8,,false
+226,TW,window 203 (r = 654),90,2622,97,7,2,2602,62,,,false
+227,BB,borders from block 1 (of 2),63,1854,83,34,2,1839,63,8,,false
+228,J,job 7,100,2928,109,3,2,2916,64,,,false
+229,M,machine 9,26,754,44,28,2,750,65,,,false
+230,M,machine 9,68,1972,129,31,2,1965,66,,,false
+231,BB,borders from block 1 (of 2),17,503,19,19,2,485,67,8,,false
+232,TW,window 266 (r = 892),27,808,28,3,2,797,68,,,false
+233,BB,borders from block 1 (of 2),47,1389,64,34,2,1375,69,8,,false
+234,J,job 7,27,784,27,1,2,776,70,,,false
+235,BB,borders from block 1 (of 2),92,2692,115,34,2,2692,71,8,,false
+236,M,machine 9,85,2478,163,32,2,2474,72,,,false
+237,BB,borders from block 1 (of 2),136,3948,176,34,2,3934,73,8,,false
+238,TW,window 147 (r = 468),27,800,27,2,2,774,74,,,false
+239,BB,borders from block 1 (of 2),29,843,35,34,2,829,75,8,,false
+240,J,job 10,46,1353,47,2,2,1329,76,,,false
+241,BB,borders from block 1 (of 2),88,2568,110,34,2,2563,77,8,,false
+242,M,machine 9,112,3254,218,34,2,3249,78,,,false
+243,BB,borders from block 1 (of 2),75,2194,95,34,2,2169,79,8,,false
+244,TW,window 191 (r = 617),103,2997,113,7,2,2983,80,,,false
+245,BB,borders from block 1 (of 2),43,1272,59,34,2,1270,81,8,,false
+246,J,job 7,36,1055,36,1,2,1028,82,,,false
+247,M,machine 9,136,3944,271,34,2,3944,83,,,false
+248,M,machine 9,69,2004,131,31,2,2004,84,,,false
+249,TW,window 264 (r = 884),29,847,29,3,2,825,85,,,false
+250,TW,window 206 (r = 663),11,325,11,2,2,318,86,,,false
+251,BB,borders from block 1 (of 2),108,3151,136,34,2,3130,87,8,,false
+252,J,job 7,111,3241,122,3,2,3226,88,,,false
+253,M,machine 8,19,564,34,13,2,545,89,,,false
+254,M,machine 3,125,3631,245,6,2,3615,90,,,false
+255,BB,borders from block 1 (of 2),59,1712,77,34,2,1702,91,8,,false
+256,TW,window 215 (r = 705),78,2262,83,6,2,2256,92,,,false
+257,J,job 10,66,1938,69,3,2,1914,93,,,false
+258,J,job 7,137,3976,155,5,2,3970,94,,,false
+259,BB,borders from block 1 (of 2),91,2656,113,34,2,2645,95,8,,false
+260,M,machine 9,102,2972,197,33,2,2967,96,,,false
+261,BB,borders from block 1 (of 2),119,3476,153,34,2,3467,97,8,,false
+262,TW,window 157 (r = 510),136,3963,156,8,2,3955,98,,,false
+263,BB,borders from block 1 (of 2),14,407,16,16,2,407,99,8,,false
+264,J,job 7,89,2599,95,3,2,2575,100,,,false
+265,BB,borders from block 1 (of 2),53,1547,70,34,2,1537,101,8,,false
+266,M,machine 9,134,3908,265,34,2,3905,102,,,false
+267,BB,borders from block 1 (of 2),95,2771,118,34,2,2758,103,8,,false
+268,TW,window 361 (r = 1230),66,1927,70,6,2,1927,104,,,false
+269,BB,borders from block 1 (of 2),53,1564,71,34,2,1562,105,8,,false
+270,J,job 10,135,3936,153,5,2,3926,106,,,false
+271,BB,borders from block 1 (of 2),38,1116,51,34,2,1116,107,8,,false
+272,M,machine 9,51,1499,97,29,2,1487,108,,,false
+273,BB,borders from block 1 (of 2),126,3667,162,34,2,3642,109,8,,false
+274,TW,window 283 (r = 965),10,301,10,2,2,288,110,,,false
+275,J,job 7,53,1555,55,1,2,1545,111,,,false
+276,J,job 7,119,3451,131,3,2,3433,112,,,false
+277,BB,borders from block 1 (of 2),72,2115,92,34,2,2089,113,8,,false
+278,M,machine 9,135,3932,270,34,2,3915,114,,,false
+279,BB,borders from block 1 (of 2),44,1290,60,34,2,1273,115,8,,false
+280,TW,window 35 (r = 96),16,491,17,2,2,491,116,,,false
+281,BB,borders from block 1 (of 2),38,1114,50,34,2,1110,117,8,,false
+282,J,job 7,58,1705,60,2,2,1680,118,,,false
+283,BB,borders from block 1 (of 2),62,1810,81,34,2,1782,119,8,,false
+284,M,machine 9,17,495,32,18,2,492,120,,,false
+285,TW,window 37 (r = 99),53,1543,55,4,2,1539,121,,,false
+286,TW,window 184 (r = 601),109,3166,120,7,2,3152,122,,,false
+287,BB,borders from block 1 (of 2),35,1026,44,34,2,1006,123,8,,false
+288,J,job 7,132,3854,149,5,2,3838,124,,,false
+289,BB,borders from block 1 (of 2),80,2340,101,34,2,2328,125,8,,false
+290,M,machine 9,111,3229,217,34,2,3227,126,,,false
+291,TW,window 510 (r = 1704),19,551,19,3,2,545,127,,,false
+292,TW,window 509 (r = 1704),70,2058,75,5,2,2054,128,,,false
+293,BB,borders from block 1 (of 2),39,1138,52,34,2,1121,129,8,,false
+294,J,job 7,37,1073,37,1,2,1056,130,,,false
+295,BB,borders from block 1 (of 2),120,3499,154,34,2,3492,131,8,,false
+296,M,machine 9,10,298,12,12,2,282,132,,,false
+297,BB,borders from block 1 (of 2),83,2408,104,34,2,2407,133,8,,false
+298,TW,window 205 (r = 663),12,356,12,2,2,346,134,,,false
+299,BB,borders from block 1 (of 2),87,2530,108,34,2,2511,135,8,,false
+300,J,job 7,90,2612,96,3,2,2600,136,,,false
+301,M,machine 9,93,2704,183,33,2,2694,137,,,false
+302,M,machine 9,79,2309,154,31,2,2285,138,,,false
+303,TW,window 510 (r = 1717),18,550,19,2,2,546,139,,,false
+304,TW,window 506 (r = 1702),22,643,22,3,2,631,140,,,false
+305,BB,borders from block 1 (of 2),56,1628,73,34,2,1614,141,8,,false
+306,J,job 7,79,2318,84,3,2,2300,142,,,false
+307,M,machine 9,108,3146,213,33,2,3129,143,,,false
+308,M,machine 9,125,3653,246,34,2,3639,144,,,false
+309,TW,window 238 (r = 803),55,1617,58,5,2,1613,145,,,false
+310,TW,window 210 (r = 670),83,2424,89,6,2,2406,146,,,false
+311,BB,borders from block 1 (of 2),62,1822,82,34,2,1811,147,8,,false
+312,J,job 7,13,383,13,0,2,377,148,,,false
+313,BB,borders from block 1 (of 2),28,812,34,34,2,800,149,8,,false
+314,M,machine 9,27,802,47,28,2,792,150,,,false
+315,BB,borders from block 1 (of 2),76,2211,96,34,2,2210,151,8,,false
+316,TW,window 187 (r = 613),106,3086,117,7,2,3080,152,,,false
+317,BB,borders from block 1 (of 2),121,3521,156,34,2,3498,153,8,,false
+318,J,job 7,104,3021,113,2,2,3012,154,,,false
+319,BB,borders from block 1 (of 2),81,2371,104,34,2,2353,155,8,,false
+320,M,machine 9,32,930,62,29,2,927,156,,,false
+321,BB,borders from block 1 (of 2),123,3587,159,34,2,3575,157,8,,false
+322,TW,window 282 (r = 962),11,346,12,2,2,345,158,,,false
+323,BB,borders from block 1 (of 2),112,3248,145,34,2,3244,159,8,,false
+324,J,job 7,84,2461,90,2,2,2450,160,,,false
+325,BB,borders from block 1 (of 2),133,3885,173,34,2,3874,161,8,,false
+326,M,machine 9,131,3801,254,34,2,3795,162,,,false
+327,TW,window 159 (r = 515),134,3894,153,8,2,3891,163,,,false
+328,TW,window 194 (r = 626),99,2878,108,7,2,2867,164,,,false
+329,BB,borders from block 1 (of 2),68,1976,86,34,2,1960,165,8,,false
+330,J,job 7,66,1937,69,2,2,1914,166,,,false
+331,BB,borders from block 1 (of 2),118,3448,153,34,2,3434,167,8,,false
+332,M,machine 9,95,2778,186,33,2,2769,168,,,false
+333,BB,borders from block 1 (of 2),38,1123,53,34,2,1104,169,8,,false
+334,TW,window 197 (r = 636),96,2790,104,7,2,2771,170,,,false
+335,BB,borders from block 1 (of 2),73,2137,94,34,2,2131,171,8,,false
+336,J,job 7,31,918,32,1,2,916,172,,,false
+337,BB,borders from block 1 (of 2),135,3926,175,34,2,3924,173,8,,false
+338,M,machine 8,45,1327,90,14,2,1305,174,,,false
+339,BB,borders from block 1 (of 2),91,2661,118,34,2,2660,175,8,,false
+340,TW,window 265 (r = 889),29,844,29,3,2,824,176,,,false
+341,J,job 7,17,494,17,0,2,493,177,,,false
+342,J,job 7,123,3588,137,2,2,3571,178,,,false
+343,BB,borders from block 1 (of 2),15,444,17,17,2,427,179,8,,false
+344,M,machine 9,24,717,42,28,2,717,180,,,false
+345,TW,window 34 (r = 92),17,496,17,2,2,491,181,,,false
+346,TW,window 36 (r = 99),15,446,15,2,2,434,182,,,false
+347,BB,borders from block 1 (of 2),69,2007,88,34,2,2003,183,8,,false
+348,J,job 7,132,3835,148,4,2,3816,184,,,false
+349,BB,borders from block 1 (of 2),103,3012,135,34,2,2996,185,8,,false
+350,M,machine 9,56,1627,104,30,2,1620,186,,,false
+351,BB,borders from block 1 (of 2),110,3218,144,34,2,3218,187,8,,false
+352,TW,window 182 (r = 595),111,3231,123,7,2,3219,188,,,false
+353,BB,borders from block 1 (of 2),21,615,23,23,2,601,189,8,,false
+354,J,job 7,97,2821,105,2,2,2820,190,,,false
+355,BB,borders from block 1 (of 2),49,1428,65,34,2,1422,191,8,,false
+356,M,machine 9,118,3437,230,34,2,3435,192,,,false
+357,TW,window 149 (r = 487),68,1977,71,4,2,1958,193,,,false
+358,TW,window 202 (r = 654),91,2650,99,7,2,2649,194,,,false
+359,BB,borders from block 1 (of 2),104,3026,136,34,2,3021,195,8,,false
+360,J,job 7,30,884,30,1,2,860,196,,,false
+361,BB,borders from block 1 (of 2),106,3096,139,34,2,3092,197,8,,false
+362,M,machine 9,67,1958,128,31,2,1944,198,,,false
+363,TW,window 169 (r = 544),124,3599,139,8,2,3581,199,,,false
+364,TW,window 160 (r = 516),134,3894,153,8,2,3894,200,,,false
+365,BB,borders from block 1 (of 2),128,3730,166,34,2,3729,201,8,,false
+366,J,job 7,44,1278,45,1,2,1275,202,,,false
+367,BB,borders from block 1 (of 2),64,1867,81,34,2,1844,203,8,,false
+368,M,machine 9,68,1991,130,31,2,1985,204,,,false
+369,BB,borders from block 1 (of 2),30,896,41,34,2,892,205,8,,false
+370,TW,window 282 (r = 962),11,331,11,2,2,317,206,,,false
+371,BB,borders from block 1 (of 2),10,291,10,10,2,269,207,8,,false
+372,J,job 10,27,799,27,1,2,776,208,,,false
+373,M,machine 9,15,463,30,16,2,435,209,,,false
+374,M,machine 3,45,1327,90,3,2,1305,210,,,false
+375,BB,borders from block 1 (of 2),33,975,46,34,2,965,211,8,,false
+376,TW,window 35 (r = 96),55,1614,57,4,2,1593,212,,,false
+377,BB,borders from block 1 (of 2),79,2297,101,34,2,2292,213,8,,false
+378,J,job 7,114,3322,126,2,2,3318,214,,,false
+379,BB,borders from block 1 (of 2),128,3716,164,34,2,3698,215,8,,false
+380,M,machine 9,78,2281,153,32,2,2259,216,,,false
+381,BB,borders from block 1 (of 2),24,708,28,28,2,698,217,8,,false
+382,TW,window 247 (r = 815),116,3367,129,9,2,3354,218,,,false
+383,J,job 7,15,449,15,0,2,435,219,,,false
+384,J,job 7,20,594,20,0,2,580,220,,,false
+385,BB,borders from block 1 (of 2),113,3294,146,34,2,3268,221,8,,false
+386,M,machine 9,31,917,61,29,2,899,222,,,false
+387,BB,borders from block 1 (of 2),28,823,35,34,2,813,223,8,,false
+388,TW,window 172 (r = 559),121,3536,137,8,2,3536,224,,,false
+389,J,job 7,128,3731,144,4,2,3728,225,,,false
+390,J,job 7,73,2125,77,2,2,2122,226,,,false
+391,BB,borders from block 1 (of 2),59,1733,77,34,2,1733,227,8,,false
+392,M,machine 9,96,2800,187,33,2,2792,228,,,false
+393,BB,borders from block 1 (of 2),51,1490,68,34,2,1482,229,8,,false
+394,TW,window 148 (r = 483),26,767,26,2,2,746,230,,,false
+395,J,job 10,73,2136,77,2,2,2122,231,,,false
+396,J,job 7,16,476,16,0,2,464,232,,,false
+397,BB,borders from block 1 (of 2),77,2256,99,34,2,2253,233,8,,false
+398,M,machine 9,81,2362,157,31,2,2357,234,,,false
+399,BB,borders from block 1 (of 2),11,331,12,12,2,317,235,8,,false
+400,TW,window 463 (r = 1558),66,1927,69,5,2,1902,236,,,false
+401,BB,borders from block 1 (of 2),66,1923,84,34,2,1910,237,8,,false
+402,J,job 7,62,1821,65,2,2,1810,238,,,false
+403,BB,borders from block 1 (of 2),66,1938,85,34,2,1937,239,8,,false
+404,M,machine 8,95,2779,186,18,2,2769,240,,,false
+405,BB,borders from block 1 (of 2),114,3316,147,34,2,3297,241,8,,false
+406,TW,window 264 (r = 884),29,854,30,3,2,853,242,,,false
+407,BB,borders from block 1 (of 2),107,3126,140,34,2,3120,243,8,,false
+408,J,job 7,51,1482,52,1,2,1464,244,,,false
+409,BB,borders from block 1 (of 2),12,369,14,14,2,363,245,8,,false
+410,M,machine 8,135,3933,270,18,2,3915,246,,,false
+411,BB,borders from block 1 (of 2),110,3196,143,34,2,3195,247,8,,false
+412,TW,window 360 (r = 1230),67,1950,70,6,2,1931,248,,,false
+413,BB,borders from block 1 (of 2),109,3179,142,34,2,3170,249,8,,false
+414,J,job 7,119,3461,132,2,2,3456,250,,,false
+415,BB,borders from block 1 (of 2),101,2950,132,34,2,2932,251,8,,false
+416,M,machine 9,111,3241,217,34,2,3227,252,,,false
+417,BB,borders from block 1 (of 2),54,1594,72,34,2,1593,253,8,,false
+418,TW,window 8 (r = 0),43,1260,44,3,2,1237,254,,,false
+419,BB,borders from block 1 (of 2),115,3362,149,34,2,3349,255,8,,false
+420,J,job 7,124,3622,139,3,2,3617,256,,,false
+421,BB,borders from block 1 (of 2),46,1343,61,34,2,1321,257,8,,false
+422,M,machine 9,100,2903,192,33,2,2892,258,,,false
+423,BB,borders from block 1 (of 2),10,305,11,11,2,292,259,8,,false
+424,TW,window 192 (r = 620),102,2984,113,7,2,2982,260,,,false
+425,J,job 23,17,500,17,1,2,493,261,,,false
+426,J,job 7,92,2690,99,2,2,2675,262,,,false
+427,BB,borders from block 1 (of 2),134,3909,174,34,2,3897,263,8,,false
+428,M,machine 9,101,2941,195,33,2,2940,264,,,false
+429,BB,borders from block 1 (of 2),76,2211,96,34,2,2183,265,8,,false
+430,TW,window 206 (r = 663),12,361,12,2,2,347,266,,,false
+431,BB,borders from block 1 (of 2),78,2286,100,34,2,2278,267,8,,false
+432,J,job 7,8,251,9,0,2,261,268,,,false
+433,M,machine 9,113,3301,220,34,2,3290,269,,,false
+434,M,machine 9,114,3324,221,34,2,3309,270,,,false
+435,TW,window 263 (r = 884),30,896,31,3,2,882,271,,,false
+436,TW,window 192 (r = 620),101,2946,111,7,2,2936,272,,,false
+437,BB,borders from block 1 (of 2),64,1872,82,34,2,1869,273,8,,false
+438,J,job 7,10,313,10,0,2,290,274,,,false
+439,BB,borders from block 1 (of 2),105,3051,137,34,2,3040,275,8,,false
+440,M,machine 9,57,1672,107,30,2,1662,276,,,false
+441,BB,borders from block 1 (of 2),73,2125,93,34,2,2114,277,8,,false
+442,TW,window 509 (r = 1703),19,553,19,3,2,545,278,,,false
+443,BB,borders from block 1 (of 2),83,2420,106,34,2,2410,279,8,,false
+444,J,job 7,117,3393,129,2,2,3387,280,,,false
+445,BB,borders from block 1 (of 2),20,589,22,22,2,572,281,8,,false
+446,M,machine 9,110,3211,216,34,2,3204,282,,,false
+447,BB,borders from block 1 (of 2),127,3704,159,34,2,3703,283,8,,false
+448,TW,window 47 (r = 147),73,2125,77,4,2,2105,284,,,false
+449,BB,borders from block 1 (of 2),134,3900,168,34,2,3897,285,8,,false
+450,J,job 7,68,1980,71,2,2,1966,286,,,false
+451,BB,borders from block 1 (of 2),76,2220,97,34,2,2213,287,8,,false
+452,M,machine 8,110,3217,216,18,2,3204,288,,,false
+453,BB,borders from block 1 (of 2),71,2067,90,34,2,2053,289,8,,false
+454,TW,window 7 (r = 0),113,3304,126,6,2,3287,290,,,false
+455,J,job 10,10,308,10,1,2,290,291,,,false
+456,J,job 7,60,1744,62,2,2,1732,292,,,false
+457,M,machine 9,12,376,18,16,2,369,293,,,false
+458,M,machine 9,84,2459,162,32,2,2457,294,,,false
+459,BB,borders from block 1 (of 2),123,3573,153,34,2,3569,295,8,,false
+460,TW,window 245 (r = 814),48,1405,50,4,2,1400,296,,,false
+461,J,job 7,49,1439,51,1,2,1437,297,,,false
+462,J,job 7,100,2914,108,2,2,2892,298,,,false
+463,BB,borders from block 1 (of 2),54,1579,71,34,2,1564,299,8,,false
+464,M,machine 9,95,2762,185,33,2,2745,300,,,false
+465,BB,borders from block 1 (of 2),85,2477,108,34,2,2449,301,8,,false
+466,TW,window 202 (r = 648),91,2639,98,7,2,2625,302,,,false
+467,BB,borders from block 1 (of 2),122,3543,151,34,2,3534,303,8,,false
+468,J,job 10,37,1076,37,2,2,1056,304,,,false
+469,M,machine 9,73,2121,139,31,2,2120,305,,,false
+470,M,machine 9,87,2540,167,32,2,2532,306,,,false
+471,BB,borders from block 1 (of 2),135,3925,169,34,2,3914,307,8,,false
+472,TW,window 7 (r = 0),113,3280,125,6,2,3265,308,,,false
+473,J,job 10,16,473,16,1,2,464,309,,,false
+474,J,job 7,72,2089,75,2,2,2070,310,,,false
+475,M,machine 9,54,1594,102,30,2,1587,311,,,false
+476,M,machine 8,17,508,32,13,2,492,312,,,false
+477,BB,borders from block 1 (of 2),102,2975,127,34,2,2949,313,8,,false
+478,TW,window 48 (r = 148),73,2119,77,4,2,2105,314,,,false
+479,BB,borders from block 1 (of 2),128,3730,160,34,2,3720,315,8,,false
+480,J,job 7,76,2221,80,2,2,2200,316,,,false
+481,BB,borders from block 1 (of 2),84,2448,107,34,2,2422,317,8,,false
+482,M,machine 3,110,3217,216,6,2,3204,318,,,false
+483,BB,borders from block 1 (of 2),106,3074,131,34,2,3053,319,8,,false
+484,TW,window 246 (r = 815),47,1387,49,4,2,1373,320,,,false
+485,BB,borders from block 1 (of 2),99,2887,124,34,2,2879,321,8,,false
+486,J,job 10,128,3736,144,4,2,3728,322,,,false
+487,BB,borders from block 1 (of 2),122,3553,152,34,2,3548,323,8,,false
+488,M,machine 8,55,1623,104,15,2,1620,324,,,false
+489,BB,borders from block 1 (of 2),130,3794,163,34,2,3788,325,8,,false
+490,TW,window 211 (r = 682),83,2427,89,6,2,2408,326,,,false
+491,BB,borders from block 1 (of 2),97,2834,122,34,2,2825,327,8,,false
+492,J,job 10,29,861,30,1,2,860,328,,,false
+493,BB,borders from block 1 (of 2),35,1040,49,34,2,1020,329,8,,false
+494,M,machine 9,95,2778,186,33,2,2769,330,,,false
+495,TW,window 209 (r = 670),84,2461,91,6,2,2458,331,,,false
+496,TW,window 7 (r = 0),44,1298,46,3,2,1293,332,,,false
+497,BB,borders from block 1 (of 2),127,3709,159,34,2,3698,333,8,,false
+498,J,job 7,63,1853,66,2,2,1836,334,,,false
+499,BB,borders from block 1 (of 2),18,533,20,20,2,514,335,8,,false
+500,M,machine 9,50,1469,96,30,2,1464,336,,,false
+501,BB,borders from block 1 (of 2),89,2599,113,34,2,2581,337,8,,false
+502,TW,window 158 (r = 511),135,3938,154,8,2,3916,338,,,false
+503,BB,borders from block 1 (of 2),44,1296,59,34,2,1272,339,8,,false
+504,J,job 23,36,1069,37,1,2,1056,340,,,false
+505,BB,borders from block 1 (of 2),95,2781,120,34,2,2772,341,8,,false
+506,M,machine 9,137,3987,272,34,2,3972,342,,,false
+507,BB,borders from block 1 (of 2),82,2405,105,34,2,2383,343,8,,false
+508,TW,window 49 (r = 148),41,1191,41,3,2,1164,344,,,false
+509,BB,borders from block 1 (of 2),80,2346,102,34,2,2322,345,8,,false
+510,J,job 7,35,1022,35,1,2,1000,346,,,false
+511,BB,borders from block 1 (of 2),124,3613,154,34,2,3591,347,8,,false
+512,M,machine 9,24,716,41,27,2,699,348,,,false
+513,BB,borders from block 1 (of 2),53,1543,62,34,2,1525,349,8,,false
+514,TW,window 264 (r = 884),30,878,30,3,2,854,350,,,false
+515,BB,borders from block 1 (of 2),76,2211,89,34,2,2209,351,8,,false
+516,J,job 7,122,3544,135,3,2,3525,352,,,false
+517,BB,borders from block 1 (of 2),61,1778,79,34,2,1772,353,8,,false
+518,M,machine 9,61,1778,121,31,2,1769,354,,,false
+519,BB,borders from block 1 (of 2),41,1196,56,34,2,1190,355,8,,false
+520,TW,window 245 (r = 804),49,1433,51,4,2,1428,356,,,false
+521,J,job 10,15,441,15,1,2,435,357,,,false
+522,J,job 10,64,1870,67,1,2,1862,358,,,false
+523,BB,borders from block 1 (of 2),36,1072,51,34,2,1047,359,8,,false
+524,M,machine 9,69,2025,132,30,2,2022,360,,,false
+525,BB,borders from block 1 (of 2),84,2449,105,34,2,2429,361,8,,false
+526,TW,window 206 (r = 656),12,351,12,2,2,346,362,,,false
+527,BB,borders from block 1 (of 2),11,345,13,13,2,341,363,8,,false
+528,J,job 10,22,642,22,1,2,636,364,,,false
+529,BB,borders from block 1 (of 2),47,1367,62,34,2,1349,365,8,,false
+530,M,machine 9,72,2111,138,31,2,2109,366,,,false
+531,BB,borders from block 1 (of 2),100,2927,127,34,2,2925,367,8,,false
+532,TW,window 53 (r = 150),121,3520,136,6,2,3511,368,,,false
+533,BB,borders from block 1 (of 2),25,731,29,29,2,714,369,8,,false
+534,J,job 10,79,2307,84,2,2,2300,370,,,false
+535,BB,borders from block 1 (of 2),116,3373,144,34,2,3358,371,8,,false
+536,M,machine 9,58,1710,111,30,2,1704,372,,,false
+537,BB,borders from block 1 (of 2),77,2235,97,34,2,2220,373,8,,false
+538,TW,window 495 (r = 1663),62,1821,66,5,2,1821,374,,,false
+539,J,job 10,11,323,11,1,2,319,375,,,false
+540,J,job 10,85,2476,91,2,2,2475,376,,,false
+541,BB,borders from block 1 (of 2),122,3538,152,34,2,3538,377,8,,false
+542,M,machine 9,55,1613,103,30,2,1604,378,,,false
+543,BB,borders from block 1 (of 2),100,2921,126,34,2,2900,379,8,,false
+544,TW,window 47 (r = 140),45,1320,46,3,2,1296,380,,,false
+545,BB,borders from block 1 (of 2),60,1758,78,34,2,1749,381,8,,false
+546,J,job 10,78,2284,83,2,2,2275,382,,,false
+547,M,machine 9,35,1023,65,29,2,1005,383,,,false
+548,M,machine 9,81,2349,156,32,2,2334,384,,,false
+549,TW,window 150 (r = 487),24,700,24,2,2,690,385,,,false
+550,TW,window 243 (r = 804),120,3506,135,9,2,3492,386,,,false
+551,J,job 10,46,1337,47,1,2,1329,387,,,false
+552,J,job 10,100,2910,108,3,2,2892,388,,,false
+553,M,machine 9,46,1339,91,30,2,1334,389,,,false
+554,M,machine 3,17,498,32,2,2,492,390,,,false
+555,BB,borders from block 1 (of 2),71,2081,90,34,2,2076,391,8,,false
+556,TW,window 164 (r = 515),132,3844,150,8,2,3840,392,,,false
+557,BB,borders from block 1 (of 2),129,3745,161,34,2,3732,393,8,,false
+558,J,job 10,55,1604,57,1,2,1599,394,,,false
+559,BB,borders from block 1 (of 2),75,2192,95,34,2,2183,395,8,,false
+560,M,machine 9,63,1829,123,31,2,1824,396,,,false
+561,TW,window 200 (r = 640),75,2190,80,6,2,2175,397,,,false
+562,TW,window 202 (r = 645),73,2144,79,6,2,2143,398,,,false
+563,BB,borders from block 1 (of 2),25,740,30,30,2,734,399,8,,false
+564,J,job 10,34,992,34,1,2,972,400,,,false
+565,M,machine 8,26,761,44,13,2,750,401,,,false
+566,M,machine 9,37,1076,68,29,2,1074,402,,,false
+567,BB,borders from block 1 (of 2),54,1578,71,34,2,1560,403,8,,false
+568,TW,window 171 (r = 557),125,3645,141,8,2,3633,404,,,false
+569,J,job 10,100,2928,109,3,2,2916,405,,,false
+570,J,job 10,134,3908,152,4,2,3904,406,,,false
+571,BB,borders from block 1 (of 2),97,2836,123,34,2,2829,407,8,,false
+572,M,machine 9,89,2587,172,32,2,2582,408,,,false
+573,BB,borders from block 1 (of 2),130,3778,162,34,2,3753,409,8,,false
+574,TW,window 212 (r = 682),84,2460,91,6,2,2456,410,,,false
+575,BB,borders from block 1 (of 2),131,3807,164,34,2,3804,411,8,,false
+576,J,job 10,50,1461,51,1,2,1437,412,,,false
+577,BB,borders from block 1 (of 2),112,3267,140,34,2,3253,413,8,,false
+578,M,machine 9,34,1000,64,29,2,980,414,,,false
+579,BB,borders from block 1 (of 2),130,3794,163,34,2,3780,415,8,,false
+580,TW,window 495 (r = 1663),62,1798,65,5,2,1794,416,,,false
+581,BB,borders from block 1 (of 2),99,2871,124,34,2,2858,417,8,,false
+582,J,job 10,122,3552,136,4,2,3548,418,,,false
+583,M,machine 8,61,1793,121,16,2,1769,419,,,false
+584,M,machine 9,124,3603,244,34,2,3590,420,,,false
+585,TW,window 212 (r = 682),84,2441,90,6,2,2432,421,,,false
+586,TW,window 246 (r = 815),117,3393,130,9,2,3380,422,,,false
+587,BB,borders from block 1 (of 2),132,3845,166,34,2,3841,423,8,,false
+588,J,job 11,64,1862,67,1,2,1862,424,,,false
+589,BB,borders from block 1 (of 2),86,2512,109,34,2,2506,425,8,,false
+590,M,machine 8,34,992,64,14,2,980,426,,,false
+591,TW,window 165 (r = 515),131,3799,148,8,2,3793,427,,,false
+592,TW,window 213 (r = 682),84,2457,91,6,2,2454,428,,,false
+593,J,job 10,112,3256,123,4,2,3249,429,,,false
+594,J,job 10,56,1649,58,1,2,1626,430,,,false
+595,M,machine 9,130,3781,253,34,2,3779,431,,,false
+596,M,machine 9,65,1903,126,30,2,1899,432,,,false
+597,BB,borders from block 1 (of 2),121,3511,151,34,2,3506,433,8,,false
+598,TW,window 202 (r = 645),94,2745,103,7,2,2741,434,,,false
+599,BB,borders from block 1 (of 2),83,2408,104,34,2,2402,435,8,,false
+600,J,job 10,104,3038,114,3,2,3036,436,,,false
+601,M,machine 9,12,375,18,16,2,369,437,,,false
+602,M,machine 9,110,3201,215,33,2,3180,438,,,false
+603,TW,window 245 (r = 804),51,1485,53,4,2,1478,439,,,false
+604,TW,window 244 (r = 804),32,942,33,3,2,940,440,,,false
+605,J,job 10,12,364,12,1,2,348,441,,,false
+606,J,job 10,72,2088,75,2,2,2070,442,,,false
+607,BB,borders from block 1 (of 2),109,3176,134,34,2,3164,443,8,,false
+608,M,machine 9,121,3530,241,34,2,3509,444,,,false
+609,BB,borders from block 1 (of 2),89,2589,111,34,2,2574,445,8,,false
+610,TW,window 46 (r = 142),44,1279,45,3,2,1269,446,,,false
+611,BB,borders from block 1 (of 2),117,3397,146,34,2,3390,447,8,,false
+612,J,job 10,26,781,27,1,2,776,448,,,false
+613,BB,borders from block 1 (of 2),64,1871,81,34,2,1856,449,8,,false
+614,M,machine 9,49,1432,94,30,2,1415,450,,,false
+615,BB,borders from block 1 (of 2),96,2804,118,34,2,2784,451,8,,false
+616,TW,window 173 (r = 563),124,3606,139,8,2,3585,452,,,false
+617,BB,borders from block 1 (of 2),100,2907,122,34,2,2882,453,8,,false
+618,J,job 10,101,2941,110,3,2,2940,454,,,false
+619,BB,borders from block 1 (of 2),93,2702,115,34,2,2702,455,8,,false
+620,M,machine 9,42,1232,77,29,2,1227,456,,,false
+621,BB,borders from block 1 (of 2),28,839,37,34,2,836,457,8,,false
+622,TW,window 174 (r = 566),123,3575,138,8,2,3564,458,,,false
+623,J,job 10,14,407,14,1,2,406,459,,,false
+624,J,job 10,109,3169,119,3,2,3156,460,,,false
+625,BB,borders from block 1 (of 2),115,3354,143,34,2,3350,461,8,,false
+626,M,machine 9,71,2087,136,31,2,2084,462,,,false
+627,BB,borders from block 1 (of 2),29,853,38,34,2,846,463,8,,false
+628,TW,window 207 (r = 663),10,315,10,2,2,288,464,,,false
+629,BB,borders from block 1 (of 2),106,3092,131,34,2,3086,465,8,,false
+630,J,job 10,137,3989,155,4,2,3970,466,,,false
+631,BB,borders from block 1 (of 2),59,1718,76,34,2,1714,467,8,,false
+632,M,machine 9,97,2836,189,33,2,2835,468,,,false
+633,BB,borders from block 1 (of 2),39,1138,54,34,2,1133,469,8,,false
+634,TW,window 206 (r = 656),71,2065,75,6,2,2050,470,,,false
+635,BB,borders from block 1 (of 2),123,3590,153,34,2,3575,471,8,,false
+636,J,job 10,28,833,29,1,2,832,472,,,false
+637,BB,borders from block 1 (of 2),68,1991,86,34,2,1970,473,8,,false
+638,M,machine 9,79,2317,155,32,2,2310,474,,,false
+639,BB,borders from block 1 (of 2),41,1193,56,34,2,1191,475,8,,false
+640,TW,window 35 (r = 96),18,550,19,2,2,547,476,,,false
+641,BB,borders from block 1 (of 2),106,3076,130,34,2,3059,477,8,,false
+642,J,job 10,132,3842,149,4,2,3838,478,,,false
+643,BB,borders from block 1 (of 2),118,3446,147,34,2,3436,479,8,,false
+644,M,machine 9,73,2129,139,31,2,2120,480,,,false
+645,BB,borders from block 1 (of 2),134,3886,167,34,2,3880,481,8,,false
+646,TW,window 75 (r = 238),15,450,15,2,2,433,482,,,false
+647,BB,borders from block 1 (of 2),51,1483,66,34,2,1460,483,8,,false
+648,J,job 10,30,890,31,1,2,888,484,,,false
+649,BB,borders from block 1 (of 2),98,2864,122,34,2,2857,485,8,,false
+650,M,machine 9,105,3058,210,33,2,3045,486,,,false
+651,BB,borders from block 1 (of 2),43,1261,58,34,2,1246,487,8,,false
+652,TW,window 465 (r = 1567),64,1862,67,5,2,1850,488,,,false
+653,BB,borders from block 1 (of 2),84,2455,105,34,2,2449,489,8,,false
+654,J,job 10,94,2748,102,3,2,2748,490,,,false
+655,BB,borders from block 1 (of 2),134,3906,168,34,2,3900,491,8,,false
+656,M,machine 9,93,2724,184,33,2,2720,492,,,false
+657,BB,borders from block 1 (of 2),102,2960,126,34,2,2959,493,8,,false
+658,TW,window 36 (r = 99),18,548,19,2,2,547,494,,,false
+659,J,job 10,123,3591,137,4,2,3571,495,,,false
+660,J,job 10,135,3943,153,4,2,3926,496,,,false
+661,BB,borders from block 1 (of 2),48,1392,63,34,2,1382,497,8,,false
+662,M,machine 8,32,939,62,14,2,927,498,,,false
+663,BB,borders from block 1 (of 2),104,3017,128,34,2,3014,499,8,,false

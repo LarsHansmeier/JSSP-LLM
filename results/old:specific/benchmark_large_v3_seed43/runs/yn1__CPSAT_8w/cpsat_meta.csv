@@ -1,0 +1,14 @@
+key,value
+instance,yn1
+num_workers,8
+time_limit,1200.0
+seed,43
+status,FEASIBLE
+objective,892.0
+bound,849.0
+build_time,0.0030126571655273438
+wall_time,1200.023686
+initial_makespan,1005
+peak_rss_mb,550.953125
+python,3.14.8
+ortools,9.15.6755

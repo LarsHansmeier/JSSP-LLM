@@ -1,0 +1,38 @@
+Seed 44, instance group v2 (swv11, ta31, ta51, ta72) — results/benchmark_large_v2_seed44 — seed notes (written 2026-11-27, before the run)
+================================================================================================================
+
+Driver: scripts/benchmark_large_seeds.jl --group=v2 --seed=44. It is a mechanical copy of scripts/benchmark_large_v3.jl
+(← benchmark_large_v2_seed.jl ← benchmark_large_v2.jl). The run loop, crash safety, stall check, workers, CP-SAT
+validation, check and aggregation are unchanged. 28 runs: 7 methods × 4 instances.
+
+Where the seed enters (one parameter, SEED[] = 44):
+1. Our methods (random, gurobi, A v2, B v2, C v3). Run by scripts/benchmark_seed.jl --worker --seed=44, the same worker
+   code as all earlier seeds.
+   - random_fao(...; seed): MersenneTwister(seed) for the per-iteration budget draw and for the random release
+     selection of "random"; Gurobi parameter Seed of every sub-problem.
+   - solve_model(...; seed): Gurobi parameter Seed of the full model (method gurobi).
+   Effect per method:
+     random    : budget draws, release selection, sub-problem Gurobi Seed
+     A v2, B v2: budget draws, sub-problem Gurobi Seed
+     C v3      : sub-problem Gurobi Seed only
+     gurobi    : Gurobi Seed of the full model only
+   The policies have no RNG of their own, and src/ is unchanged.
+2. CP-SAT: scripts/cpsat_jssp.py --seed 44 → random_seed. num_workers 1 / 8, hint and model are unchanged.
+
+Every run records the seed: seed and gurobi_Seed in run.csv for our methods, seed in cpsat_meta.csv for CP-SAT.
+The --check step requires all of them to be 44.
+
+Does the initial solution depend on the seed?
+No. initial_schedule (MWKR) is deterministic. The driver verifies before the CP-SAT runs that the exported hints equal
+the initial makespans of the seed-42 runs, and the dry run compared them with all earlier seeds.
+
+Differences from the seed-43 runs (results/benchmark_large_v2_seed43):
+- Settings: none. The dry run compared each setting against the seed-43 runs.csv files: 1200 s per run; free-y range
+  250–4000 capped at 0.75·pairs, y_floor = min(250, cap) for A v2 and B v2; sub-problem TimeLimit 7.5 s;
+  Gurobi Threads 1; CP-SAT num_workers 1 / 8; hint = initial schedule. reference_values.csv is copied unchanged
+  from results/benchmark_large_v2.
+- Strictly sequential, crash-safe (.tmp → atomic rename → DONE), stall check after every run with one rerun.
+- Run order: the v2/v3 scheme (our five methods interleaved, then CPSAT_1w, then CPSAT_8w).
+
+Not reproducible bit for bit even with the same seed: the time limits are wall-clock, and CP-SAT with 8 workers is
+non-deterministic.

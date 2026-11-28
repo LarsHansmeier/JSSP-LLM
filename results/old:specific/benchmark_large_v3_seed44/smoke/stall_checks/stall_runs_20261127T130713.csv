@@ -1,0 +1,2 @@
+instance,method,stalled,runtime,start,end,total_lost_s,sleep_overlap_s,reasons
+ta42,random,False,60.0,2026-11-27 13:06:11,2026-11-27 13:07:11,0.0,0.0,

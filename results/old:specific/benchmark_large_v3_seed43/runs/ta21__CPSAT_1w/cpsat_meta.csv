@@ -1,0 +1,14 @@
+key,value
+instance,ta21
+num_workers,1
+time_limit,1200.0
+seed,43
+status,FEASIBLE
+objective,1656.0
+bound,1435.0
+build_time,0.004189968109130859
+wall_time,1200.035112
+initial_makespan,2044
+peak_rss_mb,290.34375
+python,3.14.8
+ortools,9.15.6755

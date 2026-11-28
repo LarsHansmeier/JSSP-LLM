@@ -1,0 +1,2 @@
+instance,method,stalled,runtime,start,end,total_lost_s,sleep_overlap_s,reasons
+ta42,PolicyB_StructureBased_v2,False,1200.0,2026-11-25 22:52:36,2026-11-25 23:12:36,0.3,0.0,

@@ -1,0 +1,2 @@
+instance,method,stalled,runtime,start,end,total_lost_s,sleep_overlap_s,reasons
+ta21,PolicyA_ScoreBased_fill,False,1200.0,2026-11-26 11:52:36,2026-11-26 12:12:36,0.1,0.0,

@@ -1,0 +1,2 @@
+sub_time_limit,incumbents_infeasible,Y_tot,runtime,threads,status,instance,gurobi_Seed,feasible,y_range_effective,time_last_improvement,reference,peak_rss_mb,initial,primal_gap,method,started,gurobi_TimeLimit_last,incumbents_checked,incumbent,seed,bound
+,0,99000,1200.0152440071106,1,TIME_LIMIT,ta72,44,true,250-4000,1112.740406036377,,2363.1,5583,,gurobi,2026-11-28T03:14:03.364,1199.5599210262299,0,5499,44,3094

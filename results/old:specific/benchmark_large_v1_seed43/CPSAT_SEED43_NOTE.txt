@@ -1,0 +1,13 @@
+CP-SAT seed-43 runs added to this folder (queue_cpsat43_seed44.sh, Part A; 2026-11-27)
+====================================================================================
+- 8 runs: ta41, ta61, swv12, ta71 × CPSAT_1w / CPSAT_8w, runs/<instance>__CPSAT_*.
+- Runner: scripts/benchmark_large_seeds.jl --group=v1 --seed=43 --methods=CPSAT_1w,CPSAT_8w --no-aggregate.
+  It uses the same CP-SAT runner and validation as benchmark_large_v2/v3 (scripts/cpsat_jssp.py, OR-Tools 9.15.6755,
+  num_workers 1/8, random_seed 43, 1200 s, other parameters default).
+- Hint = initial_schedule. Before the runs, it is checked against the initial makespans of the five-method runs in this
+  folder and of results/benchmark_large_v1 (2620 / 3343 / 4327 / 6036).
+- The existing five-method runs in runs/ are untouched. Their run folders, progress rows and logs are kept.
+- Re-aggregated afterwards with all 7 methods (runs.csv, traces.csv, iterations.csv, comparison.csv, subproblems.csv,
+  types.csv, plots, seed_comparison incl. CP-SAT seed 42 from results/benchmark_large_cpsat_v1).
+  The previous aggregated files are in pre_cpsat_backup/.
+- environment of the CP-SAT runs: environment_cpsat_seed43.txt (environment.txt of the five-method runs is unchanged).

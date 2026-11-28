@@ -1,0 +1,32 @@
+iteration,type,candidate,k,budget,n_released,n_critical,n_blocks,n_free_y,n_tabu,n_border_ops,bb_candidate_index,improved
+1,BB,borders from block 1 (of 8),16,482,17,17,8,465,0,16,,true
+2,M,machine 8,13,378,18,9,7,369,0,,,false
+3,BB,borders from block 1 (of 7),24,698,25,25,7,685,1,24,,true
+4,TW,window 43 (r = 142),68,1977,72,9,8,1972,0,,,true
+5,BB,borders from block 1 (of 4),119,3479,146,40,4,3454,0,16,,true
+6,J,job 6,118,3432,130,8,13,3410,0,,,true
+7,BB,borders from block 1 (of 5),55,1601,64,39,5,1593,0,16,,true
+8,M,machine 7,62,1813,122,26,8,1797,0,,,true
+9,BB,borders from block 1 (of 12),17,502,18,18,12,497,0,18,,false
+10,TW,window 72 (r = 233),102,2974,113,19,12,2957,1,,,true
+11,BB,borders from block 1 (of 17),22,645,23,23,17,622,0,22,,false
+12,J,job 6,86,2499,91,22,17,2475,1,,,true
+13,BB,borders from block 1 (of 7),81,2362,92,54,7,2357,0,25,,true
+14,M,machine 8,63,1828,123,29,9,1824,0,,,true
+15,BB,borders from block 1 (of 7),80,2329,98,47,7,2310,0,26,,true
+16,TW,window 12 (r = 0),102,2972,113,16,9,2967,0,,,false
+17,BB,borders from block 1 (of 6),56,1637,68,47,6,1621,1,19,,true
+18,J,job 13,33,974,34,2,10,972,0,,,false
+19,BB,borders from block 1 (of 10),40,1186,43,43,10,1177,1,34,,true
+20,M,machine 9,65,1893,125,43,4,1875,0,,,true
+21,BB,borders from block 1 (of 14),67,1943,77,77,14,1934,0,43,,false
+22,TW,window 190 (r = 649),56,1646,59,11,14,1641,1,,,false
+23,BB,borders from block 1 (of 14),70,2044,85,85,14,2038,2,43,,false
+24,J,job 13,13,390,13,1,14,377,3,,,false
+25,BB,borders from block 1 (of 14),130,3793,161,88,14,3790,4,43,,false
+26,M,machine 9,134,3901,264,81,14,3900,5,,,true
+27,BB,borders from block 1 (of 14),77,2257,96,76,14,2244,0,44,,true
+28,TW,window 80 (r = 248),57,1655,59,10,11,1636,0,,,false
+29,BB,borders from block 1 (of 11),85,2485,104,80,11,2471,1,36,,true
+30,J,job 13,29,854,29,2,14,832,0,,,false
+31,BB,borders from block 1 (of 14),132,3844,159,81,14,3837,1,46,,false

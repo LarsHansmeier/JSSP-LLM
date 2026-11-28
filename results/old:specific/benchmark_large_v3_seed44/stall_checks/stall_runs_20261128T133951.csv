@@ -1,0 +1,2 @@
+instance,method,stalled,runtime,start,end,total_lost_s,sleep_overlap_s,reasons
+swv13,PolicyA_ScoreBased_fill,False,1200.0,2026-11-28 13:19:49,2026-11-28 13:39:49,0.5,0.0,

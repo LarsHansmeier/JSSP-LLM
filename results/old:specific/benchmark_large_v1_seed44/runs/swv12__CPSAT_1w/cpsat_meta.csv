@@ -1,0 +1,14 @@
+key,value
+instance,swv12
+num_workers,1
+time_limit,1200.0
+seed,44
+status,FEASIBLE
+objective,3212.0
+bound,2956.0
+build_time,0.0035791397094726562
+wall_time,1200.01817
+initial_makespan,4327
+peak_rss_mb,628.40625
+python,3.14.8
+ortools,9.15.6755

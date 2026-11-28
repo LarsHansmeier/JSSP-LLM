@@ -1,0 +1,2 @@
+instance,method,stalled,runtime,start,end,total_lost_s,sleep_overlap_s,reasons
+ta71,CPSAT_1w,False,1200.0,2026-11-27 11:46:57,2026-11-27 12:06:57,0.0,0.0,

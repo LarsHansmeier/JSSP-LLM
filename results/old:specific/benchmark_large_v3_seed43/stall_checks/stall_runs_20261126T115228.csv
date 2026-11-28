@@ -1,0 +1,2 @@
+instance,method,stalled,runtime,start,end,total_lost_s,sleep_overlap_s,reasons
+swv13,random,False,1200.0,2026-11-26 11:32:26,2026-11-26 11:52:26,0.6,0.0,

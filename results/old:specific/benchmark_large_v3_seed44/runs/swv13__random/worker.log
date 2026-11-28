@@ -1,0 +1,4 @@
+┌ Warning: swv13, iteration 149: subproblem solution (makespan 3995) rejected by the checker
+│   errors =
+│    1-element Vectoswv13 random (seed 44): incumbent 3896, runtime 1200.0 s, feasible true, peak RSS 1413.7 MB
+ain.JSSPLabSeed.JSSPLab ~/Repos/OR Lab B/src/matheuristic.jl:283

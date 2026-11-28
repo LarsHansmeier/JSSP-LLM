@@ -1,0 +1,6 @@
+F3 (axis -100..100 %):
+ta42 A seed range -124..-41 (end at -124 clipped)
+ta61 A seed range -131..-80 (end at -131 clipped)
+
+F7:
+

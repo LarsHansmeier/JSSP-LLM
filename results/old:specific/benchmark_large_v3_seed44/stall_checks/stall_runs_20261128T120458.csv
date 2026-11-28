@@ -1,0 +1,2 @@
+instance,method,stalled,runtime,start,end,total_lost_s,sleep_overlap_s,reasons
+swv13,gurobi,False,1200.0,2026-11-28 11:44:56,2026-11-28 12:04:56,0.0,0.0,

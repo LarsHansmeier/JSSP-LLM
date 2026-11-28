@@ -1,0 +1,42 @@
+2026-11-27 10:46:41  queue_cpsat43_seed44 started (pid 3661); julia: /Users/larshansmeier/.julia/juliaup/julia-1.13.4+0.aarch64.apple.darwin14/Julia-1.13.app/Contents/Resources/julia/bin/julia
+2026-11-27 10:46:41  no other benchmark process running
+2026-11-27 10:46:41  Part A: verifying the missing CP-SAT seed-43 pairs
+        CP-SAT seed-43 runs already DONE in benchmark_large_v1_seed43: none
+        still to run: [('swv12', 'CPSAT_1w'), ('swv12', 'CPSAT_8w'), ('ta41', 'CPSAT_1w'), ('ta41', 'CPSAT_8w'), ('ta61', 'CPSAT_1w'), ('ta61', 'CPSAT_8w'), ('ta71', 'CPSAT_1w'), ('ta71', 'CPSAT_8w')]
+        combined_13x2 seed-43 CP-SAT pairs: 18 present; missing there: [('swv12', 'CPSAT_1w'), ('swv12', 'CPSAT_8w'), ('ta41', 'CPSAT_1w'), ('ta41', 'CPSAT_8w'), ('ta61', 'CPSAT_1w'), ('ta61', 'CPSAT_8w'), ('ta71', 'CPSAT_1w'), ('ta71', 'CPSAT_8w')]
+2026-11-27 10:46:41  Part A: backed up 27 aggregated files of benchmark_large_v1_seed43 → pre_cpsat_backup/
+2026-11-27 10:46:41  Part A: backed up benchmark_large_combined_13x2 → pre_cpsat_backup/
+2026-11-27 13:05:01  driver for benchmark_large_v1_seed43 exited with code 0; 28/28 runs DONE
+2026-11-27 13:05:01  Part A: re-aggregating benchmark_large_v1_seed43 with all 7 methods
+2026-11-27 13:05:25  Part A check: CHECK OK: 28 runs, all DONE, feasible, run_check passed, free y in range, seed 43 everywhere
+        stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed43: 28 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan.csv, stall_runs.csv
+        STALLED_RUNS=
+2026-11-27 13:05:35  Part A: rebuilding benchmark_large_combined_13x2
+2026-11-27 13:05:52  Part A: combined_13x2 comparison_all.csv has 182 rows (expected 182)
+2026-11-27 13:05:52  step A_done complete
+2026-11-27 13:05:52  STATUS benchmark_large_v3_seed44: RUNNING — smoke test (ta42, 60 s, 7 methods, seed 44)
+2026-11-27 13:14:03  smoke driver exited with code 0
+2026-11-27 13:14:12  smoke check: CHECK OK: 7 runs, all DONE, feasible, run_check passed, free y in range, seed 44 everywhere
+        stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v3_seed44/smoke: 7 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan.csv, stall_runs.csv
+        STALLED_RUNS=
+2026-11-27 13:14:13  STATUS benchmark_large_v1_seed44: RUNNING — seed 44, group v1 (28 runs); see /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44/progress.csv
+2026-11-27 22:10:32  driver for benchmark_large_v1_seed44 exited with code 0; 28/28 runs DONE
+2026-11-27 22:10:55  check v1_seed44: CHECK OK: 28 runs, all DONE, feasible, run_check passed, free y in range, seed 44 everywhere
+        stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 28 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan.csv, stall_runs.csv
+        STALLED_RUNS=
+2026-11-27 22:11:04  STATUS benchmark_large_v1_seed44: DONE — 2026-11-27 22:11:04: 28 runs complete, checked, no stalled runs
+2026-11-27 22:11:04  STATUS benchmark_large_v2_seed44: RUNNING — seed 44, group v2 (28 runs); see /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v2_seed44/progress.csv
+2026-11-28 07:01:37  driver for benchmark_large_v2_seed44 exited with code 0; 28/28 runs DONE
+2026-11-28 07:02:00  check v2_seed44: CHECK OK: 28 runs, all DONE, feasible, run_check passed, free y in range, seed 44 everywhere
+        stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v2_seed44: 28 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan.csv, stall_runs.csv
+        STALLED_RUNS=
+2026-11-28 07:02:10  STATUS benchmark_large_v2_seed44: DONE — 2026-11-28 07:02:10: 28 runs complete, checked, no stalled runs
+2026-11-28 07:02:10  STATUS benchmark_large_v3_seed44: RUNNING — seed 44, group v3 (35 runs); see /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v3_seed44/progress.csv
+2026-11-28 18:29:56  driver for benchmark_large_v3_seed44 exited with code 0; 35/35 runs DONE
+2026-11-28 18:30:20  check v3_seed44: CHECK OK: 35 runs, all DONE, feasible, run_check passed, free y in range, seed 44 everywhere
+        stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v3_seed44: 35 runs scanned, 0 stalled; 62 system sleep intervals known (pmset); → stall_scan.csv, stall_runs.csv
+        STALLED_RUNS=
+2026-11-28 18:30:29  STATUS benchmark_large_v3_seed44: DONE — 2026-11-28 18:30:29: 35 runs complete, checked, no stalled runs
+2026-11-28 18:30:29  Part C: results/benchmark_large_combined_13x3
+2026-11-28 18:30:51  combined_13x3 exited with code 0; STATUS: DONE — 2026-11-28T18:30:50.989: 273 instance × seed × method cells
+2026-11-28 18:30:51  queue_cpsat43_seed44 finished

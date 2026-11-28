@@ -1,0 +1,188 @@
+== started by queue_cpsat43_seed44.sh 2026-11-27T13:14:13 (attempt 1)
+exported ta41 (30×20, initial makespan 2620) → /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44/input/ta41.json
+exported ta61 (50×20, initial makespan 3343) → /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44/input/ta61.json
+exported swv12 (50×10, initial makespan 4327) → /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44/input/swv12.json
+exported ta71 (100×20, initial makespan 6036) → /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44/input/ta71.json
+2026-11-27T13:14:24.534  hint check ta41: exported initial makespan 2620 = initial makespan of results/benchmark_large_v1_seed44 and results/benchmark_large_v1
+2026-11-27T13:14:24.542  hint check ta61: exported initial makespan 3343 = initial makespan of results/benchmark_large_v1_seed44 and results/benchmark_large_v1
+2026-11-27T13:14:24.542  hint check swv12: exported initial makespan 4327 = initial makespan of results/benchmark_large_v1_seed44 and results/benchmark_large_v1
+2026-11-27T13:14:24.542  hint check ta71: exported initial makespan 6036 = initial makespan of results/benchmark_large_v1_seed44 and results/benchmark_large_v1
+2026-11-27T13:14:24.543  ta41 random: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T133435.csv, stall_runs_20261127T133435.csv
+STALLED_RUNS=
+2026-11-27T13:34:35.301  ta41 random: done
+2026-11-27T13:34:35.315  ta61 gurobi: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T135445.csv, stall_runs_20261127T135445.csv
+STALLED_RUNS=
+2026-11-27T13:54:45.260  ta61 gurobi: done
+2026-11-27T13:54:45.273  swv12 PolicyA_ScoreBased_fill: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T141456.csv, stall_runs_20261127T141456.csv
+STALLED_RUNS=
+2026-11-27T14:14:56.556  swv12 PolicyA_ScoreBased_fill: done
+2026-11-27T14:14:56.569  ta71 PolicyB_StructureBased_v2: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T143508.csv, stall_runs_20261127T143508.csv
+STALLED_RUNS=
+2026-11-27T14:35:08.181  ta71 PolicyB_StructureBased_v2: done
+2026-11-27T14:35:08.194  ta41 gurobi: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T145517.csv, stall_runs_20261127T145517.csv
+STALLED_RUNS=
+2026-11-27T14:55:17.950  ta41 gurobi: done
+2026-11-27T14:55:17.952  ta61 PolicyA_ScoreBased_fill: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T151528.csv, stall_runs_20261127T151528.csv
+STALLED_RUNS=
+2026-11-27T15:15:28.756  ta61 PolicyA_ScoreBased_fill: done
+2026-11-27T15:15:28.758  swv12 PolicyB_StructureBased_v2: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T153539.csv, stall_runs_20261127T153539.csv
+STALLED_RUNS=
+2026-11-27T15:35:39.760  swv12 PolicyB_StructureBased_v2: done
+2026-11-27T15:35:39.761  ta71 PolicyC_Dynamic_v3: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T155551.csv, stall_runs_20261127T155551.csv
+STALLED_RUNS=
+2026-11-27T15:55:52.002  ta71 PolicyC_Dynamic_v3: done
+2026-11-27T15:55:52.004  ta41 PolicyA_ScoreBased_fill: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T161602.csv, stall_runs_20261127T161602.csv
+STALLED_RUNS=
+2026-11-27T16:16:02.368  ta41 PolicyA_ScoreBased_fill: done
+2026-11-27T16:16:02.369  ta61 PolicyB_StructureBased_v2: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T163613.csv, stall_runs_20261127T163613.csv
+STALLED_RUNS=
+2026-11-27T16:36:13.356  ta61 PolicyB_StructureBased_v2: done
+2026-11-27T16:36:13.357  swv12 PolicyC_Dynamic_v3: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T165625.csv, stall_runs_20261127T165625.csv
+STALLED_RUNS=
+2026-11-27T16:56:25.055  swv12 PolicyC_Dynamic_v3: done
+2026-11-27T16:56:25.056  ta71 random: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T171635.csv, stall_runs_20261127T171635.csv
+STALLED_RUNS=
+2026-11-27T17:16:35.405  ta71 random: done
+2026-11-27T17:16:35.406  ta41 PolicyB_StructureBased_v2: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T173646.csv, stall_runs_20261127T173646.csv
+STALLED_RUNS=
+2026-11-27T17:36:46.413  ta41 PolicyB_StructureBased_v2: done
+2026-11-27T17:36:46.414  ta61 PolicyC_Dynamic_v3: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T175658.csv, stall_runs_20261127T175658.csv
+STALLED_RUNS=
+2026-11-27T17:56:58.395  ta61 PolicyC_Dynamic_v3: done
+2026-11-27T17:56:58.395  swv12 random: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T181708.csv, stall_runs_20261127T181708.csv
+STALLED_RUNS=
+2026-11-27T18:17:08.726  swv12 random: done
+2026-11-27T18:17:08.727  ta71 gurobi: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T183718.csv, stall_runs_20261127T183718.csv
+STALLED_RUNS=
+2026-11-27T18:37:18.452  ta71 gurobi: done
+2026-11-27T18:37:18.453  ta41 PolicyC_Dynamic_v3: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T185730.csv, stall_runs_20261127T185730.csv
+STALLED_RUNS=
+2026-11-27T18:57:30.419  ta41 PolicyC_Dynamic_v3: done
+2026-11-27T18:57:30.419  ta61 random: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T191740.csv, stall_runs_20261127T191740.csv
+STALLED_RUNS=
+2026-11-27T19:17:40.792  ta61 random: done
+2026-11-27T19:17:40.793  swv12 gurobi: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T193749.csv, stall_runs_20261127T193749.csv
+STALLED_RUNS=
+2026-11-27T19:37:49.881  swv12 gurobi: done
+2026-11-27T19:37:49.881  ta71 PolicyA_ScoreBased_fill: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T195800.csv, stall_runs_20261127T195800.csv
+STALLED_RUNS=
+2026-11-27T19:58:00.247  ta71 PolicyA_ScoreBased_fill: done
+2026-11-27T19:58:00.248  ta41 CPSAT_1w: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T201802.csv, stall_runs_20261127T201802.csv
+STALLED_RUNS=
+2026-11-27T20:18:02.514  ta41 CPSAT_1w: done
+2026-11-27T20:18:02.514  ta61 CPSAT_1w: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T203803.csv, stall_runs_20261127T203803.csv
+STALLED_RUNS=
+2026-11-27T20:38:03.581  ta61 CPSAT_1w: done
+2026-11-27T20:38:03.581  swv12 CPSAT_1w: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T205804.csv, stall_runs_20261127T205804.csv
+STALLED_RUNS=
+2026-11-27T20:58:04.687  swv12 CPSAT_1w: done
+2026-11-27T20:58:04.687  ta71 CPSAT_1w: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T211805.csv, stall_runs_20261127T211805.csv
+STALLED_RUNS=
+2026-11-27T21:18:05.843  ta71 CPSAT_1w: done
+2026-11-27T21:18:05.844  ta41 CPSAT_8w: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T213807.csv, stall_runs_20261127T213807.csv
+STALLED_RUNS=
+2026-11-27T21:38:07.050  ta41 CPSAT_8w: done
+2026-11-27T21:38:07.051  ta61 CPSAT_8w: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T214035.csv, stall_runs_20261127T214035.csv
+STALLED_RUNS=
+2026-11-27T21:40:35.521  ta61 CPSAT_8w: done
+2026-11-27T21:40:35.521  swv12 CPSAT_8w: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T220036.csv, stall_runs_20261127T220036.csv
+STALLED_RUNS=
+2026-11-27T22:00:36.707  swv12 CPSAT_8w: done
+2026-11-27T22:00:36.708  ta71 CPSAT_8w: started
+stall check /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44: 1 runs scanned, 0 stalled; 68 system sleep intervals known (pmset); → stall_scan_20261127T221027.csv, stall_runs_20261127T221027.csv
+STALLED_RUNS=
+2026-11-27T22:10:27.007  ta71 CPSAT_8w: done
+aggregated 28 runs → /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44
+28×9 DataFrame
+ Row │ instance   method                     incumbent  primal_gap  status      runtime   feasible  peak_rss_mb  run_check
+     │ DataStri…  DataStri…                  Int64      Float64     DataStri…   Float64   Bool      Float64      String
+─────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ ta41       random                          2307   0.143211   TIME_LIMIT  1200.0        true       1267.4  full
+   2 │ ta41       gurobi                          2423   0.200694   TIME_LIMIT  1200.0        true       1368.5  full
+   3 │ ta41       PolicyA_ScoreBased_fill         2334   0.156591   TIME_LIMIT  1200.0        true       1326.8  full
+   4 │ ta41       PolicyB_StructureBased_v2       2206   0.0931615  TIME_LIMIT  1200.0        true       1472.0  full
+   5 │ ta41       PolicyC_Dynamic_v3              2242   0.111001   TIME_LIMIT  1200.0        true       1389.7  full
+   6 │ ta41       CPSAT_1w                        2122   0.0515362  FEASIBLE    1200.02       true        366.1  full
+   7 │ ta41       CPSAT_8w                        2103   0.0421209  FEASIBLE    1200.05       true       1577.4  full
+   8 │ ta61       random                          3007   0.0484658  TIME_LIMIT  1200.01       true       1420.5  full
+   9 │ ta61       gurobi                          3238   0.12901    TIME_LIMIT  1200.01       true       1377.8  full
+  10 │ ta61       PolicyA_ScoreBased_fill         3189   0.111925   TIME_LIMIT  1200.0        true       1384.6  full
+  11 │ ta61       PolicyB_StructureBased_v2       3029   0.0561367  TIME_LIMIT  1200.0        true       1508.2  full
+  12 │ ta61       PolicyC_Dynamic_v3              3011   0.0498605  TIME_LIMIT  1200.0        true       1403.4  full
+  13 │ ta61       CPSAT_1w                        3188   0.111576   FEASIBLE    1200.02       true        321.6  full
+  14 │ ta61       CPSAT_8w                        2868   0.0        OPTIMAL      147.365      true        860.6  cpsat optimal
+  15 │ swv12      random                          3867   0.287712   TIME_LIMIT  1200.0        true       1406.0  full
+  16 │ swv12      gurobi                          4229   0.408258   TIME_LIMIT  1200.0        true       1567.9  full
+  17 │ swv12      PolicyA_ScoreBased_fill         3845   0.280386   TIME_LIMIT  1200.0        true       1102.3  full
+  18 │ swv12      PolicyB_StructureBased_v2       3554   0.183483   TIME_LIMIT  1200.0        true       1419.9  full
+  19 │ swv12      PolicyC_Dynamic_v3              3712   0.236097   TIME_LIMIT  1200.0        true       1458.1  full
+  20 │ swv12      CPSAT_1w                        3212   0.0695971  FEASIBLE    1200.02       true        628.4  full
+  21 │ swv12      CPSAT_8w                        3103   0.0333     FEASIBLE    1200.09       true       1639.1  full
+  22 │ ta71       random                          5880   0.0761347  TIME_LIMIT  1200.01       true       1694.0  full
+  23 │ ta71       gurobi                          6016   0.101025   TIME_LIMIT  1200.25       true       2531.5  full
+  24 │ ta71       PolicyA_ScoreBased_fill         5884   0.0768668  TIME_LIMIT  1200.01       true       1850.1  full
+  25 │ ta71       PolicyB_StructureBased_v2       5690   0.0413616  TIME_LIMIT  1200.02       true       1436.8  full
+  26 │ ta71       PolicyC_Dynamic_v3              5819   0.0649707  TIME_LIMIT  1200.02       true       1820.1  full
+  27 │ ta71       CPSAT_1w                        6032   0.103953   FEASIBLE    1200.02       true        334.8  full
+  28 │ ta71       CPSAT_8w                        5464   0.0        OPTIMAL      589.134      true       1841.2  cpsat optimal
+aggregated 28 runs → /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44
+28×9 DataFrame
+ Row │ instance   method                     incumbent  primal_gap  status      runtime   feasible  peak_rss_mb  run_check
+     │ DataStri…  DataStri…                  Int64      Float64     DataStri…   Float64   Bool      Float64      String
+─────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ ta41       random                          2307   0.143211   TIME_LIMIT  1200.0        true       1267.4  full
+   2 │ ta41       gurobi                          2423   0.200694   TIME_LIMIT  1200.0        true       1368.5  full
+   3 │ ta41       PolicyA_ScoreBased_fill         2334   0.156591   TIME_LIMIT  1200.0        true       1326.8  full
+   4 │ ta41       PolicyB_StructureBased_v2       2206   0.0931615  TIME_LIMIT  1200.0        true       1472.0  full
+   5 │ ta41       PolicyC_Dynamic_v3              2242   0.111001   TIME_LIMIT  1200.0        true       1389.7  full
+   6 │ ta41       CPSAT_1w                        2122   0.0515362  FEASIBLE    1200.02       true        366.1  full
+   7 │ ta41       CPSAT_8w                        2103   0.0421209  FEASIBLE    1200.05       true       1577.4  full
+   8 │ ta61       random                          3007   0.0484658  TIME_LIMIT  1200.01       true       1420.5  full
+   9 │ ta61       gurobi                          3238   0.12901    TIME_LIMIT  1200.01       true       1377.8  full
+  10 │ ta61       PolicyA_ScoreBased_fill         3189   0.111925   TIME_LIMIT  1200.0        true       1384.6  full
+  11 │ ta61       PolicyB_StructureBased_v2       3029   0.0561367  TIME_LIMIT  1200.0        true       1508.2  full
+  12 │ ta61       PolicyC_Dynamic_v3              3011   0.0498605  TIME_LIMIT  1200.0        true       1403.4  full
+  13 │ ta61       CPSAT_1w                        3188   0.111576   FEASIBLE    1200.02       true        321.6  full
+  14 │ ta61       CPSAT_8w                        2868   0.0        OPTIMAL      147.365      true        860.6  cpsat optimal
+  15 │ swv12      random                          3867   0.287712   TIME_LIMIT  1200.0        true       1406.0  full
+  16 │ swv12      gurobi                          4229   0.408258   TIME_LIMIT  1200.0        true       1567.9  full
+  17 │ swv12      PolicyA_ScoreBased_fill         3845   0.280386   TIME_LIMIT  1200.0        true       1102.3  full
+  18 │ swv12      PolicyB_StructureBased_v2       3554   0.183483   TIME_LIMIT  1200.0        true       1419.9  full
+  19 │ swv12      PolicyC_Dynamic_v3              3712   0.236097   TIME_LIMIT  1200.0        true       1458.1  full
+  20 │ swv12      CPSAT_1w                        3212   0.0695971  FEASIBLE    1200.02       true        628.4  full
+  21 │ swv12      CPSAT_8w                        3103   0.0333     FEASIBLE    1200.09       true       1639.1  full
+  22 │ ta71       random                          5880   0.0761347  TIME_LIMIT  1200.01       true       1694.0  full
+  23 │ ta71       gurobi                          6016   0.101025   TIME_LIMIT  1200.25       true       2531.5  full
+  24 │ ta71       PolicyA_ScoreBased_fill         5884   0.0768668  TIME_LIMIT  1200.01       true       1850.1  full
+  25 │ ta71       PolicyB_StructureBased_v2       5690   0.0413616  TIME_LIMIT  1200.02       true       1436.8  full
+  26 │ ta71       PolicyC_Dynamic_v3              5819   0.0649707  TIME_LIMIT  1200.02       true       1820.1  full
+  27 │ ta71       CPSAT_1w                        6032   0.103953   FEASIBLE    1200.02       true        334.8  full
+  28 │ ta71       CPSAT_8w                        5464   0.0        OPTIMAL      589.134      true       1841.2  cpsat optimal
+seed comparison → /Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1_seed44/seed_comparison.csv / .md
