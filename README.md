@@ -1,122 +1,136 @@
-# OR Lab B – Assignment 1: JSSP mit MIP & Fix-and-Optimize
+# OR Lab B: JSSP with a MIP model, fix-and-optimize and neighbourhood policies
 
-## Ordnerstruktur
+Job shop scheduling with a JuMP/Gurobi MIP model and a fix-and-optimize matheuristic. Three neighbourhood-selection policies (A, B, C) are compared with a random baseline, the full model and CP-SAT on 12 large instances (Taillard, SWV, Yamada–Nakano) × 3 seeds, 20 minutes per run.
 
-```
-or-lab-b-a1/
-├── src/
-│   ├── JSSPLab.jl      Hauptmodul (bindet alles ein)
-│   ├── instance.jl     Instanz-Datenstruktur + Einlesen (Standard- & Taillard-Format)
-│   ├── jsplib.jl       Zugriff auf JSPLIB-Benchmarks (load_jsplib, list_jsplib, jsplib_info)
-│   ├── schedule.jl     Lösungsdarstellung, Makespan, Maschinenreihenfolgen
-│   ├── checker.jl      Unabhängiger Feasibility-Checker
-│   ├── initial.jl      Deterministische Startlösung (Prioritätsregel)
-│   ├── bounds.jl       Untere Schranken (trivial, Ein-Maschinen-Relaxierung)
-│   ├── model.jl        MIP-Modell (Manne, Big-M) + Anytime-Callback
-│   ├── matheuristic.jl Fix-and-Optimize (random_fao, austauschbares select_free)
-│   └── reference_neighborhoods.jl  window_free (Referenz fürs Tuning, keine Policy)
-├── scripts/
-│   ├── setup.jl        Einmalig: Pakete installieren, Gurobi testen
-│   ├── run_example.jl  Lädt Beispielinstanzen, baut Startlösung, prüft sie
-│   ├── run_anytime.jl  Anytime-Performance (gurobi | random_fao | both): CSV + Grafiken
-│   ├── tune_fao.jl     Parameter-Studie für random_fao (--selector=random|window)
-│   └── compare_tuning.jl  Vergleich random vs. window (results/tuning_window/)
-├── test/runtests.jl    Automatische Tests
-├── data/instances/     Instanzdateien (example3x3, ft06)
-│   └── jsplib/         162 JSPLIB-Benchmarks + metadata.csv (Optimum/Schranken)
-├── results/            Ergebnisse (CSV) – nicht im Git
-├── logs/               Suchverläufe – nicht im Git
-├── prompts/            Dokumentation der LLM-Nutzung
-└── report/             Bericht & Präsentation
-```
+## Folder structure
 
-## Erste Schritte
+| Folder | Content |
+|---|---|
+| `src/` | final solution: model, fix-and-optimize loop, policies A/B/C, checker, instance loader (module `JSSPLab`) |
+| `src/development/` | Policy D (hybrid), developed but not part of the final solution |
+| `scripts/` | final experiments: benchmark drivers, CP-SAT, calibration, report figures, stall check, setup |
+| `scripts/queues/` | shell chains that ran the final benchmark unattended |
+| `scripts/development/` | development benchmark (60 s; ft10, la21, ta01, swv12), tuning, early anytime experiments, example |
+| `scripts/development/verification/` | smoke run and baseline outputs of the repository restructuring (`REFACTOR_PLAN.md`) |
+| `scripts/archive/` | superseded scripts (report figures v1) |
+| `results/` | final results: `benchmark_large_*` (3 instance groups × seeds 42/43/44), CP-SAT seed 42 of group v1, three-seed evaluation, calibration, report figures |
+| `results/development/` | development benchmarks of all policy versions and early experiments |
+| `results/archive/` | superseded evaluations (`*_combined*`), smoke tests, queue state, report figures v1 |
+| `data/instances/` | JSPLIB instances and metadata (`jsplib/`), `ft06.txt`, `example3x3.txt` |
+| `test/` | test suite (`runtests.jl`) |
+| `report/archive/` | an outdated report version (zip) |
+| `docs/` | the initial README of the assignment |
+| `prompts/` | documentation of the LLM use |
+| `logs/` | empty |
 
-```bash
-cd or-lab-b-a1
-julia scripts/setup.jl                       # einmalig
-julia --project=. test/runtests.jl           # Tests
-julia --project=. scripts/run_example.jl     # Beispiel
-```
+## Where the final solution lives
 
-In VS Code: Ordner öffnen, unten links die Julia-Umgebung auf diesen Ordner setzen
-(oder in der REPL `] activate .`).
+| Part | File | Function / method name |
+|---|---|---|
+| MIP model (full model) | `src/model.jl` | `build_model`, `solve_model` (method `gurobi`) |
+| Fix-and-optimize loop | `src/matheuristic.jl` | `random_fao` |
+| Random baseline | `src/matheuristic.jl` | `random_free` (method `random`) |
+| Policy A (score-based, budget fill) | `src/score_based.jl` | `policyA_selector(fill_budget = true)` (method `PolicyA_ScoreBased_fill`) |
+| Policy B (structural neighbourhoods, v2) | `src/structure_based.jl` | `policyB_v2_selector` (method `PolicyB_StructureBased_v2`) |
+| Policy C (adaptive control, v3) | `src/dynamic_v3.jl` | `policyC_v3_selector` (method `PolicyC_Dynamic_v3`) |
+| Feasibility checker | `src/checker.jl` | `check_schedule` |
+| Instances, start solution, bounds | `src/instance.jl`, `src/jsplib.jl`, `src/initial.jl`, `src/bounds.jl` | `load_jsplib`, `initial_schedule`, `lower_bound` |
 
-## Konventionen
+**Files that also contain earlier versions:**
+- **Mixed files:** `score_based.jl` (Policy A top-k variant) and `structure_based.jl` (Policy B v1, fill variant, v3) also hold superseded versions. They are kept whole because the final versions share their code.
+- **Old Policy C:** `src/dynamic.jl` (C v1) and `src/dynamic_v2.jl` (C v2) are superseded but stay in `src/`, because Policy C v3 calls their functions.
+- **Window selection:** `src/reference_neighborhoods.jl` holds the window selection used in development and in the calibration.
 
-- Alles 1-basiert. Operation `(j, k)` = k-te Operation von Job j.
-- `inst.machine[j,k]`, `inst.ptime[j,k]`, Lösung als `Schedule(start)` mit `start[j,k]`.
-- Jede Lösung (auch von Gurobi) wird mit `check_schedule` geprüft.
-
-## Benchmark-Instanzen (JSPLIB)
-
-Aus https://github.com/tamy0612/JSPLIB: abz5–9, ft06/10/20, la01–40, orb01–10,
-swv01–20, ta01–80, yn1–4 (alle im Standardformat).
-
-```julia
-inst = load_jsplib("la01")
-jsplib_info("la01")      # (name, jobs, machines, optimum, lower, upper)
-list_jsplib(prefix = "la", max_jobs = 15)      # gefilterte Namensliste
-```
-
-`optimum === nothing` → nur Schranken bekannt (für ta71–80 auch keine Schranken).
-Hinweis: orb07 enthält eine Operation mit Bearbeitungszeit 0.
-
-## Anytime-Performance: Gurobi vs. Random Fix-and-Optimize
-
-Zwei Lösungsmethoden, gleiche Ausgaben, gleicher Zeit-Nullpunkt (Wanduhrzeit ab
-Methodenstart inkl. Startlösung und Modellaufbau):
-
-- `gurobi`: volles MIP (`solve_model`), Verlauf per Gurobi-Callback
-- `random_fao`: Random Fix-and-Optimize (`random_fao` in `src/matheuristic.jl`) –
-  Baseline für Policy A/B/C. Pro Iteration werden n Reihenfolgevariablen y freigegeben,
-  n zufällig aus `n_free_min:n_free_max` (Standard 200:800, fester Wert: min = max),
-  gedeckelt auf 75 % aller Maschinenpaare; alle anderen fixiert, dann löst Gurobi das
-  Teilproblem. Policies ersetzen nur
-  `select_free(inst, incumbent, history, rng, n_free_y)` → Vektor von Maschinenpaaren `(a, b)`
-  aus `machine_pairs(inst)`. Baseline `random_free`: zufällige Operationen, deren Paare (nächste
-  Nachbarn in der Maschinenreihenfolge zuerst) bis `n_free_y` erreicht ist.
-  Weitere Parameter: `sub_time_limit` (Standard 1 s), `accept_equal`, `seed`.
-  Bound = statische untere Schranke (`lower_bound`, `src/bounds.jl`).
-- Big-M: `build_model(inst; ub = ...)` setzt M = ub (Makespan einer bekannten Lösung) und
-  S ≤ ub − p, Cmax ≤ ub. `run_anytime.jl` nutzt für beide Methoden ub = Makespan der Startlösung.
+## Setup
 
 ```bash
-julia --project=. scripts/run_anytime.jl                          # beide Methoden + Vergleich, DEFAULT_INSTANCES, 60 s
-julia --project=. scripts/run_anytime.jl 30 ft10 la16              # eigene Auswahl
-julia --project=. scripts/run_anytime.jl --method=random_fao --nfree=200:800 --sub-time=1
-julia --project=. scripts/tune_fao.jl --dry-run                   # Grid & Dauer anzeigen
-julia --project=. scripts/tune_fao.jl --out=tuning_runde3         # Parameter-Studie (Standard-Grid ≈ 8 min)
-julia --project=. scripts/tune_fao.jl --nfree=100,200,400 --subtimes=1,5 ft10 ta41 --seeds=42,43
+julia scripts/setup.jl                                   # once: install the Julia packages, test Gurobi
+python3 -m venv .venv-cpsat && .venv-cpsat/bin/pip install ortools==9.15.6755   # CP-SAT (Python 3.14)
+julia --project=. test/runtests.jl                       # test suite
 ```
 
-**Referenz: zusammenhängende Teilprobleme (keine Policy).** `window_free`
-(`src/reference_neighborhoods.jl`) gibt die y-Paare der Operationen rund um einen zufälligen
-Zeitpunkt frei. Damit wird geprüft, ob zusammenhängende Teilprobleme bei gleichem `n_free_y`
-deutlich schwerer sind als zufällige. Ergebnisse in `results/tuning_window/` (`results/tuning/`
-bleibt unverändert); Vergleich in `comparison.csv` und `median_sub_time.png`:
+The test count varies slightly between runs, because some tests check every iteration of a run with a wall-clock limit; all must pass. All drivers write `environment.txt` (machine, Julia/Gurobi/Python/OR-Tools versions) into their result folder.
+
+## Reproducing the results
+
+Every command is run from the repository root. Each run takes 1200 s, and the drivers run one at a time.
+
+**Crash safety:**
+- A run is written to `<folder>/runs/<instance>__<method>.tmp` and renamed when complete.
+- A restart skips completed runs (`DONE`).
+- So running a driver again on an existing result folder only re-aggregates. To reproduce from scratch, use a new `--out=` folder where the driver supports it.
+
+### Final benchmark (12 evaluation instances + swv12 × 7 methods × 3 seeds)
+
+Instance groups: v1 = ta41, ta61, swv12, ta71; v2 = swv11, ta31, ta51, ta72; v3 = ta21, yn1, ta42, ta62, swv13.
 
 ```bash
-julia --project=. scripts/tune_fao.jl --selector=window --nfree=200,400,800,1600 --subtimes=1 --seeds=42
-julia --project=. scripts/compare_tuning.jl
+# seed 42
+julia --project=. scripts/benchmark_large.jl                 # v1, 5 methods      → results/benchmark_large_v1
+julia --project=. scripts/benchmark_cpsat.jl                 # v1, CP-SAT 1w/8w   → results/benchmark_large_cpsat_v1
+julia --project=. scripts/benchmark_large_v2.jl              # v2, 7 methods      → results/benchmark_large_v2
+julia --project=. scripts/benchmark_large_v3.jl --seed=42    # v3, 7 methods      → results/benchmark_large_v3
+# seed 43
+julia --project=. scripts/benchmark_seed.jl --seed=43        # v1, 5 methods      → results/benchmark_large_v1_seed43
+julia --project=. scripts/benchmark_large_seeds.jl --group=v1 --seed=43 --methods=CPSAT_1w,CPSAT_8w \
+      --out=benchmark_large_v1_seed43 --env-file=environment_cpsat_seed43.txt   # v1, CP-SAT (same folder)
+julia --project=. scripts/benchmark_large_v2_seed.jl --seed=43                  # → results/benchmark_large_v2_seed43
+julia --project=. scripts/benchmark_large_v3.jl --seed=43                       # → results/benchmark_large_v3_seed43
+# seed 44 (7 methods per group)
+julia --project=. scripts/benchmark_large_seeds.jl --group=v1 --seed=44         # → results/benchmark_large_v1_seed44
+julia --project=. scripts/benchmark_large_seeds.jl --group=v2 --seed=44         # → results/benchmark_large_v2_seed44
+julia --project=. scripts/benchmark_large_seeds.jl --group=v3 --seed=44         # → results/benchmark_large_v3_seed44
+# three-seed evaluation (reads the folders above)
+julia --project=. scripts/benchmark_large_seeds.jl --combined-13x3              # → results/benchmark_large_combined_13x3
 ```
 
-Ausgabe: `results/gurobi/`, `results/random_fao/` (je Seed: Verlauf, Iterations-Log;
-je Instanz: Median-Verlauf, Diagnose, Plot; `summary.csv` mit Mittel/Min/Max über Seeds,
-`summary_seeds.csv`), `results/comparison/` (Vergleichsgrafik je Instanz, `summary.csv`,
-`overview.png`), `results/tuning/` (Parameter-Studie). Jede Methode schreibt `params.json`.
-Kennzahlen: `gap_own_bound` (zur eigenen Schranke) und `primal_gap_bks` (zur besten bekannten Lösung).
+**Useful options:**
+- `--dry-run` prints the full configuration of every planned run without solving: `benchmark_seed.jl`, `benchmark_large_v2_seed.jl`, `benchmark_large_v3.jl`, `benchmark_large_seeds.jl`.
+- `--check` validates a folder, and `--aggregate` rebuilds the aggregated CSVs and plots.
+- `python3 scripts/stall_check.py results/<folder> --scan-dir=<dir>` checks runs for machine-sleep stalls.
 
-**Reproduzierbarkeit:** Jeder Zufall läuft über `MersenneTwister(seed)` mit Seed 42
-(`DEFAULT_SEED`); auch Gurobi bekommt `Seed = 42`. Standardmäßig wird nur Seed 42 gerechnet,
-weitere per `--seeds`. Da Teilprobleme mit Wanduhr-Zeitlimits gelöst werden, können Läufe auf
-anderer Hardware oder unter Last trotzdem leicht abweichen.
+`scripts/queues/` holds the unattended chains that ran these commands (`queue_seed43.sh`, `queue_v2_repair_seed43.sh`, `queue_v3.sh`, `queue_cpsat43_seed44.sh`). They contain absolute paths of the original machine.
 
-**Lange Läufe:** Die Skripte halten den Mac per `caffeinate` wach. Ein Ruhezustand würde
-die Wanduhr weiterlaufen lassen und Zeitlimits/Anytime-Kurven verfälschen.
+### CP-SAT
 
-## Nächste Schritte
+`scripts/benchmark_cpsat.jl` covers group v1, seed 42 (above). All other CP-SAT runs are the methods `CPSAT_1w`/`CPSAT_8w` of the benchmark drivers.
 
-1. Instanzauswahl für die Experimente aus JSPLIB festlegen
-2. `policies.jl`: Policy A/B/C als eigene `select_free`-Funktionen
-3. `experiments.jl`: Benchmark mit Logging der Anytime-Performance
+The solver itself is `scripts/cpsat_jssp.py`, warm-started with the same initial schedule, which `scripts/export_instances.jl` exports:
+
+```bash
+julia --project=. scripts/export_instances.jl --out=<dir> --instances=ft06
+.venv-cpsat/bin/python scripts/cpsat_jssp.py --input <dir>/ft06.json --output <dir>/ft06_cpsat --workers 1 --time 5 --seed 42
+```
+
+### Calibration (sub-problem size vs. difficulty)
+
+**Caution:** without `CALIB_SMOKE` these scripts write into their result folders (`results/calibration_v1`, `results/calibration_v2/seed<SEED>`) and replace the files there. The same applies to `make_report_figures_v2.jl` without `REPORT_FIGURES_OUT`.
+
+```bash
+julia --project=. scripts/calibrate_subproblems.jl                      # seed 42 → results/calibration_v1  (≈ 20 min)
+CALIB_SEED=43 julia --project=. scripts/calibrate_subproblems_seed.jl   # → results/calibration_v2/seed43   (≈ 20 min)
+CALIB_SEED=44 julia --project=. scripts/calibrate_subproblems_seed.jl   # → results/calibration_v2/seed44
+CALIB_SMOKE=<dir> julia --project=. scripts/calibrate_subproblems_seed.jl   # 1-minute functional test into <dir>
+```
+
+### Report figures and tables
+
+```bash
+julia --project=. scripts/make_report_figures_v2.jl                     # → results/report_figures_v2  (≈ 1 min, no solver)
+REPORT_FIGURES_OUT=<dir> julia --project=. scripts/make_report_figures_v2.jl   # same, into another folder
+```
+
+It reads the final benchmark folders, `calibration_v1`/`calibration_v2` and the development folders in `results/development/`, cross-checks against `benchmark_large_combined_13x3`, and runs the stall check on every input. `results/report_figures_v2/README.md` documents every figure and table; `FACTS.md` there answers the factual questions about the code.
+
+## Development and archived material
+
+- **Development:** `src/development/` (Policy D), `scripts/development/` (development benchmark `benchmark_window.jl`, tuning, anytime experiments) and `results/development/` (one folder per developed policy version, e.g. `benchmark_policyB_v2`).
+- **Archive:** `scripts/archive/` and `results/archive/` hold superseded evaluations and figures, smoke tests and the state of the last benchmark queue. `report/archive/` holds an outdated report version, and `docs/README_initial.md` the initial README.
+
+## Repository restructuring (Dec 2026)
+
+Commit 9e5a674 moved all result folders into `results/old:specific/`. After that, the benchmark drivers could no longer find their inputs: they look up `results/benchmark_large_*` directly, so for example `benchmark_large_seeds.jl --dry-run` failed with "no file at results/benchmark_large_v1/reference_values.csv".
+
+The restructuring on branch `refactor/repo-structure` moved the final folders back to `results/` (development and superseded ones into `results/development/` and `results/archive/`). This makes those inputs reachable again.
+
+Nothing else changed functionally. The tests, a deterministic smoke run and the CSV checksums of the figure script were verified before and after. `REFACTOR_PLAN.md` lists the plan, the verification and every moved file (old → new).

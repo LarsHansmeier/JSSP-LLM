@@ -1,0 +1,41 @@
+ERROR: LoadError: ArgumentError: no file at "/Users/larshansmeier/Repos/OR Lab B/results/benchmark_large_v1/reference_values.csv" — a String source is a file path (or an http(s):// URL); wrap literal data in IOBuffer
+Stacktrace:
+  [1] resolvesource(f::CSV.LocalFile; buffer_in_memory::Bool, prefetch::Bool, workers::Vector{Task})
+    @ CSV ~/.julia/packages/CSV/sDJIi/src/api.jl:199
+  [2] resolvesource
+    @ ~/.julia/packages/CSV/sDJIi/src/api.jl:196 [inlined]
+  [3] resolvesource(s::String; buffer_in_memory::Bool, prefetch::Bool, workers::Vector{Task})
+    @ CSV ~/.julia/packages/CSV/sDJIi/src/api.jl:186
+  [4] resolvesource
+    @ ~/.julia/packages/CSV/sDJIi/src/api.jl:174 [inlined]
+  [5] _prepareindexed(source::String, schemanames::Nothing; kw::@Kwargs{parallel::Bool, ntasks::Nothing, maxproblems::Int64, validate::Bool})
+    @ CSV ~/.julia/packages/CSV/sDJIi/src/api.jl:1188
+  [6] _prepareindexed
+    @ ~/.julia/packages/CSV/sDJIi/src/api.jl:1182 [inlined]
+  [7] _file(source::Any, types::Any, select::Any, drop::Any, scan::Any, pool::Any, downcast::Bool, transpose::Bool, stringtype::Type, on_error::Symbol, maxproblems::Int64, ntasks::Union{Nothing, Int64}, parallel::Bool, validate::Bool, kw::Any)
+    @ CSV ~/.julia/packages/CSV/sDJIi/src/api.jl:1322
+  [8] #_file#118
+    @ ~/.julia/packages/CSV/sDJIi/src/api.jl:1276 [inlined]
+  [9] _file
+    @ ~/.julia/packages/CSV/sDJIi/src/api.jl:1262 [inlined]
+ [10] File
+    @ ~/.julia/packages/CSV/sDJIi/src/api.jl:1259 [inlined]
+ [11] read(source::String, sink::Type{DataFrames.DataFrame}; kw::@Kwargs{})
+    @ CSV ~/.julia/packages/CSV/sDJIi/src/api.jl:2384
+ [12] read
+    @ ~/.julia/packages/CSV/sDJIi/src/api.jl:2384 [inlined]
+ [13] load_group!(g::String)
+    @ Main.JSSPLabLargeSeeds ~/Repos/OR Lab B/scripts/benchmark_large_seeds.jl:491
+ [14] main(args::Vector{String})
+    @ Main.JSSPLabLargeSeeds ~/Repos/OR Lab B/scripts/benchmark_large_seeds.jl:1051
+ [15] main()
+    @ Main.JSSPLabLargeSeeds ~/Repos/OR Lab B/scripts/benchmark_large_seeds.jl:1046
+ [16] top-level scope
+    @ ~/Repos/OR Lab B/scripts/benchmark_large_seeds.jl:1083
+ [17] include(mod::Module, _path::String)
+    @ Base ./Base.jl:309
+ [18] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:344
+ [19] _start()
+    @ Base ./client.jl:577
+in expression starting at /Users/larshansmeier/Repos/OR Lab B/scripts/benchmark_large_seeds.jl:1083

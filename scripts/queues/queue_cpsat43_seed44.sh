@@ -10,7 +10,7 @@
 # Rerunning the script skips every completed step (markers in results/queue_cpsat43_seed44_state/, STATUS DONE)
 # and every completed run (DONE folders); an interrupted run is redone from scratch.
 # Start:
-#   nohup caffeinate -ims bash scripts/queue_cpsat43_seed44.sh > results/queue_cpsat43_seed44.log 2>&1 &
+#   nohup caffeinate -ims bash scripts/queues/queue_cpsat43_seed44.sh > results/queue_cpsat43_seed44.log 2>&1 &
 # =============================================================================
 set -u
 
@@ -19,9 +19,9 @@ JULIA="/Users/larshansmeier/.julia/juliaup/julia-1.13.4+0.aarch64.apple.darwin14
 PY="$ROOT/.venv-cpsat/bin/python"
 DRV="$ROOT/scripts/benchmark_large_seeds.jl"
 R="$ROOT/results"
-STATE="$R/queue_cpsat43_seed44_state"
+STATE="$R/archive/queue_cpsat43_seed44_state"
 V1S43="$R/benchmark_large_v1_seed43"
-C2="$R/benchmark_large_combined_13x2"
+C2="$R/archive/benchmark_large_combined_13x2"
 
 log()    { echo "$(date '+%Y-%m-%d %H:%M:%S')  $*"; }
 status() { echo "$2" > "$1/STATUS.txt"; log "STATUS $(basename "$1"): $2"; }

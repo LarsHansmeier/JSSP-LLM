@@ -9,7 +9,7 @@
 #   B. v2 with seed 43 → results/benchmark_large_v2_seed43 (smoke test on ta31 first, stall
 #      check after every run), seed comparison, results/benchmark_large_combined_2seeds
 # Start:
-#   nohup caffeinate -ims bash scripts/queue_v2_repair_seed43.sh > results/benchmark_large_v2_seed43/queue.log 2>&1 &
+#   nohup caffeinate -ims bash scripts/queues/queue_v2_repair_seed43.sh > results/benchmark_large_v2_seed43/queue.log 2>&1 &
 # Status: results/benchmark_large_v2_seed43/STATUS.txt (WAITING / RUNNING …, finally DONE or FAILED).
 # =============================================================================
 set -u

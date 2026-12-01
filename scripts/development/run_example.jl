@@ -3,7 +3,7 @@
 
 # Activate the project environment if not done yet (otherwise e.g. JuMP is missing).
 import Pkg
-const _ROOT = normpath(joinpath(@__DIR__, ".."))
+const _ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 Base.active_project() == joinpath(_ROOT, "Project.toml") || Pkg.activate(_ROOT; io = devnull)
 
 # Own module: when re-run in the same REPL it is replaced completely
@@ -11,10 +11,10 @@ Base.active_project() == joinpath(_ROOT, "Project.toml") || Pkg.activate(_ROOT; 
 # Variables are then reachable in the REPL, e.g. via JSSPLabExample.inst.
 module JSSPLabExample
 
-include(joinpath(@__DIR__, "..", "src", "JSSPLab.jl"))
+include(joinpath(@__DIR__, "..", "..", "src", "JSSPLab.jl"))
 using .JSSPLab
 
-datadir = joinpath(@__DIR__, "..", "data", "instances")
+datadir = joinpath(@__DIR__, "..", "..", "data", "instances")
 
 for file in ["example3x3.txt", "ft06.txt"]
     println("\n" * "="^60)

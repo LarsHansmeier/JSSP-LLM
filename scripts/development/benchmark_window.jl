@@ -27,16 +27,16 @@
 # =============================================================================
 
 import Pkg
-Pkg.activate(normpath(joinpath(@__DIR__, "..")); io = devnull)
+Pkg.activate(normpath(joinpath(@__DIR__, "..", "..")); io = devnull)
 ENV["GKSwstype"] = "100"     # GR without window (file output)
 
 module JSSPLabBenchmark
 
 using CSV, DataFrames, Plots, Statistics
-include(joinpath(@__DIR__, "..", "src", "JSSPLab.jl"))
+include(joinpath(@__DIR__, "..", "..", "src", "JSSPLab.jl"))
 using .JSSPLab
 
-const RESULTS = normpath(joinpath(@__DIR__, "..", "results"))
+const RESULTS = normpath(joinpath(@__DIR__, "..", "..", "results", "development"))
 const METHODS = ["gurobi", "random", "window", "PolicyA_ScoreBased", "PolicyA_ScoreBased_fill",
                  "PolicyB_StructureBased", "PolicyB_StructureBased_fill", "PolicyB_StructureBased_v2",
                  "PolicyB_StructureBased_v3", "PolicyC_Dynamic", "PolicyC_Dynamic_v2",

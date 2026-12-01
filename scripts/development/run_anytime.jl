@@ -51,20 +51,20 @@
 # =============================================================================
 
 import Pkg
-const _ROOT = normpath(joinpath(@__DIR__, ".."))
+const _ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 Base.active_project() == joinpath(_ROOT, "Project.toml") || Pkg.activate(_ROOT; io = devnull)
 ENV["GKSwstype"] = "100"     # GR without window (file output)
 
 module JSSPLabAnytime
 
 using CSV, DataFrames, Plots, Dates, Statistics
-include(joinpath(@__DIR__, "..", "src", "JSSPLab.jl"))
+include(joinpath(@__DIR__, "..", "..", "src", "JSSPLab.jl"))
 using .JSSPLab
 
-const ROOT = normpath(joinpath(@__DIR__, ".."))
+const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 const METHODS = (:gurobi, :random_fao)
-method_dir(method::Symbol) = joinpath(ROOT, "results", string(method))
-const COMPARISON_DIR = joinpath(ROOT, "results", "comparison")
+method_dir(method::Symbol) = joinpath(ROOT, "results", "development", string(method))
+const COMPARISON_DIR = joinpath(ROOT, "results", "development", "comparison")
 const METHOD_STYLE = Dict(:gurobi => (color = :royalblue, label = "Gurobi (volles MIP)"),
                           :random_fao => (color = :seagreen, label = "Random FaO"))
 

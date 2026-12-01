@@ -1,0 +1,202 @@
+stall check:
+  benchmark_large_v1: 20 runs scanned, 0 flagged
+  benchmark_large_v1_seed43: 28 runs scanned, 0 flagged
+  benchmark_large_v1_seed44: 28 runs scanned, 0 flagged
+  benchmark_large_v2: 28 runs scanned, 0 flagged
+  benchmark_large_v2_seed43: 28 runs scanned, 0 flagged
+  benchmark_large_v2_seed44: 28 runs scanned, 0 flagged
+  benchmark_large_v3: 35 runs scanned, 0 flagged
+  benchmark_large_v3_seed43: 35 runs scanned, 0 flagged
+  benchmark_large_v3_seed44: 35 runs scanned, 0 flagged
+  benchmark_large_cpsat_v1: 8 runs scanned, 0 flagged
+reference values v2:
+  reference changes: ta41 2018→2006, swv11 2991→2983
+loading the final benchmark (252 runs)
+  ranks (makespan-based) identical to combined_13x3 for all 180 non-CP-SAT runs; reference change does not affect them
+  cross-check vs combined_13x3: 252 runs identical (max |Δ primal integral| 0e+00)
+tables:
+  wrote T1_overall, T1_sign_tests, T2_per_instance
+Part A:
+  wrote F1_rank_heatmap.pdf/.png/.csv
+  wrote F1c_rank_boxplot.pdf/.png/.csv
+  wrote F2_anytime_aggregated.pdf/.png/.csv
+  wrote F2b_anytime_aggregated_panels.pdf/.png/.csv
+  wrote F2_anytime_lines.pdf/.png/.csv
+  wrote F2_anytime_all_bands.pdf/.png/.csv
+  wrote F2_anytime_bands_panels.pdf/.png/.csv
+  wrote F3_gap_by_group.pdf/.png/.csv
+  wrote F3b_gap_by_group_policies.pdf/.png/.csv
+  wrote F4_anytime_examples.pdf/.png/.csv
+  wrote F4b_anytime_examples_policies.pdf/.png/.csv
+  wrote F5_neighbourhood_types.pdf/.png/.csv
+  wrote F6_subproblems.pdf/.png/.csv
+  wrote F7_solve_efficiency.pdf/.png/.csv
+Part D:
+  wrote F8a_cpsat_anytime.pdf/.png/.csv
+  wrote F8b_cpsat_by_group.pdf/.png/.csv
+Part B:
+  wrote T_dev.tex/.csv
+  wrote F9_policyB_types_dev.pdf/.png/.csv
+  wrote T_dev_policyB_v1_types.csv
+Part C:
+  wrote C1_calibration_time_to_opt.pdf/.png/.csv
+  wrote C2_calibration_p_improve.pdf/.png/.csv
+  wrote C3_calibration_rate.pdf/.png/.csv
+
+T1:
+5×10 DataFrame
+ Row │ method      n_runs  mean_gap   median_gap  mean_primal_integral  mean_rank  best_of_five  wins_vs_random  losses_vs_random  ties_vs_random
+     │ String      Int64   Float64    Float64     Float64               Float64    Int64         Int64?          Int64?            Int64?
+─────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Random          36  0.110972    0.0757156               13.637     2.61111             4         missing           missing         missing
+   2 │ Policy A        36  0.144607    0.130297                16.0959    3.93056             1               5                31               0
+   3 │ Policy B        36  0.0764431   0.0661922               10.1152    1.52778            24              29                 7               0
+   4 │ Policy C        36  0.0993846   0.064429                12.6759    2.22222             7              24                12               0
+   5 │ Full model      36  0.163444    0.129707                17.6697    4.70833             0               0                36               0
+sign tests:
+8×7 DataFrame
+ Row │ comparison             level                n      wins   losses  ties   p_two_sided
+     │ String                 String               Int64  Int64  Int64   Int64  Float64
+─────┼──────────────────────────────────────────────────────────────────────────────────────
+   1 │ Policy B vs. Random    per run                 36     29       7      0  0.000312551
+   2 │ Policy B vs. Random    per instance median     12     11       1      0  0.00634766
+   3 │ Policy C vs. Random    per run                 36     24      12      0  0.0652453
+   4 │ Policy C vs. Random    per instance median     12     10       2      0  0.0385742
+   5 │ Policy A vs. Random    per run                 36      5      31      0  1.29135e-5
+   6 │ Policy A vs. Random    per instance median     12      2      10      0  0.0385742
+   7 │ Policy B vs. Policy C  per run                 36     26      10      0  0.011331
+   8 │ Policy B vs. Policy C  per instance median     12      9       3      0  0.145996
+F5 (mean over runs):
+7×8 DataFrame
+ Row │ policy    type    kind     runs_for_share  mean_share  runs_for_success  mean_success_rate  median_success_rate
+     │ String    String  String   Int64           Float64     Int64             Float64            Float64
+─────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Policy B  BB      block                36   0.61717                  36          0.238891             0.195772
+   2 │ Policy B  M       machine              36   0.144037                 36          0.136524             0.0847154
+   3 │ Policy B  J       job                  36   0.12418                  36          0.116533             0.0715194
+   4 │ Policy B  TW      window               36   0.114612                 36          0.0760762            0.0471175
+   5 │ Policy C  CB      block                36   0.836329                 36          0.303219             0.322397
+   6 │ Policy C  TW      window               36   0.109534                 36          0.0487379            0.0341905
+   7 │ Policy C  MA      machine              36   0.0541365                36          0.0215099            0.0131739
+runs without improvement: Dict("PolicyC_Dynamic_v3" => 0, "PolicyB_StructureBased_v2" => 0)
+
+F5 pooled:
+7×6 DataFrame
+ Row │ policy    type    iterations  improving  success_rate  share_of_improvements
+     │ String    String  Int64       Int64      Float64       Float64
+─────┼──────────────────────────────────────────────────────────────────────────────
+   1 │ Policy B  BB            9949       1670     0.167856               0.664544
+   2 │ Policy B  M             5113        333     0.0651281              0.132511
+   3 │ Policy B  J             5081        283     0.0556977              0.112614
+   4 │ Policy B  TW            5659        227     0.0401131              0.0903303
+   5 │ Policy C  CB            9640       2170     0.225104               0.859406
+   6 │ Policy C  TW           16563        247     0.0149128              0.0978218
+   7 │ Policy C  MA            7191        108     0.0150188              0.0427723
+F7 overall:
+4×10 DataFrame
+ Row │ method    pooled_rate_optimal  pooled_rate_time_limited  pooled_ratio  share_improvement_from_optimal  share_solve_time_in_time_limited  runs_with_both_rates_positive  median_per_run_ratio  runs_without_time_limited_gain  runs_without_time_limited_subproblems
+     │ String    Float64              Float64                   Float64       Float64                         Float64                           Int64                          Float64               Int64                           Int64
+─────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Random               0.237839                  0.240356      0.989528                        0.639641                          0.357936                             29               1.99962                               7                                      0
+   2 │ Policy A             0.164269                  0.150826      1.08913                         0.506357                          0.514982                             32               3.08834                               4                                      0
+   3 │ Policy B             0.537578                  0.237268      2.2657                          0.484807                          0.706547                             36               4.64723                               0                                      0
+   4 │ Policy C             0.72553                   0.133704      5.42637                         0.648975                          0.745875                             36               7.43886                               0                                      0
+CP-SAT summary:
+6×10 DataFrame
+ Row │ group    n_runs  median_gap_pct_Random  median_gap_pct_Policy_B  median_gap_pct_Policy_C  median_gap_pct_CP-SAT_1_worker  median_gap_pct_CP-SAT_8_workers  policyB_wins_vs_cpsat1w  policyB_losses_vs_cpsat1w  ties
+     │ String   Int64   Float64                Float64                  Float64                  Float64                         Float64                          Int64                    Int64                      Int64
+─────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ 20×20         6                3.61522                  1.32688                  2.20588                        0.878798                         0.961538                        2                          4      0
+   2 │ 30 jobs       9                8.35482                  7.65306                  4.95101                        5.20887                          2.06292                         2                          7      0
+   3 │ 50 jobs       9               10.4915                   6.52174                 10.3869                         5.99512                          0.0                             4                          5      0
+   4 │ SWV           6               29.5342                  18.3233                  23.4179                         5.35583                          1.52159                         0                          6      0
+   5 │ 100×20        6                5.94422                  4.15262                  6.24158                        7.72052                          0.0                             5                          1      0
+   6 │ All          36                7.57156                  6.61922                  6.4429                         5.36366                          0.479078                       13                         23      0
+T_dev:
+13×8 DataFrame
+ Row │ version                            method                       ft10        la21        ta01       swv12     mean       ended_before_60s
+     │ String                             String                       Float64     Float64     Float64    Float64   Float64    String
+─────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Full model                         gurobi                       0.0         0.0152964   0.0113729  0.418248  0.111229   ft10: 10.4 s
+   2 │ Random                             random                       0.0397849   0.0172084   0.0552396  0.322011  0.108561
+   3 │ Window                             window                       0.00860215  0.0114723   0.0138099  0.354645  0.0971324
+   4 │ Policy A v1: age term, top-k       PolicyA_ScoreBased           0.111828    0.0869981   0.0828595  0.402597  0.171071
+   5 │ Policy A v2: frequency term, top…  PolicyA_ScoreBased           0.0387097   0.0783939   0.0593014  0.349983  0.131597
+   6 │ Policy A v3: frequency term, bud…  PolicyA_ScoreBased           0.0397849   0.0516252   0.0714866  0.377289  0.135047
+   7 │ Policy B v1: CB/M/J/TW round rob…  PolicyB_StructureBased       0.0387097   0.0353728   0.0251828  0.340326  0.109898
+   8 │ Policy B v1 fill: budget fill      PolicyB_StructureBased_fill  0.0107527   0.0143403   0.0170593  0.380619  0.105693
+   9 │ Policy B v2: block borders, weig…  PolicyB_StructureBased_v2    0.00645161  0.00669216  0.0178716  0.311355  0.0855927
+  10 │ Policy B v3: diverse BB candidat…  PolicyB_StructureBased_v3    0.00645161  0.00669216  0.0178716  0.359973  0.0977472
+  11 │ Policy C v1: k in operations, fi…  PolicyC_Dynamic              0.0387097   0.0478011   0.0316816  0.405594  0.130947
+  12 │ Policy C v2: free-y target, dupl…  PolicyC_Dynamic_v2           0.0376344   0.0219885   0.0235581  0.395604  0.119696   ft10: 3.0 s; la21: 27.1 s; ta01:…
+  13 │ Policy C v3: epsilon switch, sch…  PolicyC_Dynamic_v3           0.0376344   0.0219885   0.0235581  0.346986  0.107542   ft10: 5.1 s; la21: 40.8 s; ta01:…
+F9:
+8×8 DataFrame
+ Row │ policy       instance  iterations  bb_due  bb_used  bb_share   bb_turns_lost  bb_candidates_passed_over
+     │ String       String    Int64       Int64   Int64    Float64    Int64          Int64
+─────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Policy B v2  ft10            1593     797       36  0.0225989            761                          0
+   2 │ Policy B v2  la21             427     214      149  0.348946              65                          0
+   3 │ Policy B v2  ta01            2975    1488      158  0.0531092           1331                          0
+   4 │ Policy B v2  swv12            248     124      124  0.5                    0                         19
+   5 │ Policy B v3  ft10            1563     782      115  0.0735765            667                        162
+   6 │ Policy B v3  la21            1144     572      549  0.479895              23                        634
+   7 │ Policy B v3  ta01            2964    1482      361  0.121795            1121                        396
+   8 │ Policy B v3  swv12            242     121      120  0.495868               1                         63
+Policy B V1 types:
+40×12 DataFrame
+ Row │ variant         instance  type      iterations  improving  success_rate      share_of_improvements  share_of_iterations  iterations_due  due_but_other_type_used  own_candidate_shorter_than_released  released_below_k
+     │ String          String    String    Int64       Int64      Float64?          Float64                Float64              Int64?          Int64?                   Int64                                Int64
+─────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Version 1       ft10      CB                55          2        0.0363636                0.2                 0.008579             1603                     1548                                   55                 0
+   2 │ Version 1       ft10      M                173          1        0.00578035               0.1                 0.0269849            1603                     1499                                  173                 0
+   3 │ Version 1       ft10      J                245          4        0.0163265                0.4                 0.0382156            1603                     1440                                  245                 0
+   4 │ Version 1       ft10      TW              1104          3        0.00271739               0.3                 0.172204             1602                     1196                                    0                 0
+   5 │ Version 1       ft10      fallback        4834          0        0.0                      0.0                 0.754017          missing                  missing                                    0                 0
+   6 │ Version 1       la21      CB               225          2        0.00888889               0.2                 0.116883              482                      257                                  222                 0
+   7 │ Version 1       la21      M                478          2        0.0041841                0.2                 0.248312              481                      132                                  458                 0
+   8 │ Version 1       la21      J                651          3        0.00460829               0.3                 0.338182              481                       27                                  651                 0
+   9 │ Version 1       la21      TW               571          3        0.00525394               0.3                 0.296623              481                        0                                    0                 0
+  10 │ Version 1       la21      fallback           0          0  missing                        0.0                 0.0               missing                  missing                                    0                 0
+  11 │ Version 1       ta01      CB               284          5        0.0176056                0.277778            0.0706468            1005                      721                                  279                 0
+  12 │ Version 1       ta01      M               1036          3        0.00289575               0.166667            0.257711             1005                      346                                  995                 0
+  13 │ Version 1       ta01      J                985          5        0.00507614               0.277778            0.245025             1005                      244                                  951                 0
+  14 │ Version 1       ta01      TW              1715          5        0.00291545               0.277778            0.426617             1005                        0                                    0                 0
+  15 │ Version 1       ta01      fallback           0          0  missing                        0.0                 0.0               missing                  missing                                    0                 0
+  16 │ Version 1       swv12     CB                42         13        0.309524                 0.351351            0.254545               42                        0                                    0                 0
+  17 │ Version 1       swv12     M                 41          8        0.195122                 0.216216            0.248485               41                        0                                    0                 0
+  18 │ Version 1       swv12     J                 41         12        0.292683                 0.324324            0.248485               41                        0                                   16                 0
+  19 │ Version 1       swv12     TW                41          4        0.097561                 0.108108            0.248485               41                        0                                    0                 0
+  20 │ Version 1       swv12     fallback           0          0  missing                        0.0                 0.0               missing                  missing                                    0                 0
+  21 │ Version 1 fill  ft10      CB                53          3        0.0566038                0.333333            0.0311765             425                      372                                   53                 0
+  22 │ Version 1 fill  ft10      M                163          2        0.0122699                0.222222            0.0958824             425                      324                                  163                 0
+  23 │ Version 1 fill  ft10      J                123          2        0.0162602                0.222222            0.0723529             425                      310                                  123                 0
+  24 │ Version 1 fill  ft10      TW               173          2        0.0115607                0.222222            0.101765              425                      299                                   18                 0
+  25 │ Version 1 fill  ft10      fallback        1188          0        0.0                      0.0                 0.698824          missing                  missing                                    0                 0
+  26 │ Version 1 fill  la21      CB               117          7        0.0598291                0.368421            0.250535              117                        0                                  117                 0
+  27 │ Version 1 fill  la21      M                117          5        0.042735                 0.263158            0.250535              117                        0                                  117                 0
+  28 │ Version 1 fill  la21      J                117          2        0.017094                 0.105263            0.250535              117                        0                                  117                 0
+  29 │ Version 1 fill  la21      TW               116          5        0.0431034                0.263158            0.248394              116                        0                                   26                 0
+  30 │ Version 1 fill  la21      fallback           0          0  missing                        0.0                 0.0               missing                  missing                                    0                 0
+  31 │ Version 1 fill  ta01      CB               688          8        0.0116279                0.380952            0.213069              808                      120                                  688                 0
+  32 │ Version 1 fill  ta01      M                926          4        0.00431965               0.190476            0.286776              807                        1                                  926                 0
+  33 │ Version 1 fill  ta01      J                808          6        0.00742574               0.285714            0.250232              807                        0                                  772                 0
+  34 │ Version 1 fill  ta01      TW               807          3        0.00371747               0.142857            0.249923              807                        0                                  114                 0
+  35 │ Version 1 fill  ta01      fallback           0          0  missing                        0.0                 0.0               missing                  missing                                    0                 0
+  36 │ Version 1 fill  swv12     CB                67          9        0.134328                 0.391304            0.250936               67                        0                                    0                 0
+  37 │ Version 1 fill  swv12     M                 67          5        0.0746269                0.217391            0.250936               67                        0                                    0                 0
+  38 │ Version 1 fill  swv12     J                 67          6        0.0895522                0.26087             0.250936               67                        0                                   28                 0
+  39 │ Version 1 fill  swv12     TW                66          3        0.0454545                0.130435            0.247191               66                        0                                    0                 0
+  40 │ Version 1 fill  swv12     fallback           0          0  missing                        0.0                 0.0               missing                  missing                                    0                 0
+F1c:
+5×12 DataFrame
+ Row │ method      n_instances  min      q1       median   q3       max      mean     whisker_low  whisker_high  n_outliers  outliers
+     │ String      Int64        Float64  Float64  Float64  Float64  Float64  Float64  Float64      Float64       Int64       String
+─────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Policy B             12  1.0      1.0      1.33333  1.75     3.33333  1.52778      1.0           2.0               1  ta31 3.33
+   2 │ Policy C             12  1.33333  1.91667  2.0      2.66667  3.33333  2.22222      1.33333       3.33333           0
+   3 │ Random               12  1.66667  2.25     2.66667  3.0      3.66667  2.61111      1.66667       3.66667           0
+   4 │ Policy A             12  2.33333  3.45833  4.0      4.33333  5.0      3.93056      2.33333       5.0               0
+   5 │ Full model           12  3.66667  4.66667  4.91667  5.0      5.0      4.70833      4.66667       5.0               2  ta42 4.00; ta72 3.67
+
+calibration seeds: [42, 43, 44]

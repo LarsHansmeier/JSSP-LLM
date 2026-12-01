@@ -9,7 +9,7 @@
 # Restartable: rerunning it skips every completed step (smoke marker, STATUS DONE) and every
 # completed run (DONE folders); an interrupted run is redone from scratch.
 # Start:
-#   nohup caffeinate -ims bash scripts/queue_v3.sh > results/benchmark_large_v3/queue.log 2>&1 &
+#   nohup caffeinate -ims bash scripts/queues/queue_v3.sh > results/benchmark_large_v3/queue.log 2>&1 &
 # =============================================================================
 set -u
 
@@ -76,7 +76,7 @@ while :; do
         if [ $idle -ge 3 ]; then
             log "benchmark_large_v2_seed43 is not running and not finished (STATUS: $st) → resuming queue_v2_repair_seed43.sh"
             echo "== resumed by queue_v3.sh $(date '+%Y-%m-%d %H:%M:%S')" >> "$V2S/queue.log"
-            caffeinate -ims bash "$ROOT/scripts/queue_v2_repair_seed43.sh" >> "$V2S/queue.log" 2>&1
+            caffeinate -ims bash "$ROOT/scripts/queues/queue_v2_repair_seed43.sh" >> "$V2S/queue.log" 2>&1
             log "queue_v2_repair_seed43.sh exited with code $?"
             idle=0
             continue

@@ -1,3 +1,4 @@
+# [repository note] Contains only Policy C v2 (superseded). Kept in src/ because the final Policy C v3 (src/dynamic_v3.jl) calls its functions (policyC2_fill, policyC2_*_order, _rotate).
 # =============================================================================
 # dynamic_v2.jl — Policy C v2: adaptive deterministic control (revised)
 # =============================================================================

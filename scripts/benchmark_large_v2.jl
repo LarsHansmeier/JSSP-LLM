@@ -464,7 +464,7 @@ end
 # --- combined 8-instance view (old folders read only) -------------------------------------
 function combined(T)
     V1, C1 = joinpath(ROOT, "results", "benchmark_large_v1"), joinpath(ROOT, "results", "benchmark_large_cpsat_v1")
-    C = joinpath(ROOT, "results", "benchmark_large_combined")
+    C = joinpath(ROOT, "results", "archive", "benchmark_large_combined")
     mkpath(C)
     rd(p) = CSV.read(p, DataFrame)
     c1 = rd(joinpath(C1, "comparison.csv"))

@@ -2,7 +2,7 @@
 # =============================================================================
 # queue_seed43.sh — unattended chain: wait for benchmark_large_v2, then the seed-43 repeat of
 # benchmark_large_v1 (smoke test on ta41 first). Start with
-#   nohup caffeinate -ims bash scripts/queue_seed43.sh > results/benchmark_large_v1_seed43/queue.log 2>&1 &
+#   nohup caffeinate -ims bash scripts/queues/queue_seed43.sh > results/benchmark_large_v1_seed43/queue.log 2>&1 &
 # Status: results/benchmark_large_v1_seed43/STATUS.txt (WAITING/RUNNING …, finally DONE or FAILED).
 # =============================================================================
 set -u
@@ -75,7 +75,7 @@ n=$(v2_done_count)
 # list all runs, or runs.csv / the combined summary are older than the newest DONE
 newest_done=$(ls -t "$V2"/runs/*/DONE | head -1)
 rows=$(( $(wc -l < "$V2/runs.csv" 2>/dev/null || echo 0) - 1 ))
-COMB="$ROOT/results/benchmark_large_combined/summary.csv"
+COMB="$ROOT/results/archive/benchmark_large_combined/summary.csv"
 if [ "$rows" -ne "$V2_EXPECTED" ] || [ ! -f "$COMB" ] || [ "$newest_done" -nt "$V2/runs.csv" ] || [ "$newest_done" -nt "$COMB" ]; then
     log "v2 aggregation missing or outdated (runs.csv rows: $rows) → running --aggregate"
     "$JULIA" --project="$ROOT" "$ROOT/scripts/benchmark_large_v2.jl" --aggregate >> "$V2/run.log" 2>&1 ||
