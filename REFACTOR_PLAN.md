@@ -1,6 +1,6 @@
 # Refactor plan: repository structure (branch `refactor/repo-structure`)
 
-Status: **Step 1, plan only. Nothing has been moved yet.** Waiting for approval.
+Status: **Steps 1–2 done.** Plan approved on 1 Dec with the answers in §4. The baseline was recorded on branch commit `bc3a71e` and later. Nothing has been moved yet.
 
 **Ground rules**
 - Every move uses `git mv`, there is one commit per step, history is never rewritten and nothing is deleted.
@@ -225,6 +225,35 @@ The moved-files table (step 5) gives old → new for all of them. `runs_used.csv
 After each move commit the test suite is run. In step 4 all baseline runs are repeated and compared.
 
 ---
+
+## 5a. Decisions (approved)
+
+| Q | Decision |
+|---|---|
+| Q1 | `dynamic.jl` and `dynamic_v2.jl` stay in `src/`, with a header comment saying which versions they hold and that C v3 calls them |
+| Q2 | `reference_neighborhoods.jl` stays in `src/`, with a header comment (window selection, development and calibration) |
+| Q3 | as proposed |
+| Q4 | `OR_LabB_Report_v5.zip` goes to **`report/archive/`**; `report_figures_v2.zip` to `results/archive/` |
+| Q5 | as proposed |
+| Q6 | **changed:** `results/old:specific/.DS_Store` is untracked (`git rm --cached`), the empty folder is deleted and `.DS_Store` is added to `.gitignore`. This is the only removal |
+| Q7 | (a): the two `folder` columns are reported in step 4 and listed in §6 |
+| Q8 | as proposed |
+| hybrid.jl | **is** included by `src/JSSPLab.jl` (line 19). No final script uses it (the only user is `scripts/benchmark_window.jl`), so only the include path changes |
+| smoke wrapper | `scripts/development/verification/smoke_run.jl` (not in `src/`) |
+
+## 5b. Baseline (step 2, before any move)
+
+All files are in `scripts/development/verification/baseline/`.
+
+| Check | Command | Result |
+|---|---|---|
+| Test suite | `julia --project=. test/runtests.jl` | **2277 / 2277 pass**, 113 s (`tests_before.txt`) |
+| Smoke run | `julia --project=. scripts/development/verification/smoke_run.jl <csv>` | `smoke_before.csv`. Byte-identical in two independent runs (deterministic). Final makespans: ft06 full model 55 (optimal), all policies 55; la16 Random 1000, Policy A 1015, Policy B v2 985, Policy C v3 976; 40 iterations each |
+| Figure script | `REPORT_FIGURES_OUT=<tmp> julia --project=. scripts/make_report_figures_v2.jl` | exit 0; 54 CSVs → `figure_csv_checksums_before.txt`. **All 54 identical to the committed `results/report_figures_v2` CSVs** |
+| Dry run, seed-44 driver | `julia --project=. scripts/benchmark_large_seeds.jl --group=v1 --seed=44 --dry-run` | **fails as predicted:** `no file at results/benchmark_large_v1/reference_values.csv` (inputs in `old:specific/`) |
+| Dry run, seed-43 worker | `julia --project=. scripts/benchmark_seed.jl --seed=43 --dry-run` | prints the configuration, then **fails as predicted:** `no file at results/benchmark_large_v1/runs.csv` |
+| CP-SAT chain | `export_instances.jl --out=<tmp> --instances=ft06`, then `cpsat_jssp.py --input <tmp>/ft06.json … --workers 1 --time 5 --seed 42` | export ok (initial makespan 61; checksum in `cpsat_export_checksum_before.txt`); CP-SAT OPTIMAL 55 |
+| Calibration | `CALIB_SMOKE=<tmp> julia --project=. scripts/calibrate_subproblems_seed.jl` | exit 0, 0.9 min, all 10 output files written to tmp (start and inputs check; numbers timing-dependent, not compared) |
 
 ## 6. Moved files (old → new)
 

@@ -1,0 +1,14 @@
+key,value
+instance,ft06
+num_workers,1
+time_limit,5.0
+seed,42
+status,OPTIMAL
+objective,55.0
+bound,55.0
+build_time,0.0016427040100097656
+wall_time,0.015098
+initial_makespan,61
+peak_rss_mb,99.859375
+python,3.14.8
+ortools,9.15.6755
