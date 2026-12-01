@@ -1,0 +1,66 @@
+row,group,method,mean_rank,gap_pct,gap_stat
+ta21,20×20,Full model,5.0,5.176613885505481,median over 3 seeds
+yn1,20×20,Full model,4.833333333333333,3.3936651583710407,median over 3 seeds
+ta31,30 jobs,Full model,5.0,13.54875283446712,median over 3 seeds
+ta41,30 jobs,Full model,5.0,20.7876370887338,median over 3 seeds
+ta42,30 jobs,Full model,4.0,10.00515729757607,median over 3 seeds
+ta51,50 jobs,Full model,4.666666666666667,20.398550724637683,median over 3 seeds
+ta61,50 jobs,Full model,4.666666666666667,12.90097629009763,median over 3 seeds
+ta62,50 jobs,Full model,4.666666666666667,15.963750435691878,median over 3 seeds
+swv11,SWV,Full model,5.0,38.752933288635596,median over 3 seeds
+swv13,SWV,Full model,5.0,37.983247422680414,median over 3 seeds
+ta71,100×20,Full model,5.0,10.13909224011713,median over 3 seeds
+ta72,100×20,Full model,3.6666666666666665,7.141478479058097,median over 3 seeds
+All,All,Full model,4.708333333333333,16.344396909867996,mean over 36 runs
+ta21,20×20,Random,3.6666666666666665,5.115712545676005,median over 3 seeds
+yn1,20×20,Random,3.0,2.6018099547511313,median over 3 seeds
+ta31,30 jobs,Random,1.6666666666666667,5.612244897959184,median over 3 seeds
+ta41,30 jobs,Random,3.0,12.861415752741776,median over 3 seeds
+ta42,30 jobs,Random,2.6666666666666665,8.354822073233626,median over 3 seeds
+ta51,50 jobs,Random,2.0,11.304347826086957,median over 3 seeds
+ta61,50 jobs,Random,2.3333333333333335,5.8926080892608095,median over 3 seeds
+ta62,50 jobs,Random,2.0,10.491460439177413,median over 3 seeds
+swv11,SWV,Random,3.0,31.27723768018773,median over 3 seeds
+swv13,SWV,Random,3.0,25.644329896907216,median over 3 seeds
+ta71,100×20,Random,2.6666666666666665,7.284040995607613,median over 3 seeds
+ta72,100×20,Random,2.3333333333333335,4.709515537541016,median over 3 seeds
+All,All,Random,2.611111111111111,11.097203286679862,mean over 36 runs
+ta21,20×20,Policy A,2.3333333333333335,3.2886723507917175,median over 3 seeds
+yn1,20×20,Policy A,3.5,2.3755656108597285,median over 3 seeds
+ta31,30 jobs,Policy A,3.3333333333333335,8.16326530612245,median over 3 seeds
+ta41,30 jobs,Policy A,4.0,16.201395812562314,median over 3 seeds
+ta42,30 jobs,Policy A,5.0,16.451779267663742,median over 3 seeds
+ta51,50 jobs,Policy A,4.0,16.702898550724637,median over 3 seeds
+ta61,50 jobs,Policy A,4.333333333333333,11.192468619246862,median over 3 seeds
+ta62,50 jobs,Policy A,4.333333333333333,14.883234576507496,median over 3 seeds
+swv11,SWV,Policy A,3.3333333333333335,34.56252095206168,median over 3 seeds
+swv13,SWV,Policy A,4.0,34.11726804123711,median over 3 seeds
+ta71,100×20,Policy A,4.0,9.077598828696926,median over 3 seeds
+ta72,100×20,Policy A,5.0,7.392395290484463,median over 3 seeds
+All,All,Policy A,3.9305555555555554,14.46070461652543,mean over 36 runs
+ta21,20×20,Policy B,1.3333333333333333,1.5225334957369063,median over 3 seeds
+yn1,20×20,Policy B,1.6666666666666667,1.1312217194570136,median over 3 seeds
+ta31,30 jobs,Policy B,3.3333333333333335,7.653061224489796,median over 3 seeds
+ta41,30 jobs,Policy B,1.0,8.175473579262214,median over 3 seeds
+ta42,30 jobs,Policy B,2.0,5.157297576070139,median over 3 seeds
+ta51,50 jobs,Policy B,1.0,6.521739130434782,median over 3 seeds
+ta61,50 jobs,Policy B,2.0,5.613668061366806,median over 3 seeds
+ta62,50 jobs,Policy B,1.6666666666666667,9.027535726734055,median over 3 seeds
+swv11,SWV,Policy B,1.0,18.6054307743882,median over 3 seeds
+swv13,SWV,Policy B,1.0,18.04123711340206,median over 3 seeds
+ta71,100×20,Policy B,1.3333333333333333,4.79502196193265,median over 3 seeds
+ta72,100×20,Policy B,1.0,3.6093418259023355,median over 3 seeds
+All,All,Policy B,1.5277777777777777,7.644311399921241,mean over 36 runs
+ta21,20×20,Policy C,2.6666666666666665,4.5676004872107185,median over 3 seeds
+yn1,20×20,Policy C,2.0,1.9230769230769231,median over 3 seeds
+ta31,30 jobs,Policy C,1.6666666666666667,3.6848072562358274,median over 3 seeds
+ta41,30 jobs,Policy C,2.0,11.415752741774677,median over 3 seeds
+ta42,30 jobs,Policy C,1.3333333333333333,4.589994842702424,median over 3 seeds
+ta51,50 jobs,Policy C,3.3333333333333335,16.08695652173913,median over 3 seeds
+ta61,50 jobs,Policy C,1.6666666666666667,4.602510460251046,median over 3 seeds
+ta62,50 jobs,Policy C,2.3333333333333335,10.386894388288601,median over 3 seeds
+swv11,SWV,Policy C,2.6666666666666665,28.76299027824338,median over 3 seeds
+swv13,SWV,Policy C,2.0,22.7770618556701,median over 3 seeds
+ta71,100×20,Policy C,2.0,6.497071742313324,median over 3 seeds
+ta72,100×20,Policy C,3.0,5.481567265006755,median over 3 seeds
+All,All,Policy C,2.2222222222222223,9.938455663750352,mean over 36 runs

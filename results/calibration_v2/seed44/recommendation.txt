@@ -1,0 +1,37 @@
+Rule 1 – T_sub (≥ 300 solves in 20.0 min ⇒ E[time used] ≤ 4.0 s at the typical size)
+  T = 0.5 s: median rate at best size = 11.96 /s, median E[time used] = 0.276 s   best sizes: ta21=250, ta41=250, ta51=1000, ta61=1000, swv12=1000, ta71=1000
+  T = 1.0 s: median rate at best size = 8.754 /s, median E[time used] = 0.404 s   best sizes: ta21=250, ta41=250, ta51=1000, ta61=1000, swv12=500, ta71=8000
+  T = 2.0 s: median rate at best size = 7.221 /s, median E[time used] = 0.546 s   best sizes: ta21=250, ta41=250, ta51=1000, ta61=1000, swv12=250, ta71=2000
+  T = 5.0 s: median rate at best size = 3.893 /s, median E[time used] = 0.717 s   best sizes: ta21=250, ta41=250, ta51=500, ta61=1000, swv12=250, ta71=2000
+  T = 10.0 s: median rate at best size = 2.125 /s, median E[time used] = 0.335 s   best sizes: ta21=250, ta41=250, ta51=250, ta61=4000, swv12=250, ta71=2000
+  T = 15.0 s: median rate at best size = 1.658 /s, median E[time used] = 0.335 s   best sizes: ta21=250, ta41=250, ta51=250, ta61=4000, swv12=250, ta71=8000
+  ⇒ T_sub = 0.5 s  (≈ WorkLimit 1.13 work units; median 2.265 work units/s)
+
+Rule 2 – y_max: largest size with p_opt(T_sub) ≥ 0.5 on every instance (size > 0.8·Y_tot: not applicable; not measured: counts as fail)
+  250: ta21=1.0, ta41=1.0, ta51=0.833, ta61=1.0, swv12=0.667, ta71=0.667  ✓
+  500: ta21=1.0, ta41=0.667, ta51=0.5, ta61=0.833, swv12=0.667, ta71=0.667  ✓
+  1000: ta21=0.833, ta41=0.667, ta51=0.5, ta61=0.667, swv12=0.5, ta71=0.667  ✓
+  2000: ta21=0.667, ta41=0.5, ta51=0.167, ta61=0.5, swv12=0.167, ta71=0.5  ✗
+  4000: ta21=n/a, ta41=0.167, ta51=0.0, ta61=0.167, swv12=0.0, ta71=0.0  ✗
+  8000: ta21=n/a, ta41=n/a, ta51=not measured, ta61=0.0, swv12=not measured, ta71=0.0  ✗
+
+Rule 3 – y_min = max(a, b, c)
+  a) smallest size with median solve time ≥ 0.05 s: 250 (median over instances 0.071 s)
+  b) smallest size with p_imp(T_sub) > 0 on ≥ 3 instances: 500 (3 instances)
+  c) y_max / 4 = 250
+
+Rule 4 – absolute vs. relative (best sizes at T_sub)
+  best sizes: ta21=250 (6.58 % of Y_tot), ta41=250 (2.87 % of Y_tot), ta51=1000 (5.44 % of Y_tot), ta61=1000 (4.08 % of Y_tot), swv12=1000 (8.16 % of Y_tot), ta71=1000 (1.01 % of Y_tot)
+  coefficient of variation: absolute 0.516, relative 0.551
+  ⇒ absolute range (free y) aligns better
+
+Recommendation
+  T_sub = 0.5 s, WorkLimit ≈ 1.13 (recommended: WorkLimit, reproducible)
+  range: [y_min, y_max] = [500, 1000] free y
+  per instance (capped at FREE_CAP = 75 % of Y_tot as in the loop) and expected solves in 20.0 min:
+    ta21   [500, 1000]  E[time used] ≈ 0.116 s  ⇒ ≤ 10360 solves (upper bound, loop overhead not included)
+    ta41   [500, 1000]  E[time used] ≈ 0.223 s  ⇒ ≤ 5379 solves (upper bound, loop overhead not included)
+    ta51   [500, 1000]  E[time used] ≈ 0.315 s  ⇒ ≤ 3810 solves (upper bound, loop overhead not included)
+    ta61   [500, 1000]  E[time used] ≈ 0.223 s  ⇒ ≤ 5371 solves (upper bound, loop overhead not included)
+    swv12  [500, 1000]  E[time used] ≈ 0.274 s  ⇒ ≤ 4372 solves (upper bound, loop overhead not included)
+    ta71   [500, 1000]  E[time used] ≈ 0.469 s  ⇒ ≤ 2560 solves (upper bound, loop overhead not included)

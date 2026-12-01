@@ -1,0 +1,13 @@
+instance,old_value,new_value,changed,lower_bound,proven_optimal,source,access_date
+ta21,1642,1642,false,1642,yes,"optimizizer.com/TA.php (UB [Shylo2008], LB [CPO2015]; page last update 2026-11-08)",2026-11-29
+yn1,884,884,false,869,no,"optimizizer.com/Extra.php (UB [GTA2013], LB [YMRL2026]; page last update 2026-11-08)",2026-11-29
+ta31,1764,1764,false,1764,yes,"optimizizer.com/TA.php (UB [AELS1999], LB [Ta1994]; page last update 2026-11-08)",2026-11-29
+ta41,2018,2006,true,1912,no,"optimizizer.com/TA.php (UB [Shylo2008], LB [RL2024]; page last update 2026-11-08)",2026-11-29
+ta42,1939,1939,false,1887,no,"optimizizer.com/TA.php (UB [PMAEDC2019], LB [RL2024]; page last update 2026-11-08)",2026-11-29
+ta51,2760,2760,false,2760,yes,"optimizizer.com/TA.php (UB [Ta1994], LB [Ta1994]; page last update 2026-11-08)",2026-11-29
+ta61,2868,2868,false,2868,yes,"optimizizer.com/TA.php (UB [NS1993], LB [Ta1994]; page last update 2026-11-08)",2026-11-29
+ta62,2869,2869,false,2869,yes,"optimizizer.com/TA.php (UB [Ca2003], LB [Va1995]; page last update 2026-11-08)",2026-11-29
+swv11,2991,2983,true,2983,yes,optimizizer.com/Extra.php (UB [GTA2013]; LB no citation key on the page; page last update 2026-11-08),2026-11-29
+swv13,3104,3104,false,3104,yes,optimizizer.com/Extra.php (UB [GTA2013]; LB no citation key on the page; page last update 2026-11-08),2026-11-29
+ta71,5464,5464,false,5464,yes,"optimizizer.com/TA.php (UB [Ta1994], LB [Ta1994]; page last update 2026-11-08)",2026-11-29
+ta72,5181,5181,false,5181,yes,"optimizizer.com/TA.php (UB [Ta1994], LB [Ta1994]; page last update 2026-11-08)",2026-11-29

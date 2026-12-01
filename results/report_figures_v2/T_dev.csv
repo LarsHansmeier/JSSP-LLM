@@ -1,0 +1,14 @@
+version,folder,method,ft10,la21,ta01,swv12,mean,ended_before_60s
+Full model,results/old:specific/benchmark_prev,gurobi,0.0,0.015296367112810707,0.011372867587327376,0.41824841824841824,0.11122941323713909,ft10: 10.4 s
+Random,results/old:specific/benchmark_prev,random,0.03978494623655914,0.017208413001912046,0.05523964256701868,0.322011322011322,0.10856108095420297,""
+Window,results/old:specific/benchmark_prev,window,0.008602150537634409,0.011472275334608031,0.01380991064175467,0.3546453546453546,0.09713242278983794,""
+"Policy A v1: age term, top-k",results/old:specific/benchmark_policyA_v1,PolicyA_ScoreBased,0.11182795698924732,0.0869980879541109,0.08285946385052803,0.4025974025974026,0.1710707278478222,""
+"Policy A v2: frequency term, top-k",results/old:specific/benchmark_policyA_v2,PolicyA_ScoreBased,0.03870967741935484,0.07839388145315487,0.059301380991064176,0.34998334998334996,0.13159707246173097,""
+"Policy A v3: frequency term, budget fill*",results/old:specific/benchmark_policyA_v3,PolicyA_ScoreBased,0.03978494623655914,0.05162523900573614,0.07148659626320066,0.3772893772893773,0.1350465396987183,""
+"Policy B v1: CB/M/J/TW round robin, k ops",results/old:specific/benchmark_policyB,PolicyB_StructureBased,0.03870967741935484,0.03537284894837476,0.025182778229082048,0.34032634032634035,0.109897911230788,""
+Policy B v1 fill: budget fill,results/old:specific/benchmark_policyB_fill,PolicyB_StructureBased_fill,0.010752688172043012,0.014340344168260038,0.017059301380991064,0.3806193806193806,0.10569292858516868,""
+"Policy B v2: block borders, weighted rotation*",results/old:specific/benchmark_policyB_v2,PolicyB_StructureBased_v2,0.0064516129032258064,0.006692160611854685,0.017871649065800164,0.31135531135531136,0.085592683484048,""
+Policy B v3: diverse BB candidates (rejected),results/old:specific/benchmark_policyB_v3,PolicyB_StructureBased_v3,0.0064516129032258064,0.006692160611854685,0.017871649065800164,0.35997335997336,0.09774719563856016,""
+"Policy C v1: k in operations, fixed restart",results/old:specific/benchmark_policyC_v1,PolicyC_Dynamic,0.03870967741935484,0.04780114722753346,0.03168155970755483,0.40559440559440557,0.1309466974872122,""
+"Policy C v2: free-y target, duplicate skip",results/old:specific/benchmark_policyC_v2,PolicyC_Dynamic_v2,0.03763440860215054,0.02198852772466539,0.023558082859463852,0.3956043956043956,0.11969635369766884,ft10: 3.0 s; la21: 27.1 s; ta01: 29.6 s
+"Policy C v3: epsilon switch, schedule-keyed duplicates*",results/old:specific/benchmark_policyC_v3,PolicyC_Dynamic_v3,0.03763440860215054,0.02198852772466539,0.023558082859463852,0.346986346986347,0.1075418415431567,ft10: 5.1 s; la21: 40.8 s; ta01: 34.2 s

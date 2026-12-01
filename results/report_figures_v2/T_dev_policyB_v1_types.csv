@@ -1,0 +1,41 @@
+variant,folder,instance,type,iterations,improving,success_rate,share_of_improvements,share_of_iterations,iterations_due,due_but_other_type_used,own_candidate_shorter_than_released,completed_by,released_below_k
+Version 1,results/old:specific/benchmark_policyB,ft10,CB,55,2,0.03636363636363636,0.2,0.008579004835439089,1603,1548,55,"block's machine neighbours, then smallest-slack operations (any machine)",0
+Version 1,results/old:specific/benchmark_policyB,ft10,M,173,1,0.005780346820809248,0.1,0.026984869755108408,1603,1499,173,next-ranked machines,0
+Version 1,results/old:specific/benchmark_policyB,ft10,J,245,4,0.0163265306122449,0.4,0.03821556699422867,1603,1440,245,next-ranked jobs,0
+Version 1,results/old:specific/benchmark_policyB,ft10,TW,1104,3,0.002717391304347826,0.3,0.17220402433317736,1602,1196,0,"Version 1: never short; fill: window cut at the end of the start order, padded by smallest slack",0
+Version 1,results/old:specific/benchmark_policyB,ft10,fallback,4834,0,0.0,0.0,0.7540165340820465,,,0,is the slack order,0
+Version 1,results/old:specific/benchmark_policyB,la21,CB,225,2,0.008888888888888889,0.2,0.11688311688311688,482,257,222,"block's machine neighbours, then smallest-slack operations (any machine)",0
+Version 1,results/old:specific/benchmark_policyB,la21,M,478,2,0.0041841004184100415,0.2,0.24831168831168832,481,132,458,next-ranked machines,0
+Version 1,results/old:specific/benchmark_policyB,la21,J,651,3,0.004608294930875576,0.3,0.3381818181818182,481,27,651,next-ranked jobs,0
+Version 1,results/old:specific/benchmark_policyB,la21,TW,571,3,0.005253940455341506,0.3,0.2966233766233766,481,0,0,"Version 1: never short; fill: window cut at the end of the start order, padded by smallest slack",0
+Version 1,results/old:specific/benchmark_policyB,la21,fallback,0,0,,0.0,0.0,,,0,is the slack order,0
+Version 1,results/old:specific/benchmark_policyB,ta01,CB,284,5,0.017605633802816902,0.2777777777777778,0.07064676616915423,1005,721,279,"block's machine neighbours, then smallest-slack operations (any machine)",0
+Version 1,results/old:specific/benchmark_policyB,ta01,M,1036,3,0.0028957528957528956,0.16666666666666666,0.25771144278606967,1005,346,995,next-ranked machines,0
+Version 1,results/old:specific/benchmark_policyB,ta01,J,985,5,0.005076142131979695,0.2777777777777778,0.24502487562189054,1005,244,951,next-ranked jobs,0
+Version 1,results/old:specific/benchmark_policyB,ta01,TW,1715,5,0.0029154518950437317,0.2777777777777778,0.42661691542288555,1005,0,0,"Version 1: never short; fill: window cut at the end of the start order, padded by smallest slack",0
+Version 1,results/old:specific/benchmark_policyB,ta01,fallback,0,0,,0.0,0.0,,,0,is the slack order,0
+Version 1,results/old:specific/benchmark_policyB,swv12,CB,42,13,0.30952380952380953,0.35135135135135137,0.2545454545454545,42,0,0,"block's machine neighbours, then smallest-slack operations (any machine)",0
+Version 1,results/old:specific/benchmark_policyB,swv12,M,41,8,0.1951219512195122,0.21621621621621623,0.24848484848484848,41,0,0,next-ranked machines,0
+Version 1,results/old:specific/benchmark_policyB,swv12,J,41,12,0.2926829268292683,0.32432432432432434,0.24848484848484848,41,0,16,next-ranked jobs,0
+Version 1,results/old:specific/benchmark_policyB,swv12,TW,41,4,0.0975609756097561,0.10810810810810811,0.24848484848484848,41,0,0,"Version 1: never short; fill: window cut at the end of the start order, padded by smallest slack",0
+Version 1,results/old:specific/benchmark_policyB,swv12,fallback,0,0,,0.0,0.0,,,0,is the slack order,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ft10,CB,53,3,0.05660377358490566,0.3333333333333333,0.031176470588235295,425,372,53,"block's machine neighbours, then smallest-slack operations (any machine)",0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ft10,M,163,2,0.012269938650306749,0.2222222222222222,0.09588235294117647,425,324,163,next-ranked machines,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ft10,J,123,2,0.016260162601626018,0.2222222222222222,0.07235294117647059,425,310,123,next-ranked jobs,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ft10,TW,173,2,0.011560693641618497,0.2222222222222222,0.10176470588235294,425,299,18,"Version 1: never short; fill: window cut at the end of the start order, padded by smallest slack",0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ft10,fallback,1188,0,0.0,0.0,0.6988235294117647,,,0,is the slack order,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,la21,CB,117,7,0.05982905982905983,0.3684210526315789,0.2505353319057816,117,0,117,"block's machine neighbours, then smallest-slack operations (any machine)",0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,la21,M,117,5,0.042735042735042736,0.2631578947368421,0.2505353319057816,117,0,117,next-ranked machines,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,la21,J,117,2,0.017094017094017096,0.10526315789473684,0.2505353319057816,117,0,117,next-ranked jobs,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,la21,TW,116,5,0.04310344827586207,0.2631578947368421,0.24839400428265523,116,0,26,"Version 1: never short; fill: window cut at the end of the start order, padded by smallest slack",0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,la21,fallback,0,0,,0.0,0.0,,,0,is the slack order,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ta01,CB,688,8,0.011627906976744186,0.38095238095238093,0.2130690616289873,808,120,688,"block's machine neighbours, then smallest-slack operations (any machine)",0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ta01,M,926,4,0.004319654427645789,0.19047619047619047,0.28677609166924745,807,1,926,next-ranked machines,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ta01,J,808,6,0.007425742574257425,0.2857142857142857,0.25023227005264786,807,0,772,next-ranked jobs,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ta01,TW,807,3,0.0037174721189591076,0.14285714285714285,0.24992257664911738,807,0,114,"Version 1: never short; fill: window cut at the end of the start order, padded by smallest slack",0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,ta01,fallback,0,0,,0.0,0.0,,,0,is the slack order,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,swv12,CB,67,9,0.13432835820895522,0.391304347826087,0.250936329588015,67,0,0,"block's machine neighbours, then smallest-slack operations (any machine)",0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,swv12,M,67,5,0.07462686567164178,0.21739130434782608,0.250936329588015,67,0,0,next-ranked machines,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,swv12,J,67,6,0.08955223880597014,0.2608695652173913,0.250936329588015,67,0,28,next-ranked jobs,0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,swv12,TW,66,3,0.045454545454545456,0.13043478260869565,0.24719101123595505,66,0,0,"Version 1: never short; fill: window cut at the end of the start order, padded by smallest slack",0
+Version 1 fill,results/old:specific/benchmark_policyB_fill,swv12,fallback,0,0,,0.0,0.0,,,0,is the slack order,0

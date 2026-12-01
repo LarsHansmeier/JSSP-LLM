@@ -1,0 +1,241 @@
+Set parameter Username
+Set parameter LicenseID to value 2885084
+Academic license - for non-commercial use only - expires 2027-11-16
+Calibration: ta21, ta41, ta51, ta61, swv12 (+ ta71 if time remains), T_cap = 15.0 s, budget 240.0 s per instance, global 22.5 min
+
+== ta21 (20×20, N = 400, Y_tot = 3800): window run 45.0 s …
+   initial 2044 → reference 1714 (288 window iterations)
+   L=250   random #1 free=250   OPTIMAL     t=0.03 s  Δ=0
+   L=250   random #2 free=250   OPTIMAL     t=0.03 s  Δ=0
+   L=250   window #1 free=250   OPTIMAL     t=0.04 s  Δ=0
+   L=250   window #2 free=250   OPTIMAL     t=0.02 s  Δ=0
+   L=250   bb     #1 free=247   OPTIMAL     t=0.03 s  Δ=0
+   L=250   bb     #2 free=249   OPTIMAL     t=0.03 s  Δ=0
+   L=500   random #1 free=500   OPTIMAL     t=0.04 s  Δ=0
+   L=500   random #2 free=500   OPTIMAL     t=0.04 s  Δ=0
+   L=500   window #1 free=500   OPTIMAL     t=0.08 s  Δ=0
+   L=500   window #2 free=500   OPTIMAL     t=0.03 s  Δ=0
+   L=500   bb     #1 free=500   OPTIMAL     t=0.06 s  Δ=0
+   L=500   bb     #2 free=488   OPTIMAL     t=0.04 s  Δ=0
+   L=1000  random #1 free=1000  OPTIMAL     t=0.07 s  Δ=0
+   L=1000  random #2 free=1000  OPTIMAL     t=0.07 s  Δ=0
+   L=1000  window #1 free=1000  OPTIMAL     t=2.53 s  Δ=0
+   L=1000  window #2 free=1000  OPTIMAL     t=2.01 s  Δ=0
+   L=1000  bb     #1 free=1000  OPTIMAL     t=0.08 s  Δ=0
+   L=1000  bb     #2 free=999   OPTIMAL     t=0.07 s  Δ=0
+   L=2000  random #1 free=2000  OPTIMAL     t=0.15 s  Δ=0
+   L=2000  random #2 free=2000  OPTIMAL     t=0.15 s  Δ=0
+   L=2000  window #1 free=2000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=2000  window #2 free=2000  TIME_LIMIT  t=15.1 s  Δ=0
+   L=2000  bb     #1 free=2000  OPTIMAL     t=0.21 s  Δ=0
+   L=2000  bb     #2 free=2000  OPTIMAL     t=0.11 s  Δ=0
+
+== ta41 (30×20, N = 600, Y_tot = 8700): window run 45.0 s …
+   initial 2620 → reference 2298 (62 window iterations)
+   L=250   random #1 free=250   OPTIMAL     t=0.06 s  Δ=0
+   L=250   random #2 free=250   OPTIMAL     t=0.05 s  Δ=0
+   L=250   window #1 free=250   OPTIMAL     t=0.05 s  Δ=1
+   L=250   window #2 free=250   OPTIMAL     t=0.17 s  Δ=0
+   L=250   bb     #1 free=249   OPTIMAL     t=0.05 s  Δ=1
+   L=250   bb     #2 free=249   OPTIMAL     t=0.05 s  Δ=1
+   L=500   random #1 free=500   OPTIMAL     t=0.08 s  Δ=0
+   L=500   random #2 free=500   OPTIMAL     t=0.08 s  Δ=0
+   L=500   window #1 free=500   TIME_LIMIT  t=15.0 s  Δ=5
+   L=500   window #2 free=500   TIME_LIMIT  t=15.0 s  Δ=0
+   L=500   bb     #1 free=493   OPTIMAL     t=0.09 s  Δ=1
+   L=500   bb     #2 free=500   OPTIMAL     t=0.07 s  Δ=1
+   L=1000  random #1 free=1000  OPTIMAL     t=0.12 s  Δ=0
+   L=1000  random #2 free=1000  OPTIMAL     t=0.15 s  Δ=0
+   L=1000  window #1 free=1000  TIME_LIMIT  t=15.0 s  Δ=6
+   L=1000  window #2 free=1000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=1000  bb     #1 free=997   OPTIMAL     t=0.16 s  Δ=1
+   L=1000  bb     #2 free=997   OPTIMAL     t=0.12 s  Δ=1
+   L=2000  random #1 free=2000  OPTIMAL     t=0.65 s  Δ=3
+   L=2000  random #2 free=2000  OPTIMAL     t=0.45 s  Δ=0
+   L=2000  window #1 free=2000  TIME_LIMIT  t=15.01 s  Δ=7
+   L=2000  window #2 free=2000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=2000  bb     #1 free=2000  OPTIMAL     t=13.82 s  Δ=10
+   L=2000  bb     #2 free=1994  OPTIMAL     t=0.21 s  Δ=1
+   L=4000  random #1 free=4000  TIME_LIMIT  t=15.0 s  Δ=5
+   L=4000  random #2 free=4000  TIME_LIMIT  t=15.0 s  Δ=6
+   L=4000  window #1 free=4000  TIME_LIMIT  t=15.01 s  Δ=11
+   L=4000  window #2 free=4000  TIME_LIMIT  t=15.01 s  Δ=6
+   L=4000  bb     #1 free=3998  TIME_LIMIT  t=15.0 s  Δ=10
+
+== ta51 (50×15, N = 750, Y_tot = 18375): window run 45.0 s …
+   initial 3435 → reference 3337 (62 window iterations)
+   L=250   random #1 free=250   OPTIMAL     t=0.07 s  Δ=0
+   L=250   random #2 free=250   OPTIMAL     t=0.07 s  Δ=0
+   L=250   window #1 free=250   TIME_LIMIT  t=15.01 s  Δ=0
+   L=250   window #2 free=250   OPTIMAL     t=0.26 s  Δ=0
+   L=250   bb     #1 free=239   OPTIMAL     t=0.1 s  Δ=0
+   L=250   bb     #2 free=239   OPTIMAL     t=0.1 s  Δ=0
+   L=500   random #1 free=500   OPTIMAL     t=0.08 s  Δ=0
+   L=500   random #2 free=500   OPTIMAL     t=0.08 s  Δ=0
+   L=500   window #1 free=500   OPTIMAL     t=8.0 s  Δ=0
+   L=500   window #2 free=500   OPTIMAL     t=11.7 s  Δ=0
+   L=500   bb     #1 free=477   OPTIMAL     t=0.1 s  Δ=2
+   L=500   bb     #2 free=477   OPTIMAL     t=0.1 s  Δ=2
+   L=1000  random #1 free=1000  OPTIMAL     t=0.1 s  Δ=2
+   L=1000  random #2 free=1000  OPTIMAL     t=0.07 s  Δ=0
+   L=1000  window #1 free=1000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=1000  window #2 free=1000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=1000  bb     #1 free=1000  TIME_LIMIT  t=15.0 s  Δ=3
+   L=1000  bb     #2 free=1000  OPTIMAL     t=0.14 s  Δ=2
+   L=2000  random #1 free=2000  OPTIMAL     t=0.24 s  Δ=2
+   L=2000  random #2 free=2000  OPTIMAL     t=0.61 s  Δ=0
+   L=2000  window #1 free=2000  TIME_LIMIT  t=15.04 s  Δ=4
+   L=2000  window #2 free=2000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=2000  bb     #1 free=1986  TIME_LIMIT  t=15.01 s  Δ=3
+   L=2000  bb     #2 free=1999  OPTIMAL     t=0.17 s  Δ=2
+   L=4000  random #1 free=4000  OPTIMAL     t=1.59 s  Δ=3
+   L=4000  random #2 free=4000  TIME_LIMIT  t=15.18 s  Δ=11
+   L=4000  window #1 free=4000  TIME_LIMIT  t=15.01 s  Δ=4
+   L=4000  window #2 free=4000  TIME_LIMIT  t=15.01 s  Δ=0
+   L=4000  bb     #1 free=3993  TIME_LIMIT  t=15.0 s  Δ=48
+
+== ta61 (50×20, N = 1000, Y_tot = 24500): window run 45.0 s …
+   initial 3343 → reference 3175 (57 window iterations)
+   L=250   random #1 free=250   OPTIMAL     t=0.09 s  Δ=0
+   L=250   random #2 free=250   OPTIMAL     t=0.1 s  Δ=2
+   L=250   window #1 free=250   OPTIMAL     t=1.22 s  Δ=2
+   L=250   window #2 free=250   OPTIMAL     t=0.1 s  Δ=2
+   L=250   bb     #1 free=239   OPTIMAL     t=0.08 s  Δ=1
+   L=250   bb     #2 free=239   OPTIMAL     t=0.09 s  Δ=1
+   L=500   random #1 free=500   OPTIMAL     t=0.11 s  Δ=0
+   L=500   random #2 free=500   OPTIMAL     t=0.11 s  Δ=2
+   L=500   window #1 free=500   TIME_LIMIT  t=15.01 s  Δ=2
+   L=500   window #2 free=500   TIME_LIMIT  t=15.01 s  Δ=2
+   L=500   bb     #1 free=477   OPTIMAL     t=0.11 s  Δ=1
+   L=500   bb     #2 free=477   OPTIMAL     t=0.11 s  Δ=1
+   L=1000  random #1 free=1000  OPTIMAL     t=0.13 s  Δ=0
+   L=1000  random #2 free=1000  OPTIMAL     t=0.12 s  Δ=2
+   L=1000  window #1 free=1000  TIME_LIMIT  t=15.0 s  Δ=2
+   L=1000  window #2 free=1000  TIME_LIMIT  t=15.01 s  Δ=2
+   L=1000  bb     #1 free=999   OPTIMAL     t=0.12 s  Δ=2
+   L=1000  bb     #2 free=999   OPTIMAL     t=0.12 s  Δ=2
+   L=2000  random #1 free=2000  OPTIMAL     t=0.19 s  Δ=0
+   L=2000  random #2 free=2000  OPTIMAL     t=0.18 s  Δ=2
+   L=2000  window #1 free=2000  TIME_LIMIT  t=15.01 s  Δ=2
+   L=2000  window #2 free=2000  TIME_LIMIT  t=15.0 s  Δ=2
+   L=2000  bb     #1 free=1968  OPTIMAL     t=0.18 s  Δ=2
+   L=2000  bb     #2 free=2000  OPTIMAL     t=0.16 s  Δ=2
+   L=4000  random #1 free=4000  OPTIMAL     t=0.42 s  Δ=0
+   L=4000  random #2 free=4000  OPTIMAL     t=0.3 s  Δ=2
+   L=4000  window #1 free=4000  TIME_LIMIT  t=15.01 s  Δ=8
+   L=4000  window #2 free=4000  TIME_LIMIT  t=15.0 s  Δ=15
+   L=4000  bb     #1 free=3997  OPTIMAL     t=0.38 s  Δ=2
+   L=4000  bb     #2 free=3983  OPTIMAL     t=0.25 s  Δ=2
+   L=8000  random #1 free=8000  TIME_LIMIT  t=15.0 s  Δ=3
+   L=8000  random #2 free=8000  OPTIMAL     t=4.63 s  Δ=2
+   L=8000  window #1 free=8000  TIME_LIMIT  t=15.01 s  Δ=3
+   L=8000  window #2 free=8000  TIME_LIMIT  t=15.0 s  Δ=17
+   L=8000  bb     #1 free=7983  TIME_LIMIT  t=15.0 s  Δ=21
+
+== swv12 (50×10, N = 500, Y_tot = 12250): window run 45.0 s …
+   initial 4327 → reference 4296 (47 window iterations)
+   L=250   random #1 free=250   OPTIMAL     t=0.05 s  Δ=0
+   L=250   random #2 free=250   OPTIMAL     t=0.06 s  Δ=0
+   L=250   window #1 free=250   OPTIMAL     t=2.4 s  Δ=0
+   L=250   window #2 free=250   OPTIMAL     t=1.45 s  Δ=0
+   L=250   bb     #1 free=239   OPTIMAL     t=0.05 s  Δ=0
+   L=250   bb     #2 free=239   OPTIMAL     t=0.05 s  Δ=0
+   L=500   random #1 free=500   OPTIMAL     t=0.09 s  Δ=0
+   L=500   random #2 free=500   OPTIMAL     t=0.07 s  Δ=0
+   L=500   window #1 free=500   TIME_LIMIT  t=15.0 s  Δ=0
+   L=500   window #2 free=500   TIME_LIMIT  t=15.0 s  Δ=0
+   L=500   bb     #1 free=477   OPTIMAL     t=0.13 s  Δ=13
+   L=500   bb     #2 free=477   OPTIMAL     t=0.11 s  Δ=13
+   L=1000  random #1 free=1000  OPTIMAL     t=0.49 s  Δ=13
+   L=1000  random #2 free=1000  OPTIMAL     t=0.16 s  Δ=0
+   L=1000  window #1 free=1000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=1000  window #2 free=1000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=1000  bb     #1 free=999   OPTIMAL     t=0.31 s  Δ=13
+   L=1000  bb     #2 free=999   OPTIMAL     t=0.29 s  Δ=13
+   L=2000  random #1 free=2000  TIME_LIMIT  t=15.0 s  Δ=33
+   L=2000  random #2 free=2000  OPTIMAL     t=2.78 s  Δ=0
+   L=2000  window #1 free=2000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=2000  window #2 free=2000  TIME_LIMIT  t=15.0 s  Δ=0
+   L=2000  bb     #1 free=1987  TIME_LIMIT  t=15.0 s  Δ=13
+   L=2000  bb     #2 free=1999  OPTIMAL     t=2.67 s  Δ=13
+   L=4000  random #1 free=4000  TIME_LIMIT  t=15.01 s  Δ=13
+   L=4000  window #1 free=4000  TIME_LIMIT  t=15.0 s  Δ=40
+   L=4000  bb     #1 free=3983  TIME_LIMIT  t=15.01 s  Δ=14
+
+== ta71 (100×20, N = 2000, Y_tot = 99000): window run 45.0 s …
+   initial 6036 → reference 5956 (46 window iterations)
+   L=250   random #1 free=250   OPTIMAL     t=0.47 s  Δ=0
+   L=250   random #2 free=250   OPTIMAL     t=0.5 s  Δ=0
+   L=250   window #1 free=250   OPTIMAL     t=0.78 s  Δ=3
+   L=250   window #2 free=250   OPTIMAL     t=0.58 s  Δ=0
+   L=250   bb     #1 free=197   OPTIMAL     t=0.45 s  Δ=3
+   L=250   bb     #2 free=197   OPTIMAL     t=0.44 s  Δ=3
+   L=500   random #1 free=500   OPTIMAL     t=0.45 s  Δ=0
+   L=500   random #2 free=500   OPTIMAL     t=0.5 s  Δ=0
+   L=500   window #1 free=500   TIME_LIMIT  t=15.07 s  Δ=3
+   L=500   window #2 free=500   OPTIMAL     t=1.85 s  Δ=0
+   L=500   bb     #1 free=489   OPTIMAL     t=0.49 s  Δ=3
+   L=500   bb     #2 free=489   OPTIMAL     t=0.55 s  Δ=3
+   L=1000  random #1 free=1000  OPTIMAL     t=0.5 s  Δ=0
+   L=1000  random #2 free=1000  OPTIMAL     t=0.49 s  Δ=0
+   L=1000  window #1 free=1000  OPTIMAL     t=12.01 s  Δ=3
+   L=1000  window #2 free=1000  TIME_LIMIT  t=15.01 s  Δ=0
+   L=1000  bb     #1 free=977   OPTIMAL     t=0.6 s  Δ=3
+   L=1000  bb     #2 free=977   OPTIMAL     t=0.5 s  Δ=3
+   L=2000  random #1 free=2000  OPTIMAL     t=0.47 s  Δ=0
+   L=2000  random #2 free=2000  OPTIMAL     t=0.51 s  Δ=0
+   L=2000  window #1 free=2000  TIME_LIMIT  t=15.02 s  Δ=3
+   L=2000  window #2 free=2000  TIME_LIMIT  t=15.01 s  Δ=0
+   L=2000  bb     #1 free=1950  OPTIMAL     t=0.58 s  Δ=3
+   L=2000  bb     #2 free=1950  OPTIMAL     t=0.54 s  Δ=3
+   L=4000  random #1 free=4000  OPTIMAL     t=0.55 s  Δ=0
+   L=4000  random #2 free=4000  OPTIMAL     t=0.58 s  Δ=0
+   L=4000  window #1 free=4000  TIME_LIMIT  t=15.02 s  Δ=3
+   L=4000  window #2 free=4000  TIME_LIMIT  t=15.01 s  Δ=15
+   L=4000  bb     #1 free=3968  TIME_LIMIT  t=15.02 s  Δ=13
+   L=4000  bb     #2 free=3950  OPTIMAL     t=0.67 s  Δ=3
+   L=8000  random #1 free=8000  OPTIMAL     t=3.18 s  Δ=0
+   L=8000  random #2 free=8000  OPTIMAL     t=4.78 s  Δ=0
+   L=8000  window #1 free=8000  TIME_LIMIT  t=15.13 s  Δ=3
+   L=8000  window #2 free=8000  TIME_LIMIT  t=15.01 s  Δ=49
+   L=8000  bb     #1 free=7992  TIME_LIMIT  t=15.03 s  Δ=31
+
+Rule 1 – T_sub (≥ 300 solves in 20.0 min ⇒ E[time used] ≤ 4.0 s at the typical size)
+  T = 0.5 s: median rate at best size = 5.452 /s, median E[time used] = 0.197 s   best sizes: ta21=250, ta41=250, ta51=1000, ta61=250, swv12=500, ta71=250
+  T = 1.0 s: median rate at best size = 4.12 /s, median E[time used] = 0.391 s   best sizes: ta21=250, ta41=250, ta51=1000, ta61=250, swv12=1000, ta71=250
+  T = 2.0 s: median rate at best size = 3.769 /s, median E[time used] = 0.409 s   best sizes: ta21=250, ta41=250, ta51=2000, ta61=250, swv12=1000, ta71=250
+  T = 5.0 s: median rate at best size = 3.364 /s, median E[time used] = 0.409 s   best sizes: ta21=250, ta41=250, ta51=4000, ta61=250, swv12=4000, ta71=250
+  T = 10.0 s: median rate at best size = 2.514 /s, median E[time used] = 0.409 s   best sizes: ta21=250, ta41=250, ta51=4000, ta61=250, swv12=4000, ta71=250
+  T = 15.0 s: median rate at best size = 2.141 /s, median E[time used] = 0.409 s   best sizes: ta21=250, ta41=250, ta51=4000, ta61=250, swv12=4000, ta71=250
+  ⇒ T_sub = 0.5 s  (≈ WorkLimit 1.04 work units; median 2.081 work units/s)
+
+Rule 2 – y_max: largest size with p_opt(T_sub) ≥ 0.5 on every instance (size > 0.8·Y_tot: not applicable; not measured: counts as fail)
+  250: ta21=1.0, ta41=1.0, ta51=0.833, ta61=0.833, swv12=0.667, ta71=0.667  ✓
+  500: ta21=1.0, ta41=0.667, ta51=0.667, ta61=0.667, swv12=0.667, ta71=0.5  ✓
+  1000: ta21=0.667, ta41=0.667, ta51=0.5, ta61=0.667, swv12=0.667, ta71=0.333  ✗
+  2000: ta21=0.667, ta41=0.333, ta51=0.333, ta61=0.667, swv12=0.0, ta71=0.167  ✗
+  4000: ta21=n/a, ta41=0.0, ta51=0.0, ta61=0.667, swv12=0.0, ta71=0.0  ✗
+  8000: ta21=n/a, ta41=n/a, ta51=not measured, ta61=0.0, swv12=not measured, ta71=0.0  ✗
+
+Rule 3 – y_min = max(a, b, c)
+  a) smallest size with median solve time ≥ 0.05 s: 250 (median over instances 0.076 s)
+  b) smallest size with p_imp(T_sub) > 0 on ≥ 3 instances: 250 (3 instances)
+  c) y_max / 4 = 125
+
+Rule 4 – absolute vs. relative (best sizes at T_sub)
+  best sizes: ta21=250 (6.58 % of Y_tot), ta41=250 (2.87 % of Y_tot), ta51=1000 (5.44 % of Y_tot), ta61=250 (1.02 % of Y_tot), swv12=500 (4.08 % of Y_tot), ta71=250 (0.25 % of Y_tot)
+  coefficient of variation: absolute 0.727, relative 0.733
+  ⇒ absolute range (free y) aligns better
+
+Recommendation
+  T_sub = 0.5 s, WorkLimit ≈ 1.04 (recommended: WorkLimit, reproducible)
+  range: [y_min, y_max] = [250, 500] free y
+  per instance (capped at FREE_CAP = 75 % of Y_tot as in the loop) and expected solves in 20.0 min:
+    ta21   [250, 500]  E[time used] ≈ 0.038 s  ⇒ ≤ 31486 solves (upper bound, loop overhead not included)
+    ta41   [250, 500]  E[time used] ≈ 0.146 s  ⇒ ≤ 8221 solves (upper bound, loop overhead not included)
+    ta51   [250, 500]  E[time used] ≈ 0.204 s  ⇒ ≤ 5892 solves (upper bound, loop overhead not included)
+    ta61   [250, 500]  E[time used] ≈ 0.2 s  ⇒ ≤ 6008 solves (upper bound, loop overhead not included)
+    swv12  [250, 500]  E[time used] ≈ 0.217 s  ⇒ ≤ 5534 solves (upper bound, loop overhead not included)
+    ta71   [250, 500]  E[time used] ≈ 0.484 s  ⇒ ≤ 2481 solves (upper bound, loop overhead not included)
+
+Results: /Users/larshansmeier/Repos/OR Lab B/results/calibration_v2/seed43  (total 20.6 min)

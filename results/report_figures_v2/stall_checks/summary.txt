@@ -1,0 +1,11 @@
+stall check (2026-12-01T15:03:36.696), scripts/stall_check.py --scan-dir (no writes into the inputs)
+benchmark_large_v1: 20 runs scanned, 0 flagged
+benchmark_large_v1_seed43: 28 runs scanned, 0 flagged
+benchmark_large_v1_seed44: 28 runs scanned, 0 flagged
+benchmark_large_v2: 28 runs scanned, 0 flagged
+benchmark_large_v2_seed43: 28 runs scanned, 0 flagged
+benchmark_large_v2_seed44: 28 runs scanned, 0 flagged
+benchmark_large_v3: 35 runs scanned, 0 flagged
+benchmark_large_v3_seed43: 35 runs scanned, 0 flagged
+benchmark_large_v3_seed44: 35 runs scanned, 0 flagged
+benchmark_large_cpsat_v1: 8 runs scanned, 0 flagged

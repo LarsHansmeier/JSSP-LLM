@@ -1,0 +1,9 @@
+comparison,level,n,wins,losses,ties,p_two_sided
+Policy B vs. Random,per run,36,29,7,0,0.00031255115754902363
+Policy B vs. Random,per instance median,12,11,1,0,0.00634765625
+Policy C vs. Random,per run,36,24,12,0,0.06524533522315323
+Policy C vs. Random,per instance median,12,10,2,0,0.03857421875
+Policy A vs. Random,per run,36,5,31,0,1.2913485988974571e-5
+Policy A vs. Random,per instance median,12,2,10,0,0.03857421875
+Policy B vs. Policy C,per run,36,26,10,0,0.011330984183587134
+Policy B vs. Policy C,per instance median,12,9,3,0,0.14599609375
