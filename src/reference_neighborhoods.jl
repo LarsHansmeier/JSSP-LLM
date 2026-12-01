@@ -1,3 +1,4 @@
+# [repository note] Contains the window selection (window_free) used in development (dev benchmark, tuning) and in the calibration (scripts/calibrate_subproblems*.jl).
 # =============================================================================
 # reference_neighborhoods.jl — Reference neighbourhoods for tuning (NOT policies)
 # =============================================================================

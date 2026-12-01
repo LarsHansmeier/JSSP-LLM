@@ -17,7 +17,7 @@ include("structure_based.jl")  # Policy B: structural neighbourhoods (policyB_se
 include("dynamic.jl")          # Policy C: adaptive deterministic control (policyC_selector)
 include("dynamic_v2.jl")       # Policy C v2: revised control (policyC_v2_selector)
 include("dynamic_v3.jl")       # Policy C v3 (final): per-schedule duplicates (policyC_v3_selector)
-include("hybrid.jl")           # Policy D v1: hybrid (policyD_selector)
+include("development/hybrid.jl")           # Policy D v1: hybrid (policyD_selector)
 # Later:
 # include("policies.jl")       # Policy A, B, C (replace select_free)
 # include("experiments.jl")    # Benchmark & logging

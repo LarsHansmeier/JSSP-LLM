@@ -1,3 +1,4 @@
+# [repository note] Contains only Policy C v1 (superseded). Kept in src/ because the final Policy C v3 (src/dynamic_v3.jl) calls its constants and functions (POLICY_C_*, policyC_blocks, policyC_delta).
 # =============================================================================
 # dynamic.jl — Policy C: adaptive deterministic control
 # =============================================================================
