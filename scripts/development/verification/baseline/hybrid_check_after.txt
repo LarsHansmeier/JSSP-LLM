@@ -1,0 +1,14 @@
+Set parameter Username
+Set parameter LicenseID to value 2885084
+Academic license - for non-commercial use only - expires 2027-11-16
+Benchmark: ft06 × PolicyD_Hybrid_v1, 2.0 s je Lauf (≈ 0.0 min)
+ft06   PolicyD_Hybrid_v1Inc=   55  PG=0.0 %  It=75  TL-Anteil=0.0  sub(med)=0.002 s  ✓
+
+1×6 DataFrame
+ Row │ instance  primal_gap_PolicyD_Hybrid_v1  share_time_limit_PolicyD_Hybrid_v1  median_sub_time_PolicyD_Hybrid_v1  iterations_PolicyD_Hybrid_v1  best
+     │ String    Union{Missing, Float64}       Union{Missing, Float64}             Union{Missing, Float64}            Union{Missing, Int64}         String
+─────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ ft06                               0.0                                 0.0                         0.00228214                            75  PolicyD_Hybrid_v1
+
+Ergebnisse: /private/tmp/claude-501/-Users-larshansmeier-Repos-OR-Lab-B/c95e0280-db5e-4c2e-8f4e-1aab41d4fc08/scratchpad/window_check
+policyD_selector: true, policyD_log: true, defined in /Users/larshansmeier/Repos/OR Lab B/src/development/hybrid.jl

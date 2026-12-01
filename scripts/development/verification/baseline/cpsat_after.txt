@@ -1,0 +1,2 @@
+exported ft06 (6×6, initial makespan 61) → /private/tmp/claude-501/-Users-larshansmeier-Repos-OR-Lab-B/c95e0280-db5e-4c2e-8f4e-1aab41d4fc08/scratchpad/cpsat_after/ft06.json
+ft06 workers=1: OPTIMAL objective=55.0 bound=55.0 wall=0.0s build=0.00s solutions=3

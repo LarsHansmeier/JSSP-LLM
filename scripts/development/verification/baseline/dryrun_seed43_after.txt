@@ -1,0 +1,13 @@
+output:        results/benchmark_large_v1_seed43
+seed:          43   (random_fao seed → MersenneTwister + sub-problem Gurobi Seed; solve_model Gurobi Seed)
+instances:     ta41, ta61, swv12, ta71
+methods:       random, gurobi, PolicyA_ScoreBased_fill, PolicyB_StructureBased_v2, PolicyC_Dynamic_v3
+time per run:  1200.0 s
+free-y range:  [250, 4000], capped by FREE_CAP = 0.75
+sub TimeLimit: 7.5 s;  Gurobi Threads = 1;  start = initial_schedule (MWKR), Big-M ub = its makespan
+order:         ta41/random, ta41/gurobi, ta41/PolicyA_ScoreBased_fill, ta41/PolicyB_StructureBased_v2, ta41/PolicyC_Dynamic_v3, ta61/random, ta61/gurobi, ta61/PolicyA_ScoreBased_fill, ta61/PolicyB_StructureBased_v2, ta61/PolicyC_Dynamic_v3, swv12/random, swv12/gurobi, swv12/PolicyA_ScoreBased_fill, swv12/PolicyB_StructureBased_v2, swv12/PolicyC_Dynamic_v3, ta71/random, ta71/gurobi, ta71/PolicyA_ScoreBased_fill, ta71/PolicyB_StructureBased_v2, ta71/PolicyC_Dynamic_v3
+per instance (this config | v1 runs.csv):
+  ta41: Y_tot 8700, y range 250-4000, y_floor(A v2, B v2) 250, initial makespan 2620, reference 2018  | v1: Y_tot [8700], y range DataStrings.DataString["250-4000"], initial [2620], reference [2018], sub_time_limit [7.5], threads [1]  → identical
+  ta61: Y_tot 24500, y range 250-4000, y_floor(A v2, B v2) 250, initial makespan 3343, reference 2868  | v1: Y_tot [24500], y range DataStrings.DataString["250-4000"], initial [3343], reference [2868], sub_time_limit [7.5], threads [1]  → identical
+  swv12: Y_tot 12250, y range 250-4000, y_floor(A v2, B v2) 250, initial makespan 4327, reference 3003  | v1: Y_tot [12250], y range DataStrings.DataString["250-4000"], initial [4327], reference [3003], sub_time_limit [7.5], threads [1]  → identical
+  ta71: Y_tot 99000, y range 250-4000, y_floor(A v2, B v2) 250, initial makespan 6036, reference 5464  | v1: Y_tot [99000], y range DataStrings.DataString["250-4000"], initial [6036], reference [5464], sub_time_limit [7.5], threads [1]  → identical

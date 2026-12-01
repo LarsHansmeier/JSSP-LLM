@@ -1,6 +1,6 @@
 # Refactor plan: repository structure (branch `refactor/repo-structure`)
 
-Status: **Steps 1–2 done.** Plan approved on 1 Dec with the answers in §4. The baseline was recorded on branch commit `bc3a71e` and later. Nothing has been moved yet.
+Status: **Steps 1–5 done** (branch `refactor/repo-structure`, commits `115ad45`…). Previously: **steps 1–2 done.** Plan approved on 1 Dec with the answers in §4. The baseline was recorded on branch commit `bc3a71e` and later. Nothing has been moved yet.
 
 **Ground rules**
 - Every move uses `git mv`, there is one commit per step, history is never rewritten and nothing is deleted.
@@ -255,6 +255,111 @@ All files are in `scripts/development/verification/baseline/`.
 | CP-SAT chain | `export_instances.jl --out=<tmp> --instances=ft06`, then `cpsat_jssp.py --input <tmp>/ft06.json … --workers 1 --time 5 --seed 42` | export ok (initial makespan 61; checksum in `cpsat_export_checksum_before.txt`); CP-SAT OPTIMAL 55 |
 | Calibration | `CALIB_SMOKE=<tmp> julia --project=. scripts/calibrate_subproblems_seed.jl` | exit 0, 0.9 min, all 10 output files written to tmp (start and inputs check; numbers timing-dependent, not compared) |
 
+## 5c. Steps 3 and 4: moves and verification
+
+**Commits** (test suite after each one; all tests pass every time):
+
+| Commit | Step |
+|---|---|
+| `b4651db` | 3a: result folders moved; result path edits; `.DS_Store` untracked; `.gitignore` |
+| `4fb3c99` | 3b: scripts moved; `@__DIR__` depths |
+| `f4037f9` | 3c: `hybrid.jl` moved; include path; comment lines |
+| `534c347` | 3d: report zip moved; old README moved |
+
+**Verification (step 4):**
+
+| Check | Before | After | Verdict |
+|---|---|---|---|
+| Test suite | 2277/2277 pass | 2252, 2172, 2122, 2190 tests after the four commits, **all pass, 0 fail/error** | ok. The **total count** varies between runs, because the Policy C v1 test (`test/runtests.jl:367-390`) runs `random_fao(ft10; time_limit = 4)` and adds one `@test` per qualifying iteration (line 389). The number of iterations in 4 s depends on machine speed. `test/` and the tested code are unchanged |
+| Smoke run (`smoke_before.csv` vs `smoke_after.csv`) | — | **byte-identical** | ok: final makespans, accepted-makespan sequences, statuses and free-y counts of all 9 runs are identical |
+| Figure-script CSVs (54) | `figure_csv_checksums_before.txt` | `figure_csv_checksums_after.txt` | **52 byte-identical.** The 2 that differ (Q7 a) are `T_dev.csv` and `T_dev_policyB_v1_types.csv`. In both, **only the `folder` column** differs (`results/old:specific/<f>` → `results/development/<f>`): after substituting the prefix they are byte-identical (14 and 41 rows) |
+| `benchmark_large_seeds.jl --group=v1 --seed=44 --dry-run` | failed (`no file at results/benchmark_large_v1/reference_values.csv`) | **exit 0**: prints the settings diff vs. seed 43 (identical except the seed) and all 28 planned runs, initial makespans "same" (`dryrun_seeds_after.txt`) | intended fix |
+| `benchmark_seed.jl --seed=43 --dry-run` | failed (`no file at results/benchmark_large_v1/runs.csv`) | **exit 0**: configuration plus per-instance comparison with `benchmark_large_v1/runs.csv` (`dryrun_seed43_after.txt`) | intended fix |
+| CP-SAT chain (export ft06 + `cpsat_jssp.py`) | export JSON hash; OPTIMAL 55 | **same hash**; OPTIMAL 55 | ok |
+| Calibration (`CALIB_SMOKE`) | exit 0, 10 files | exit 0, 10 files | ok (start and inputs) |
+| Policy D after the move | — | `scripts/development/benchmark_window.jl 2 ft06 --methods=PolicyD_Hybrid_v1 --out=<tmp>` exit 0 (gap 0.0, 75 iterations, `policyD_log.csv`); `policyD_selector`/`policyD_log` defined in `src/development/hybrid.jl` (`hybrid_check_after.txt`) | ok |
+| Git content check (`main` vs `HEAD`) | — | 3475 moved files: identical file sets and blob hashes per moved unit. **No result file changed content.** Changed content only in scripts/src (path edits, 3 comment lines). One removal: `results/old:specific/.DS_Store` (untracked, Q6) | ok |
+
+**Grep after the last move** (all `.jl/.py/.sh/.toml` files):
+- **`old:specific`:** 0 hits.
+- **`include(`:** 15 scripts include `src/JSSPLab.jl`. 9 in `scripts/` and `test/` use `"..", "src"`, 5 in `scripts/development/` use `"..", "..", "src"`, and the smoke run uses `_ROOT`. `src/JSSPLab.jl` has 15 relative includes, incl. `development/hybrid.jl`. **All 84 literal `@__DIR__`/`include` path expressions were resolved programmatically: every one exists.**
+- **`@__DIR__`:** the same expressions, plus `joinpath(@__DIR__, "<sibling script>")` calls to `benchmark_seed.jl`, `cpsat_jssp.py`, `stall_check.py` and `export_instances.jl`. All siblings stay in `scripts/`. ROOT in `scripts/archive/make_report_figures.jl` is `dirname(dirname(@__DIR__))`.
+- **`results/benchmark_large…`:** existing folders, except text-only mentions that remain:
+  - `results/benchmark_large_` + `$(…)` templates (`benchmark_large_seeds.jl:1061` error message, `benchmark_large_v3.jl:9` comment, `queue_cpsat43_seed44.sh`);
+  - the archived `…_combined`, `…_combined_13x2`, `…_combined_2seeds` in comments, docstrings and log messages (`benchmark_large_v2.jl:28`, `benchmark_large_v2_seed.jl:15/604`, `benchmark_large_v3.jl:11/607`, `benchmark_large_seeds.jl:769`, `queue_v3.sh:8/140`, `queue_v2_repair_seed43.sh:10/201`, `queue_cpsat43_seed44.sh:6`).
+
+  The code paths for these were changed to `results/archive/…` (E5, E6). The text was left as it was (no functional effect).
+
 ## 6. Moved files (old → new)
 
-To be filled in during step 5.
+Every move used `git mv` of a whole file or folder. In the tables below, folder rows include all their files.
+
+| Old path | New path |
+|---|---|
+| `results/old:specific/benchmark_large_v1` | `results/benchmark_large_v1` |
+| `results/old:specific/benchmark_large_v1_seed43` | `results/benchmark_large_v1_seed43` |
+| `results/old:specific/benchmark_large_v1_seed44` | `results/benchmark_large_v1_seed44` |
+| `results/old:specific/benchmark_large_v2` | `results/benchmark_large_v2` |
+| `results/old:specific/benchmark_large_v2_seed43` | `results/benchmark_large_v2_seed43` |
+| `results/old:specific/benchmark_large_v2_seed44` | `results/benchmark_large_v2_seed44` |
+| `results/old:specific/benchmark_large_v3` | `results/benchmark_large_v3` |
+| `results/old:specific/benchmark_large_v3_seed43` | `results/benchmark_large_v3_seed43` |
+| `results/old:specific/benchmark_large_v3_seed44` | `results/benchmark_large_v3_seed44` |
+| `results/old:specific/benchmark_large_cpsat_v1` | `results/benchmark_large_cpsat_v1` |
+| `results/old:specific/calibration_v1` | `results/calibration_v1` |
+| `results/old:specific/benchmark_prev` | `results/development/benchmark_prev` |
+| `results/old:specific/benchmark_policyA_v1` | `results/development/benchmark_policyA_v1` |
+| `results/old:specific/benchmark_policyA_v2` | `results/development/benchmark_policyA_v2` |
+| `results/old:specific/benchmark_policyA_v3` | `results/development/benchmark_policyA_v3` |
+| `results/old:specific/benchmark_policyB` | `results/development/benchmark_policyB` |
+| `results/old:specific/benchmark_policyB_fill` | `results/development/benchmark_policyB_fill` |
+| `results/old:specific/benchmark_policyB_v2` | `results/development/benchmark_policyB_v2` |
+| `results/old:specific/benchmark_policyB_v3` | `results/development/benchmark_policyB_v3` |
+| `results/old:specific/benchmark_policyC_v1` | `results/development/benchmark_policyC_v1` |
+| `results/old:specific/benchmark_policyC_v2` | `results/development/benchmark_policyC_v2` |
+| `results/old:specific/benchmark_policyC_v3` | `results/development/benchmark_policyC_v3` |
+| `results/old:specific/benchmark_policyD_v1` | `results/development/benchmark_policyD_v1` |
+| `results/old:specific/comparison` | `results/development/comparison` |
+| `results/old:specific/gurobi` | `results/development/gurobi` |
+| `results/old:specific/random_fao` | `results/development/random_fao` |
+| `results/old:specific/tuning` | `results/development/tuning` |
+| `results/old:specific/tuning_window` | `results/development/tuning_window` |
+| `results/old:specific/benchmark_large_combined` | `results/archive/benchmark_large_combined` |
+| `results/old:specific/benchmark_large_combined_13x2` | `results/archive/benchmark_large_combined_13x2` |
+| `results/old:specific/benchmark_large_combined_2seeds` | `results/archive/benchmark_large_combined_2seeds` |
+| `results/old:specific/benchmark_large_cpsat_v1_smoke` | `results/archive/benchmark_large_cpsat_v1_smoke` |
+| `results/old:specific/benchmark_large_v1_smoke` | `results/archive/benchmark_large_v1_smoke` |
+| `results/old:specific/benchmark_large_v2_smoke` | `results/archive/benchmark_large_v2_smoke` |
+| `results/old:specific/queue_cpsat43_seed44.log` | `results/archive/queue_cpsat43_seed44.log` |
+| `results/old:specific/queue_cpsat43_seed44.pid` | `results/archive/queue_cpsat43_seed44.pid` |
+| `results/old:specific/queue_cpsat43_seed44_state` | `results/archive/queue_cpsat43_seed44_state` |
+| `results/report_figures_v1` | `results/archive/report_figures_v1` |
+| `results/report_figures_v2.zip` | `results/archive/report_figures_v2.zip` |
+| `results/OR_LabB_Report_v5.zip` | `report/archive/OR_LabB_Report_v5.zip` |
+| `README.md` | `docs/README_initial.md` |
+| `src/hybrid.jl` | `src/development/hybrid.jl` |
+| `scripts/benchmark_window.jl` | `scripts/development/benchmark_window.jl` |
+| `scripts/run_anytime.jl` | `scripts/development/run_anytime.jl` |
+| `scripts/tune_fao.jl` | `scripts/development/tune_fao.jl` |
+| `scripts/compare_tuning.jl` | `scripts/development/compare_tuning.jl` |
+| `scripts/run_example.jl` | `scripts/development/run_example.jl` |
+| `scripts/make_report_figures.jl` | `scripts/archive/make_report_figures.jl` |
+| `scripts/queue_seed43.sh` | `scripts/queues/queue_seed43.sh` |
+| `scripts/queue_v2_repair_seed43.sh` | `scripts/queues/queue_v2_repair_seed43.sh` |
+| `scripts/queue_v3.sh` | `scripts/queues/queue_v3.sh` |
+| `scripts/queue_cpsat43_seed44.sh` | `scripts/queues/queue_cpsat43_seed44.sh` |
+
+**Removed from tracking (Q6):** `results/old:specific/.DS_Store` (file deleted, folder `results/old:specific/` removed, `.DS_Store` in `.gitignore`).
+
+**New files:** `README.md`, `REFACTOR_PLAN.md`, `.gitignore`, `scripts/development/verification/` (smoke run and baseline/after outputs).
+
+**References in result and documentation files that now point to old paths** (not edited, by rule):
+
+| File | Old reference | Now |
+|---|---|---|
+| `results/report_figures_v2/T_dev.csv`, column `folder` (13 rows) | `results/old:specific/<folder>` | `results/development/<folder>`. A rerun of `make_report_figures_v2.jl` writes the new path (Q7 a) |
+| `results/report_figures_v2/T_dev_policyB_v1_types.csv`, column `folder` (40 rows) | `results/old:specific/benchmark_policyB`, `…_fill` | `results/development/benchmark_policyB`, `…_fill` (same) |
+| `results/report_figures_v2/README.md`, `FACTS.md` | `results/old:specific/…` (inputs, dev folders, calibration_v1) | final folders and `calibration_v1` → `results/`, development folders → `results/development/` (see the table above) |
+| logs/READMEs inside the benchmark folders (`run.log`, `README.txt`, `queue.log` …) | `results/<folder>` at run time (correct again after the move) or `results/benchmark_large_combined*` | `results/archive/benchmark_large_combined*` |
+| `runs_used.csv` (`folder`), `comparison_all.csv` (`source`) | folder **names** only | unchanged and still correct |
+
