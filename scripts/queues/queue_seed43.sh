@@ -2,7 +2,7 @@
 # =============================================================================
 # queue_seed43.sh — unattended chain: wait for benchmark_large_v2, then the seed-43 repeat of
 # benchmark_large_v1 (smoke test on ta41 first). Start with
-#   nohup caffeinate -ims bash scripts/queue_seed43.sh > results/benchmark_large_v1_seed43/queue.log 2>&1 &
+#   nohup caffeinate -ims bash scripts/queues/queue_seed43.sh > results/benchmark_large_v1_seed43/queue.log 2>&1 &
 # Status: results/benchmark_large_v1_seed43/STATUS.txt (WAITING/RUNNING …, finally DONE or FAILED).
 # =============================================================================
 set -u

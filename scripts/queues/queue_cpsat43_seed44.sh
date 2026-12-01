@@ -10,7 +10,7 @@
 # Rerunning the script skips every completed step (markers in results/queue_cpsat43_seed44_state/, STATUS DONE)
 # and every completed run (DONE folders); an interrupted run is redone from scratch.
 # Start:
-#   nohup caffeinate -ims bash scripts/queue_cpsat43_seed44.sh > results/queue_cpsat43_seed44.log 2>&1 &
+#   nohup caffeinate -ims bash scripts/queues/queue_cpsat43_seed44.sh > results/queue_cpsat43_seed44.log 2>&1 &
 # =============================================================================
 set -u
 

@@ -29,16 +29,16 @@
 # =============================================================================
 
 import Pkg
-const _ROOT = normpath(joinpath(@__DIR__, ".."))
+const _ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 Base.active_project() == joinpath(_ROOT, "Project.toml") || Pkg.activate(_ROOT; io = devnull)
 
 module JSSPLabTuning
 
 using CSV, DataFrames, Dates, Statistics
-include(joinpath(@__DIR__, "..", "src", "JSSPLab.jl"))
+include(joinpath(@__DIR__, "..", "..", "src", "JSSPLab.jl"))
 using .JSSPLab
 
-const ROOT = normpath(joinpath(@__DIR__, ".."))
+const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 
 const DEFAULTS = (
     n_free_ys  = [100, 200, 400, 800],
