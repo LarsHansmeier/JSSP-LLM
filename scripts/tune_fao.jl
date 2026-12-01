@@ -131,7 +131,7 @@ function tune(o; dry_run = false)
     foreach(c -> println("  ", config_name(c)), configs)
     dry_run && return nothing
 
-    out_dir = joinpath(ROOT, "results", o.out)
+    out_dir = joinpath(ROOT, "results", "development", o.out)
     mkpath(out_dir)
     keep_awake()
     write_params(joinpath(out_dir, "params.json"), o)

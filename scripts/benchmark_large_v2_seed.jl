@@ -604,7 +604,7 @@ end
 "All 8 instances × 2 seeds → results/benchmark_large_combined_2seeds (all inputs read only)."
 function combined_2seeds()
     R = joinpath(ROOT, "results")
-    C = joinpath(R, "benchmark_large_combined_2seeds")
+    C = joinpath(R, "archive", "benchmark_large_combined_2seeds")
     mkpath(C)
     rd(f) = select(CSV.read(joinpath(R, f, "comparison.csv"), DataFrame), :instance, :method, :incumbent, :primal_gap, :primal_integral)
     c1 = rd("benchmark_large_cpsat_v1")

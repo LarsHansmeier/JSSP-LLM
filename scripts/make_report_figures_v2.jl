@@ -10,7 +10,7 @@
 # Part C  calibration (seeds 42 + 43/44 if present): C1–C3 (swv12 excluded, see README)
 # Part D  CP-SAT (discussion only): F8a, F8b, cpsat_summary.csv
 #
-# Inputs (read only) live in results/old:specific/ (folders moved there by commit 9e5a674) plus
+# Inputs (read only): final benchmark folders and calibration_v1 in results/, development folders in results/development/, plus
 # results/benchmark_large_combined_13x3 (cross-check) and results/calibration_v2/seed43, seed44.
 # Every large-benchmark run is read from its own run folder runs/<instance>__<method>/ (repaired runs only).
 # scripts/stall_check.py is applied to every large-benchmark input (scan files → stall_checks/); the
@@ -22,7 +22,8 @@ using Plots.PlotMeasures: mm
 gr()
 
 const ROOT = dirname(@__DIR__)
-const RES = joinpath(ROOT, "results", "old:specific")           # moved input folders
+const RES = joinpath(ROOT, "results")                           # final benchmark folders, calibration_v1
+const RES_DEV = joinpath(ROOT, "results", "development")       # development benchmark folders (Part B)
 const COMBINED = joinpath(ROOT, "results", "benchmark_large_combined_13x3")
 const CAL2 = joinpath(ROOT, "results", "calibration_v2")
 const OUT = get(ENV, "REPORT_FIGURES_OUT", joinpath(ROOT, "results", "report_figures_v2"))   # env override: verification runs
@@ -685,7 +686,7 @@ const DEV_ROWS = [("Full model", "benchmark_prev", "gurobi"), ("Random", "benchm
 function T_dev()
     tab = DataFrame()
     for (lab, f, m) in DEV_ROWS
-        r = CSV.read(joinpath(RES, f, "runs.csv"), DataFrame)
+        r = CSV.read(joinpath(RES_DEV, f, "runs.csv"), DataFrame)
         vals = Float64[]; early = String[]
         for i in DEV_INST
             x = r[(r.instance .== i) .& (r.method .== m), :]
@@ -694,10 +695,10 @@ function T_dev()
             # early end allowed: optimal (full model) or stopped by the policy (C v2 "exhausted"); runtime recorded
             push!(early, x.runtime > 59 ? "" : "$i: $(round(x.runtime, digits = 1)) s")
             push!(vals, (x.incumbent - x.reference) / x.reference)
-            c = CSV.read(joinpath(RES, f, "comparison.csv"), DataFrame)
+            c = CSV.read(joinpath(RES_DEV, f, "comparison.csv"), DataFrame)
             abs(only(c[c.instance .== i, Symbol("primal_gap_$m")]) - vals[end]) < 1e-12 || die("T_dev: comparison.csv differs ($f $i $m)")
         end
-        push!(tab, merge((version = lab, folder = "results/old:specific/$f", method = m),
+        push!(tab, merge((version = lab, folder = "results/development/$f", method = m),
                          NamedTuple(Symbol(i) => v for (i, v) in zip(DEV_INST, vals)), (mean = mean(vals),
                          ended_before_60s = join(filter(!isempty, early), "; "))))
     end
@@ -732,7 +733,7 @@ function T_dev_policyB_v1_types()
     out = DataFrame()
     for (var, f, m) in (("Version 1", "benchmark_policyB", "PolicyB_StructureBased"),
                         ("Version 1 fill", "benchmark_policyB_fill", "PolicyB_StructureBased_fill"))
-        lg = CSV.read(joinpath(RES, f, "policyB_log.csv"), DataFrame)
+        lg = CSV.read(joinpath(RES_DEV, f, "policyB_log.csv"), DataFrame)
         lg = lg[(lg.method .== m), :]
         for i in DEV_INST
             x = lg[(lg.instance .== i) .& .!ismissing.(lg.improved), :]      # last call without a solve dropped
@@ -743,7 +744,7 @@ function T_dev_policyB_v1_types()
                 y = x[string.(x.type) .== ty, :]
                 n = nrow(y); imp = count(y.improved)
                 own = ty in ("CB", "M") ? nj[i] : ty == "J" ? nm[i] : typemax(Int)
-                push!(out, (variant = var, folder = "results/old:specific/$f", instance = i, type = ty, iterations = n,
+                push!(out, (variant = var, folder = "results/development/$f", instance = i, type = ty, iterations = n,
                             improving = imp, success_rate = n == 0 ? missing : imp / n,
                             share_of_improvements = totimp == 0 ? missing : imp / totimp,
                             share_of_iterations = n / nrow(x),
@@ -770,7 +771,7 @@ function F9()
     data = DataFrame(); lost = DataFrame()
     for (lab, f, m) in (("Policy B v2", "benchmark_policyB_v2", "PolicyB_StructureBased_v2"),
                         ("Policy B v3", "benchmark_policyB_v3", "PolicyB_StructureBased_v3"))
-        lg = CSV.read(joinpath(RES, f, "policyB_log.csv"), DataFrame)
+        lg = CSV.read(joinpath(RES_DEV, f, "policyB_log.csv"), DataFrame)
         lg = lg[lg.method .== m, :]
         for i in DEV_INST
             x = lg[lg.instance .== i, :]; n = nrow(x)

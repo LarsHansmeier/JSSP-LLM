@@ -16,7 +16,7 @@ ENV["GKSwstype"] = "100"     # GR without window (file output)
 
 using CSV, DataFrames, Plots, Statistics
 
-const RES = normpath(joinpath(@__DIR__, "..", "results"))
+const RES = normpath(joinpath(@__DIR__, "..", "results", "development"))
 
 function load(dir, selector)
     df = CSV.read(joinpath(RES, dir, "runs.csv"), DataFrame)

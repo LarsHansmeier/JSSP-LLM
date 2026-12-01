@@ -63,8 +63,8 @@ using .JSSPLab
 
 const ROOT = normpath(joinpath(@__DIR__, ".."))
 const METHODS = (:gurobi, :random_fao)
-method_dir(method::Symbol) = joinpath(ROOT, "results", string(method))
-const COMPARISON_DIR = joinpath(ROOT, "results", "comparison")
+method_dir(method::Symbol) = joinpath(ROOT, "results", "development", string(method))
+const COMPARISON_DIR = joinpath(ROOT, "results", "development", "comparison")
 const METHOD_STYLE = Dict(:gurobi => (color = :royalblue, label = "Gurobi (volles MIP)"),
                           :random_fao => (color = :seagreen, label = "Random FaO"))
 

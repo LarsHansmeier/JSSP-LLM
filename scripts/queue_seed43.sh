@@ -75,7 +75,7 @@ n=$(v2_done_count)
 # list all runs, or runs.csv / the combined summary are older than the newest DONE
 newest_done=$(ls -t "$V2"/runs/*/DONE | head -1)
 rows=$(( $(wc -l < "$V2/runs.csv" 2>/dev/null || echo 0) - 1 ))
-COMB="$ROOT/results/benchmark_large_combined/summary.csv"
+COMB="$ROOT/results/archive/benchmark_large_combined/summary.csv"
 if [ "$rows" -ne "$V2_EXPECTED" ] || [ ! -f "$COMB" ] || [ "$newest_done" -nt "$V2/runs.csv" ] || [ "$newest_done" -nt "$COMB" ]; then
     log "v2 aggregation missing or outdated (runs.csv rows: $rows) → running --aggregate"
     "$JULIA" --project="$ROOT" "$ROOT/scripts/benchmark_large_v2.jl" --aggregate >> "$V2/run.log" 2>&1 ||

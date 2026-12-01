@@ -20,7 +20,7 @@ gr()
 
 const ROOT = dirname(@__DIR__)
 const RES = joinpath(ROOT, "results")
-const OUT = joinpath(RES, "report_figures_v1")
+const OUT = joinpath(RES, "archive", "report_figures_v1")
 const PY = joinpath(ROOT, ".venv-cpsat", "bin", "python")
 const T = 1200.0
 const SEEDS = [42, 43, 44]

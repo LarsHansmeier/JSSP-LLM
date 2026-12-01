@@ -607,7 +607,7 @@ end
 "All 13 instances × 2 seeds → results/benchmark_large_combined_13x2 (all inputs read only)."
 function combined_13x2(T)
     R = joinpath(ROOT, "results")
-    C = joinpath(R, "benchmark_large_combined_13x2")
+    C = joinpath(R, "archive", "benchmark_large_combined_13x2")
     mkpath(C)
     V1I = ["ta41", "ta61", "swv12", "ta71"]; V2I = ["swv11", "ta31", "ta51", "ta72"]
     CP = ["CPSAT_1w", "CPSAT_8w"]

@@ -768,7 +768,7 @@ const V1_INPUTS_42 = [(42, "benchmark_large_v1", ["ta41", "ta61", "swv12", "ta71
 
 "All 13 instances × 2 seeds → results/benchmark_large_combined_13x2 (rebuilt with the seed-43 CP-SAT runs of v1)."
 function combined_13x2(T)
-    C = joinpath(ROOT, "results", "benchmark_large_combined_13x2")
+    C = joinpath(ROOT, "results", "archive", "benchmark_large_combined_13x2")
     mkpath(C)
     inputs = vcat(V1_INPUTS_42, [(43, "benchmark_large_v1_seed43", GROUPS["v1"], ALL),
               (42, "benchmark_large_v2", GROUPS["v2"], ALL), (43, "benchmark_large_v2_seed43", GROUPS["v2"], ALL),
