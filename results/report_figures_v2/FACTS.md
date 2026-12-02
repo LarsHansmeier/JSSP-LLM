@@ -261,3 +261,65 @@ Types rotate in fixed round robin CB → M → J → TW: type index = mod(iterat
 - The CSV also has, per type: share of iterations, turns due, turns due but another type used, and the counts of the 9.2 table. The file is in `results/report_figures_v2/`.
 - **Improvements are spread across all four types** in both variants. No type dominates, unlike BB in Policy B v2 (README, F5 and F9).
 - **Success rates are below 2 %** on ft10, la21 and ta01 for every type in Version 1. The fill variant raises them 3–10-fold on la21: CB 0.9 → 6.0 %, M 0.4 → 4.3 %, TW 0.5 → 4.3 %.
+
+---
+
+## 10. Development benchmark: primal integral vs. final gap
+
+**Data and method.**
+- `T_dev_pi.csv` / `T_dev_pi.tex`, from `T_dev_pi()` in `scripts/make_report_figures_v2.jl`. `--dev-pi` writes only these two files.
+- Twelve rows: T_dev without Policy B v1 (no fill). One run per row and instance, seed 42, 60 s. Input: `traces.csv` in `results/development/`.
+- Primal integral (PI): `primal_integral` as in the large benchmark, horizon 60 s, in %. All 48 runs have time-stamped traces that start at the initial solution. An independent Python implementation agrees to 1e-14.
+- Ranks per instance over the twelve rows, ties averaged, then the mean over four instances. T_dev has a mean gap but no mean rank, so the gap ranks are computed here from T_dev.csv.
+
+**Consistency check.** 47 of 48 final gaps at 60 s equal T_dev.csv. Deviation: Window on swv12, 35.90 % at 60 s vs. 35.46 % in T_dev. Its last improvement (4081 → 4068) is stamped 60.0039 s, just after the limit. Its gap rank (5) is the same either way.
+
+| Row | PI ft10 | la21 | ta01 | swv12 | Mean rank PI | Mean rank gap | Place PI | Place gap |
+|---|---|---|---|---|---|---|---|---|
+| Full model | 0.53 | 3.47 | 2.80 | 43.36 | 7.000 | 4.750 | 8 | 4 |
+| Random | 4.17 | 2.06 | 6.34 | 36.20 | 5.750 | 6.875 | 5 | 7 |
+| Window | 1.52 | 2.28 | 2.34 | 40.14 | 5.250 | 3.500 | 4 | 2 |
+| Policy A v1 | 11.20 | 10.00 | 9.14 | 40.63 | 11.250 | 11.500 | 12 | 12 |
+| Policy A v2 | 4.62 | 7.94 | 6.11 | 37.93 | 8.750 | 8.375 | 9 | 9 |
+| Policy A v3 * | 4.30 | 5.42 | 7.55 | 39.44 | 9.250 | 9.625 | 11 | 11 |
+| Policy B v1 fill | 1.30 | 3.37 | 2.05 | 39.38 | 4.250 | 5.000 | 3 | 5 |
+| Policy B v2 * | 1.07 | 1.90 | 2.09 | 36.26 | 2.500 | 2.375 | 2 | 1 |
+| Policy B v3 | 0.99 | 1.60 | 2.08 | 37.90 | 2.000 | 3.625 | 1 | 3 |
+| Policy C v1 | 4.00 | 5.02 | 3.62 | 41.68 | 9.000 | 9.125 | 10 | 10 |
+| Policy C v2 | 3.93 | 2.43 | 2.61 | 41.42 | 6.750 | 7.375 | 7 | 8 |
+| Policy C v3 * | 3.93 | 2.43 | 2.61 | 40.03 | 6.250 | 5.875 | 6 | 6 |
+
+### 10.1 Order within each policy
+- **A: same order**, v2 < v3 < v1 (better first) under both measures.
+- **C: same order**, v3 < v2 < v1. v2 and v3 have the same final gaps on ft10, la21 and ta01 and near-identical PI; swv12 separates them.
+- **B: different.** Gap: v2 < v3 < v1 fill. PI: v3 < v2 < v1 fill. **v2 and v3 swap.** By PI, v3 is ahead on ft10 (0.99 vs. 1.07), la21 (1.60 vs. 1.90) and ta01 (2.079 vs. 2.088); v2 is ahead on swv12 (36.26 vs. 37.90). By gap they tie on the first three and v2 wins swv12.
+  - On ft10 and ta01 the two runs have **identical incumbent sequences**, so the PI difference is only when the same incumbents were reached. Treating these two as ties makes the PI mean ranks equal (2.25 each).
+  - On la21, the second v2 run (in `benchmark_policyB_v3`) has PI 2.33 against 1.90 in its own folder, with the same seed. That 0.43 is larger than the 0.30 gap between v2 and v3.
+  - The mean PI favours v2 (10.33 vs. 10.64), because of swv12.
+
+### 10.2 All twelve rows
+- Spearman correlation of the two mean-rank columns: **0.881** (same with PI rounded to 2 decimals).
+- Place change of more than two: **only the full model, 4 → 8.** It ends well on ft10 and ta01 but gets there slowly. Random (7 → 5), Window (2 → 4), B v1 fill (5 → 3) and B v3 (3 → 1) move by exactly two.
+
+### 10.3 Are the frozen versions best of their policy?
+| Frozen | By gap | By PI |
+|---|---|---|
+| A v3 | **no**, v2 is better (8.375 vs. 9.625; mean gap 13.16 vs. 13.50 %) | **no**, v2 is better (8.750 vs. 9.250) |
+| B v2 | yes | **no** by the mean-rank rule, v3 (2.000 vs. 2.500); within noise, see 10.1 |
+| C v3 | yes | yes |
+
+A v3 is better than A v2 only on la21 by gap, and on ft10 and la21 by PI.
+
+### 10.4 Runs that ended or stalled early
+PI − final gap in percentage points, with the time of the last improvement:
+
+| Run | ft10 | la21 | ta01 | swv12 |
+|---|---|---|---|---|
+| A v3 (ran 60 s, stalled) | 0.32 (8.9 s) | 0.26 (4.6 s) | 0.40 (5.8 s) | 1.71 (58.3 s) |
+| C v2 (ended at 3.0 / 27.1 / 29.6 s) | 0.17 (1.2 s) | 0.23 (3.3 s) | 0.25 (3.0 s) | 1.86 (59.8 s) |
+| C v3 (ended at 5.1 / 40.8 / 34.2 s) | 0.17 (1.2 s) | 0.23 (3.3 s) | 0.25 (3.4 s) | 5.33 (57.1 s) |
+
+On the three small instances the curve is flat after 1–9 s, so PI ≈ final gap. On swv12 none of them stalled; C v3 improves late there, which costs it rank 3 (gap) → 7 (PI).
+
+### 10.5 Summary
+The two measures agree on the order within A and C and correlate at 0.88, so there is no fundamental difference. The only version choice that differs is B v2 vs. B v3, where the literal mean-rank rule prefers v3, but the lead comes from identical incumbent sequences with different timing and from la21 within run-to-run variation, so the data do not support a different choice. A v3 is not the best Policy A version under either measure, so that choice was not driven by gap versus primal integral.
