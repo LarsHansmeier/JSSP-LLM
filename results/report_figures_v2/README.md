@@ -18,6 +18,7 @@ julia --project=. scripts/make_report_figures_v2.jl        # ≈ 1 min, no solve
 - 12 instances (all 13 large ones except swv12) × seeds 42/43/44 = 36 runs per method.
 - Every run is read from its own `runs/<instance>__<method>/` folder, so only repaired runs are used.
 - **Stall check:** `scripts/stall_check.py` was run on all 10 inputs (scans in `stall_checks/`). None of the 245 runs is flagged.
+- **Stall check, CP-SAT start times (fixed 2 Dec):** the check used to derive the start of CP-SAT runs from file timestamps, which the merge of 1 Dec reset, so a rerun checked the wrong time window. It now uses the times stored in `stall_checks/*/stall_runs.csv` (scanned before the merge), verified against the recorded starts in each folder's `progress.csv`; file timestamps are no longer used.
 - **Cross-check:** for all 252 runs, makespans, gaps, primal integrals (old references), ranks and median seeds match `combined_13x3` exactly.
 
 **Display:**

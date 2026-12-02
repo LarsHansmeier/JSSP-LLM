@@ -25,6 +25,12 @@ sub_time, setup_time, wallclock, lost_s, reason) and stall_runs.csv (one row per
 stalled, total time lost = Σ max(0, sub_time − 7.5) + max(0, setup_time − 1), or the sleep
 overlap for runs without iterations). With --runs only those runs are scanned and the two
 files are written as stall_scan_<timestamp>.csv / stall_runs_<timestamp>.csv instead.
+Start of a run: `started` in run.csv (our methods). CP-SAT runs record none; their start is taken from
+--times=<stall_runs.csv of an earlier scan> if given (start and end), else from `start` in <results
+folder>/progress.csv. File timestamps are never used (git checkouts and merges reset them). If both
+sources exist and differ by more than 5 s, the check stops with an error; without any source the run
+is listed with a WARNING.
+
 --scan-dir=<dir> writes these files into <dir> instead of the results folder.
 --retry-note="..." appends "STILL STALLED after retry, kept" lines to repair_log.txt (no move).
 
@@ -97,25 +103,45 @@ def fnum(x, default=0.0):
         return default
 
 
-def run_interval(d, run):
-    """Wall-clock (start, end) of a run."""
-    runtime = fnum(run.get("runtime"))
+TIMES_TOL = 5.0                                          # s, stored scan vs. progress.csv
+
+
+def recorded_times(folder, times_file):
+    """{(instance, method): {"progress": start, "scan": (start, end)}} from progress.csv and an earlier scan (--times)."""
+    rec = {}
+    p = os.path.join(folder, "progress.csv")
+    if os.path.isfile(p):
+        for r in read_csv(p):
+            start = parse_time(r.get("start"))
+            if start is not None:
+                rec.setdefault((r["instance"], r["method"]), {})["progress"] = start
+    if times_file is not None:
+        for r in read_csv(times_file):
+            start, end = parse_time(r["start"].replace(" ", "T")), parse_time(r["end"].replace(" ", "T"))
+            if start is not None and end is not None:
+                rec.setdefault((r["instance"], r["method"]), {})["scan"] = (start, end)
+    return rec
+
+
+def run_interval(run, name, recorded):
+    """Wall-clock (start, end) of a run; `recorded` = its entry in recorded_times or None."""
+    runtime = dt.timedelta(seconds=fnum(run.get("runtime")))
     start = parse_time(run.get("started", ""))
-    if start is None:                                   # CP-SAT folders: output written right after the solve
-        for f in ("cpsat.json", "cpsat_meta.csv", "run.csv"):
-            p = os.path.join(d, f)
-            if os.path.isfile(p):
-                start = dt.datetime.fromtimestamp(os.path.getmtime(p)) - dt.timedelta(seconds=runtime)
-                break
-    if start is None:
-        return None, None
-    return start, start + dt.timedelta(seconds=runtime)
+    if start is not None:
+        return start, start + runtime
+    rec = recorded or {}                                # CP-SAT runs: no `started` in run.csv
+    prog, scan = rec.get("progress"), rec.get("scan")
+    if prog is not None and scan is not None and abs((prog - scan[0]).total_seconds()) > TIMES_TOL:
+        raise SystemExit(f"ERROR: start of {name}: {scan[0]} in the --times file vs. {prog} in progress.csv")
+    if scan is not None:
+        return scan
+    return (prog, prog + runtime) if prog is not None else (None, None)
 
 
-def scan_run(d, inst, method, sleeps):
+def scan_run(d, inst, method, sleeps, recorded=None):
     rows, lost = [], 0.0
     run = read_csv(os.path.join(d, "run.csv"))[0]
-    start, end = run_interval(d, run)
+    start, end = run_interval(run, f"{inst}__{method}", recorded)
     runtime = fnum(run.get("runtime"))
     status = run.get("cpsat_status") or run.get("status") or ""
 
@@ -179,6 +205,7 @@ def main(argv):
         print(f"no runs/ folder in {folder}")
         return 1
     sleeps = sleep_intervals()
+    times = recorded_times(folder, opts["--times"] if isinstance(opts.get("--times"), str) else None)
     findings, summaries = [], []
     for name in sorted(os.listdir(runs_dir)):
         d = os.path.join(runs_dir, name)
@@ -191,7 +218,7 @@ def main(argv):
         if not os.path.isfile(os.path.join(d, "run.csv")):
             continue
         inst, method = name.split("__", 1)
-        rows, summ = scan_run(d, inst, method, sleeps)
+        rows, summ = scan_run(d, inst, method, sleeps, times.get((inst, method)))
         findings += rows
         summaries.append(summ)
     stamp = dt.datetime.now().strftime("%Y%m%dT%H%M%S")

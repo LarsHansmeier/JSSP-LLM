@@ -83,19 +83,18 @@ function stall_checks()
     for f in INPUTS
         scan = joinpath(sdir, f); target = joinpath(RES, f); tmp = nothing
         if f == "benchmark_large_cpsat_v1"
-            # no runs/ folder: temporary run folders; `started` there is UTC, so the start is derived from the
-            # raw meta file's mtime (local time), as stall_check.py does for every other CP-SAT run folder
+            # no runs/ folder: temporary run folders; `started` there is UTC, so it is dropped and the
+            # recorded local times are used, as for every other CP-SAT run folder
             tmp = mktempdir(); target = joinpath(tmp, f)
             for r in eachrow(CSV.read(joinpath(RES, f, "runs.csv"), DataFrame))
                 d = joinpath(target, "runs", "$(r.instance)__$(r.method)"); mkpath(d)
                 CSV.write(joinpath(d, "run.csv"), select(DataFrame(r), Not(:started)))
-                meta = joinpath(RES, f, "raw", "$(r.instance)_$(r.method)_meta.csv")
-                cp(meta, joinpath(d, "cpsat_meta.csv")); run(`touch -r $meta $(joinpath(d, "cpsat_meta.csv"))`)
                 touch(joinpath(d, "DONE"))
             end
+            cp(joinpath(RES, f, "progress.csv"), joinpath(target, "progress.csv"))
         end
         out = IOBuffer()
-        proc = run(pipeline(ignorestatus(`$PY $(joinpath(ROOT, "scripts", "stall_check.py")) $target --scan-dir=$scan`); stdout = out, stderr = out))
+        proc = run(pipeline(ignorestatus(`$PY $(joinpath(ROOT, "scripts", "stall_check.py")) $target --scan-dir=$scan --times=$(joinpath(ROOT, "results", "report_figures_v2", "stall_checks", f, "stall_runs.csv"))`); stdout = out, stderr = out))
         txt = String(take!(out)); tmp === nothing || rm(tmp; recursive = true)
         proc.exitcode in (0, 2) || die("stall check failed on $f:\n$txt")
         m = match(r"STALLED_RUNS=(.*)$", strip(txt))
