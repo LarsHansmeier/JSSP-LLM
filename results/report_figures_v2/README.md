@@ -17,8 +17,9 @@ julia --project=. scripts/make_report_figures_v2.jl        # ≈ 1 min, no solve
 **Final benchmark data:**
 - 12 instances (all 13 large ones except swv12) × seeds 42/43/44 = 36 runs per method.
 - Every run is read from its own `runs/<instance>__<method>/` folder, so only repaired runs are used.
-- **Stall check:** `scripts/stall_check.py` was run on all 10 inputs (scans in `stall_checks/`). None of the 245 runs is flagged.
+- **Stall check:** `scripts/stall_check.py` was run on all 10 inputs (scans in `stall_checks/`). None of the 273 runs is flagged (252 used in the figures plus 21 swv12 runs).
 - **Stall check, CP-SAT start times (fixed 2 Dec):** the check used to derive the start of CP-SAT runs from file timestamps, which the merge of 1 Dec reset, so a rerun checked the wrong time window. It now uses the times stored in `stall_checks/*/stall_runs.csv` (scanned before the merge), verified against the recorded starts in each folder's `progress.csv`; file timestamps are no longer used.
+- **Stall check, remaining limits:** (1) the archived v1 figure script (`scripts/archive/make_report_figures.jl`) does not pass recorded times for the 8 CP-SAT runs of `benchmark_large_cpsat_v1`; if rerun, they are listed with a "run start unknown" warning and not checked for system sleep. (2) `benchmark_large_seeds.jl --combined-13x3` uses the starts in `progress.csv`, so a rerun writes CP-SAT times up to about 1 s different from the stored scans in `results/benchmark_large_combined_13x3/stall_scans/`.
 - **Cross-check:** for all 252 runs, makespans, gaps, primal integrals (old references), ranks and median seeds match `combined_13x3` exactly.
 
 **Display:**

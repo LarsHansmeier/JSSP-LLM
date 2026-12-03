@@ -192,7 +192,7 @@ The controller state then cycles, for three reasons, all visible in the code:
 
 **Version 1: yes, the same formula as Policy A.**
 - `k = min(policyA_k(inst, n_free_y), length(operations(inst)))` (`src/structure_based.jl:474`), with `policyA_k` = max(1, ⌊n / (n_jobs − 1)⌋) clamped to [1, N] (`src/score_based.jl:36-38`, documented in `src/structure_based.jl:9-12`).
-- n is the loop's draw from 200:800, capped at ⌊0.75 · pairs⌋ (`src/matheuristic.jl:161-162`). That cap binds only on ft10 (cap 337).
+- n is the loop's draw from 200:800, capped at ⌊0.75 · pairs⌋ (`src/matheuristic.jl:161-162`). That cap binds on ft10 (337) and marginally on la21 (787).
 - Logged k ranges: ft10 22–37, la21 14–56, ta01 14–57, swv12 4–16. These match the formula for n in [200, min(800, cap)].
 - Version 1 releases **exactly k operations**: `policyB_select` passes `n_free_y = nothing` when `fill_budget = false` (line 477), and `_release_set` then returns `_fill_trim(build(k), k, …)` (lines 368-369).
 - The freed y are all pairs with at least one released operation (rule "any", lines 481-482), so free y ≤ n but usually fewer.
@@ -323,3 +323,36 @@ On the three small instances the curve is flat after 1–9 s, so PI ≈ final ga
 
 ### 10.5 Summary
 The two measures agree on the order within A and C and correlate at 0.88, so there is no fundamental difference. The only version choice that differs is B v2 vs. B v3, where the literal mean-rank rule prefers v3, but the lead comes from identical incumbent sequences with different timing and from la21 within run-to-run variation, so the data do not support a different choice. A v3 is not the best Policy A version under either measure, so that choice was not driven by gap versus primal integral.
+
+
+---
+
+## 11. Policy A in the development runs: release budget
+
+**Source.** The development runs logged only the median free y. The values below come from replays of the same runs (seed 42, same settings) for exactly the recorded number of iterations: `scripts/development/verification/policyA_budget/replay.jl` → `summary.csv`. Policy A v1 is not in the repository any more; its source was recovered from the session transcript (`score_based_v1.jl` there). n is the drawn target after the cap (75 % of all y; 337 on ft10, 787 on la21; no effect on ta01 and swv12).
+
+**Validity.** All 16 replays reproduce the recorded median free y, and 15 also the incumbent sequence and final makespan. † A v2 on swv12 diverged (final makespan 4047 instead of 4054; 11 sub-problems hit the 1 s wall-clock limit), so its shares are approximate.
+
+| Instance | Version | Iterations | Median free y | Median drawn n | Min. free y | Share free y < 200 | Share free y < n |
+|---|---|---|---|---|---|---|---|
+| ft10 | Random | 4794 | 337 | 337 | 200 | 0.0 % | 0.0 % |
+| ft10 | A v1 | 9145 | 235 | 337 | 139 | 12.2 % | 100.0 % |
+| ft10 | A v2 | 6041 | 254 | 337 | 150 | 9.1 % | 100.0 % |
+| ft10 | A v3 | 3462 | 337 | 337 | 198 | 0.1 % | 20.6 % |
+| la21 | Random | 1680 | 497 | 497 | 200 | 0.0 % | 0.0 % |
+| la21 | A v1 | 5715 | 430 | 501 | 182 | 3.3 % | 100.0 % |
+| la21 | A v2 | 4363 | 430 | 498 | 178 | 3.5 % | 100.0 % |
+| la21 | A v3 | 1429 | 498 | 499 | 197 | 0.8 % | 68.5 % |
+| ta01 | Random | 3464 | 501.5 | 501.5 | 200 | 0.0 % | 0.0 % |
+| ta01 | A v1 | 3703 | 444 | 499 | 179 | 2.4 % | 100.0 % |
+| ta01 | A v2 | 4205 | 449 | 497 | 183 | 2.0 % | 100.0 % |
+| ta01 | A v3 | 4119 | 493 | 496 | 190 | 0.3 % | 75.9 % |
+| swv12 | Random | 408 | 504 | 504 | 200 | 0.0 % | 0.0 % |
+| swv12 | A v1 | 589 | 474 | 493 | 193 | 8.7 % | 100.0 % |
+| swv12 | A v2 † | 415 | 436 | 475 | 193 | 8.9 % | 100.0 % |
+| swv12 | A v3 | 365 | 439 | 478 | 193 | 7.9 % | 97.0 % |
+
+- **Below the drawn n:** A v1 and A v2 freed fewer y than drawn in every replayed iteration. The cause is k = ⌊n / (n_jobs − 1)⌋ and pairs shared by released operations (§4).
+- **Below 200:** A v1 in 2.4–12.2 % and A v2 in 2.0–9.1 % of the iterations, all at low drawn n. A v3 also fell below 200: 0.1–0.8 % on ft10, la21 and ta01, but 7.9 % on swv12, because its fill skips operations that would exceed n and had no `y_floor` in the development runs. Random never did.
+
+**Conclusion.** "A v2 freed fewer y than the drawn budget" is correct (in every iteration); "A v2 violated the release range" is true only for 2–9 % of its iterations and does not separate it from A v3 on swv12 (8.9 % vs. 7.9 %).
