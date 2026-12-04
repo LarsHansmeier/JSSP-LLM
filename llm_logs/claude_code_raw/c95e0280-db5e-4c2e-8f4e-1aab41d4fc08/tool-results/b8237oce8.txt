@@ -1,0 +1,962 @@
+=== src/instance.jl
+# =============================================================================
+# instance.jl — Datenstruktur und Einlesen von JSSP-Instanzen
+# =============================================================================
+#
+# Interne Konvention (überall im Projekt):
+#   - Jobs, Machinen und Operationen sind 1-basiert (Julia-Standard).
+#   - Operation (j, k) = k-te Operation von Job j.
+#   - machine[j, k]  = Maschine, auf der Operation (j, k) läuft
+#   - ptime[j, k]    = Bearbeitungszeit von Operation (j, k)
+#
+# Unterstützte Dateiformate:
+#
+# 1) "standard" (OR-Library / Fisher-Thompson, z. B. ft06, la01):
+#        n m
+#        m_1 p_1  m_2 p_2  ...  m_m p_m      <- eine Zeile pro Job
+#    Maschinen sind in der Datei 0-basiert und werden beim Einlesen +1 gezählt.
+#    Kommentarzeilen mit '#' sind erlaubt.
+#
+# 2) "taillard" (Taillard-Instanzen ta01 ...):
+#        n m
+#        n Zeilen mit Bearbeitungszeiten
+#        n Zeilen mit Maschinen (1-basiert)
+#    Zeilen, die nicht nur aus Zahlen bestehen (z. B. "Times", "Machines"),
+#    werden ignoriert.
+#
+# Passt euer Datensatz in keines der Formate: einfach eine weitere
+# read_xxx-Funktion schreiben, die eine JSSPInstance zurückgibt.
+# =============================================================================
+
+"""
+    JSSPInstance
+
+Eine JSSP-Instanz mit `n` Jobs und `m` Maschinen. Jeder Job hat genau `m`
+Operationen (klassisches JSSP: jeder Job besucht jede Maschine genau einmal).
+"""
+struct JSSPInstance
+    name::String
+    n::Int                 # Anzahl Jobs
+    m::Int                 # Anzahl Maschinen
+    machine::Matrix{Int}   # n × m, Maschine der k-ten Operation von Job j
+    ptime::Matrix{Int}     # n × m, Bearbeitungszeit der k-ten Operation von Job j
+end
+
+"Anzahl Operationen von Job j (hier immer m)."
+n_ops(inst::JSSPInstance, j::Int) = inst.m
+
+"Alle Operationen als Vektor von (Job, Position)-Tupeln."
+operations(inst::JSSPInstance) = [(j, k) for j in 1:inst.n for k in 1:n_ops(inst, j)]
+
+"Alle Operationen, die auf Maschine `i` laufen."
+ops_on_machine(inst::JSSPInstance, i::Int) =
+    [(j, k) for j in 1:inst.n for k in 1:n_ops(inst, j) if inst.machine[j, k] == i]
+
+"Summe aller Bearbeitungszeiten — triviale obere Schranke, nützlich als Big-M."
+total_processing_time(inst::JSSPInstance) = sum(inst.ptime)
+
+"""
+Einfache untere Schranke für den Makespan:
+max(längster Job, am stärksten belastete Maschine).
+"""
+function trivial_lower_bound(inst::JSSPInstance)
+    job_lb = maximum(sum(inst.ptime[j, :]) for j in 1:inst.n)
+    mach_lb = maximum(sum(inst.ptime[j, k] for (j, k) in ops_on_machine(inst, i); init = 0)
+                      for i in 1:inst.m)
+    return max(job_lb, mach_lb)
+end
+
+# --- Einlesen -----------------------------------------------------------------
+
+# Liest die Datei und gibt nur Zeilen zurück, die ausschließlich Zahlen enthalten.
+function _numeric_lines(path::AbstractString)
+    lines = Vector{Vector{Int}}()
+    for raw in eachline(path)
+        line = strip(split(raw, '#')[1])        # Kommentare entfernen
+        isempty(line) && continue
+        tokens = split(line)
+        all(t -> tryparse(Int, t) !== nothing, tokens) || continue
+        push!(lines, parse.(Int, tokens))
+    end
+    return lines
+end
+
+"Liest eine Instanz im Standardformat (Paare 'Maschine Zeit', Maschinen 0-basiert)."
+function read_standard(path::AbstractString; name = splitext(basename(path))[1])
+    lines = _numeric_lines(path)
+    n, m = lines[1][1], lines[1][2]
+    length(lines) >= n + 1 || error("$path: erwartet $n Jobzeilen, gefunden $(length(lines) - 1)")
+    machine = zeros(Int, n, m)
+    ptime = zeros(Int, n, m)
+    for j in 1:n
+        row = lines[1 + j]
+        length(row) == 2m || error("$path: Job $j hat $(length(row)) Einträge, erwartet $(2m)")
+        for k in 1:m
+            machine[j, k] = row[2k - 1] + 1     # 0-basiert -> 1-basiert
+            ptime[j, k] = row[2k]
+        end
+    end
+    inst = JSSPInstance(name, n, m, machine, ptime)
+    validate_instance(inst)
+    return inst
+end
+
+"Liest eine Instanz im Taillard-Format (erst Zeitenmatrix, dann Maschinenmatrix, 1-basiert)."
+function read_taillard(path::AbstractString; name = splitext(basename(path))[1])
+    lines = _numeric_lines(path)
+    n, m = lines[1][1], lines[1][2]      # weitere Header-Zahlen (Seeds, Schranken) werden ignoriert
+    length(lines) >= 1 + 2n || error("$path: zu wenige Zeilen für Taillard-Format")
+    ptime = permutedims(hcat(lines[2:1+n]...))
+    machine = permutedims(hcat(lines[2+n:1+2n]...))
+    size(ptime) == (n, m) && size(machine) == (n, m) ||
+        error("$path: Matrixgrößen passen nicht zu n=$n, m=$m")
+    inst = JSSPInstance(name, n, m, Matrix{Int}(machine), Matrix{Int}(ptime))
+    validate_instance(inst)
+    return inst
+end
+
+"""
+    read_instance(path; format = :standard)
+
+Liest eine JSSP-Instanz. `format` ist `:standard` oder `:taillard`.
+"""
+function read_instance(path::AbstractString; format::Symbol = :standard)
+    format == :standard && return read_standard(path)
+    format == :taillard && return read_taillard(path)
+    error("Unbekanntes Format: $format")
+end
+
+"Plausibilitätsprüfung der eingelesenen Daten."
+function validate_instance(inst::JSSPInstance)
+    all(inst.ptime .>= 0) || error("$(inst.name): Bearbeitungszeiten müssen ≥ 0 sein")   # orb07 enthält eine 0
+    all(1 .<= inst.machine .<= inst.m) || error("$(inst.name): Maschinenindex außerhalb 1:$(inst.m)")
+    for j in 1:inst.n
+        sort(inst.machine[j, :]) == collect(1:inst.m) ||
+            @warn "$(inst.name): Job $j besucht nicht jede Maschine genau einmal"
+    end
+    return true
+end
+
+function Base.show(io::IO, inst::JSSPInstance)
+    print(io, "JSSPInstance($(inst.name): $(inst.n) Jobs × $(inst.m) Maschinen)")
+end
+
+"Gibt die Instanz lesbar aus (Maschinen 1-basiert)."
+function print_instance(inst::JSSPInstance)
+    println(inst)
+    for j in 1:inst.n
+        ops = join(["M$(inst.machine[j, k])($(inst.ptime[j, k]))" for k in 1:inst.m], " → ")
+        println("  Job $j: ", ops)
+    end
+end
+=== src/jsplib.jl
+# =============================================================================
+# jsplib.jl — Zugriff auf die JSPLIB-Benchmarkinstanzen
+# =============================================================================
+#
+# Quelle: https://github.com/tamy0612/JSPLIB (162 Instanzen: abz, ft, la, orb,
+# swv, ta, yn). Die Dateien liegen in data/instances/jsplib/ und sind alle im
+# "standard"-Format (Maschinen 0-basiert, '#'-Kommentare) -> read_standard.
+#
+# metadata.csv (aus instances.json erzeugt) enthält je Instanz:
+#   name, jobs, machines, optimum, lower, upper
+# `optimum` ist leer, wenn das Optimum unbekannt ist; dann gelten die
+# Schranken lower/upper (beste bekannte Lösung = upper). Bei bekanntem
+# Optimum gilt lower == upper == optimum. Für ta71–ta80 liefert JSPLIB
+# keine Werte (alle drei Felder `nothing`).
+#
+# Beispiel:
+#   inst = load_jsplib("ft10")
+#   info = jsplib_info("ft10")          # (name, jobs, machines, optimum, lower, upper)
+#   names = list_jsplib(; max_jobs = 10, max_machines = 10)
+# =============================================================================
+
+const JSPLIB_DIR = normpath(joinpath(@__DIR__, "..", "data", "instances", "jsplib"))
+
+"Metadaten einer JSPLIB-Instanz. `optimum === nothing`, falls unbekannt."
+const JSPLIBInfo = NamedTuple{(:name, :jobs, :machines, :optimum, :lower, :upper),
+                              Tuple{String, Int, Int, Union{Nothing,Int},
+                                    Union{Nothing,Int}, Union{Nothing,Int}}}
+
+const _JSPLIB_META = Ref{Union{Nothing, Vector{JSPLIBInfo}}}(nothing)
+
+_parse_opt(s) = isempty(s) ? nothing : parse(Int, s)
+
+function _jsplib_meta()
+    if _JSPLIB_META[] === nothing
+        rows = JSPLIBInfo[]
+        for (lineno, line) in enumerate(eachline(joinpath(JSPLIB_DIR, "metadata.csv")))
+            lineno == 1 && continue                     # Header
+            isempty(strip(line)) && continue
+            f = split(line, ',')
+            push!(rows, (name = String(f[1]), jobs = parse(Int, f[2]),
+                         machines = parse(Int, f[3]), optimum = _parse_opt(f[4]),
+                         lower = _parse_opt(f[5]), upper = _parse_opt(f[6])))
+        end
+        _JSPLIB_META[] = rows
+    end
+    return _JSPLIB_META[]
+end
+
+"""
+    list_jsplib(; prefix = "", max_jobs = typemax(Int), max_machines = typemax(Int),
+                  only_known_optimum = false) -> Vector{String}
+
+Namen der JSPLIB-Instanzen, optional gefiltert, z. B.
+`list_jsplib(prefix = "la", max_jobs = 15)`.
+"""
+function list_jsplib(; prefix::AbstractString = "", max_jobs::Int = typemax(Int),
+                       max_machines::Int = typemax(Int), only_known_optimum::Bool = false)
+    [r.name for r in _jsplib_meta()
+     if startswith(r.name, prefix) && r.jobs <= max_jobs && r.machines <= max_machines &&
+        (!only_known_optimum || r.optimum !== nothing)]
+end
+
+"Metadaten (Größe, Optimum bzw. Schranken) einer JSPLIB-Instanz."
+function jsplib_info(name::AbstractString)
+    idx = findfirst(r -> r.name == name, _jsplib_meta())
+    idx === nothing && error("Unbekannte JSPLIB-Instanz \"$name\"")
+    return _jsplib_meta()[idx]
+end
+
+"""
+    load_jsplib(name) -> JSSPInstance
+
+Lädt eine JSPLIB-Instanz per Name (z. B. "ft06", "la01", "ta01").
+"""
+function load_jsplib(name::AbstractString)
+    path = joinpath(JSPLIB_DIR, name)
+    isfile(path) || error("JSPLIB-Datei nicht gefunden: $path")
+    inst = read_standard(path; name = name)
+    info = jsplib_info(name)
+    (inst.n, inst.m) == (info.jobs, info.machines) ||
+        error("$name: Größe $(inst.n)×$(inst.m) passt nicht zu Metadaten $(info.jobs)×$(info.machines)")
+    return inst
+end
+=== src/schedule.jl
+# =============================================================================
+# schedule.jl — Darstellung einer Lösung (Schedule)
+# =============================================================================
+#
+# Eine Lösung wird über die Startzeiten S[j, k] jeder Operation beschrieben.
+# Daraus lassen sich ableiten:
+#   - der Makespan
+#   - die Reihenfolge der Operationen auf jeder Maschine
+#     (das sind genau die Entscheidungen, die Fix-and-Optimize später fixiert/freigibt)
+# =============================================================================
+
+"""
+    Schedule
+
+Startzeiten aller Operationen: `start[j, k]` = Startzeit der k-ten Operation von Job j.
+"""
+struct Schedule
+    start::Matrix{Int}
+end
+
+completion(inst::JSSPInstance, s::Schedule, j::Int, k::Int) = s.start[j, k] + inst.ptime[j, k]
+
+"Makespan = spätester Fertigstellungszeitpunkt aller Operationen."
+makespan(inst::JSSPInstance, s::Schedule) =
+    maximum(completion(inst, s, j, k) for (j, k) in operations(inst))
+
+"""
+    machine_sequences(inst, s) -> Vector{Vector{Tuple{Int,Int}}}
+
+Für jede Maschine die Operationen sortiert nach Startzeit.
+`seq[i]` ist die Bearbeitungsreihenfolge auf Maschine i.
+"""
+function machine_sequences(inst::JSSPInstance, s::Schedule)
+    return [sort(ops_on_machine(inst, i); by = op -> s.start[op...]) for i in 1:inst.m]
+end
+
+"""
+    schedule_from_sequences(inst, seqs) -> Schedule
+
+Baut aus festen Maschinenreihenfolgen den frühestmöglichen (semi-aktiven) Schedule:
+Jede Operation startet, sobald ihr Job-Vorgänger UND ihr Maschinen-Vorgänger fertig sind.
+Wirft einen Fehler, wenn die Reihenfolgen zyklisch (also unzulässig) sind.
+
+Nützlich, um nach dem Fixieren von Reihenfolgen die Startzeiten zu berechnen.
+"""
+function schedule_from_sequences(inst::JSSPInstance, seqs::Vector{Vector{Tuple{Int,Int}}})
+    start = fill(-1, inst.n, inst.m)
+    pos = zeros(Int, inst.m)          # nächster Index je Maschinenreihenfolge
+    next_op = ones(Int, inst.n)       # nächste einzuplanende Operation je Job
+    scheduled = 0
+    total = length(operations(inst))
+    while scheduled < total
+        progress = false
+        for i in 1:inst.m
+            pos[i] < length(seqs[i]) || continue
+            j, k = seqs[i][pos[i] + 1]
+            next_op[j] == k || continue               # Job-Vorgänger noch nicht eingeplant
+            job_ready = k == 1 ? 0 : start[j, k-1] + inst.ptime[j, k-1]
+            mach_ready = pos[i] == 0 ? 0 : begin
+                (pj, pk) = seqs[i][pos[i]]
+                start[pj, pk] + inst.ptime[pj, pk]
+            end
+            start[j, k] = max(job_ready, mach_ready)
+            pos[i] += 1
+            next_op[j] += 1
+            scheduled += 1
+            progress = true
+        end
+        progress || error("Maschinenreihenfolgen sind zyklisch – kein zulässiger Schedule möglich")
+    end
+    return Schedule(start)
+end
+
+"Kompakte Textausgabe der Maschinenbelegung."
+function print_schedule(inst::JSSPInstance, s::Schedule)
+    println("Makespan: ", makespan(inst, s))
+    for (i, seq) in enumerate(machine_sequences(inst, s))
+        items = join(["J$(j)[$(s.start[j,k])–$(completion(inst, s, j, k))]" for (j, k) in seq], "  ")
+        println("  M$i: ", items)
+    end
+end
+=== src/checker.jl
+# =============================================================================
+# checker.jl — Unabhängiger Feasibility-Checker
+# =============================================================================
+#
+# "The solver is not the validator": Dieser Code nutzt NICHTS aus dem
+# Optimierungsmodell. Er prüft eine Lösung nur anhand der Instanzdaten.
+#
+# Geprüft wird:
+#   1. Alle Startzeiten sind gesetzt und ≥ 0
+#   2. Reihenfolge innerhalb jedes Jobs wird eingehalten
+#   3. Keine zwei Operationen überlappen sich auf derselben Maschine
+#   4. (optional) Der behauptete Makespan stimmt mit dem nachgerechneten überein
+#
+# Bedingung "ein Job ist nie auf zwei Maschinen gleichzeitig" folgt aus 2.
+# =============================================================================
+
+"""
+    check_schedule(inst, s; claimed_makespan = nothing, verbose = true) -> (ok, errors)
+
+Prüft die Zulässigkeit eines Schedules. Gibt `ok::Bool` und eine Liste von
+Fehlermeldungen zurück.
+"""
+function check_schedule(inst::JSSPInstance, s::Schedule;
+                        claimed_makespan::Union{Nothing,Real} = nothing,
+                        verbose::Bool = true)
+    errors = String[]
+
+    # 0. Dimensionen
+    if size(s.start) != (inst.n, inst.m)
+        push!(errors, "Startzeit-Matrix hat Größe $(size(s.start)), erwartet $((inst.n, inst.m))")
+        return false, errors
+    end
+
+    # 1. Startzeiten gesetzt und nicht negativ
+    for (j, k) in operations(inst)
+        s.start[j, k] >= 0 || push!(errors, "Operation ($j,$k): Startzeit $(s.start[j,k]) < 0")
+    end
+
+    # 2. Job-Reihenfolge
+    for j in 1:inst.n, k in 2:n_ops(inst, j)
+        prev_end = s.start[j, k-1] + inst.ptime[j, k-1]
+        if s.start[j, k] < prev_end
+            push!(errors, "Job $j: Operation $k startet bei $(s.start[j,k]), " *
+                          "Vorgänger endet erst bei $prev_end")
+        end
+    end
+
+    # 3. Maschinenkonflikte: nach Startzeit sortieren, Nachbarn vergleichen
+    for i in 1:inst.m
+        ops = sort(ops_on_machine(inst, i); by = op -> s.start[op...])
+        for t in 2:length(ops)
+            (j1, k1), (j2, k2) = ops[t-1], ops[t]
+            end1 = s.start[j1, k1] + inst.ptime[j1, k1]
+            if s.start[j2, k2] < end1
+                push!(errors, "Maschine $i: Job $j1 (bis $end1) überlappt mit " *
+                              "Job $j2 (ab $(s.start[j2,k2]))")
+            end
+        end
+    end
+
+    # 4. Makespan nachrechnen
+    if claimed_makespan !== nothing && isempty(errors)
+        actual = makespan(inst, s)
+        if abs(actual - claimed_makespan) > 1e-6
+            push!(errors, "Behaupteter Makespan $claimed_makespan ≠ nachgerechnet $actual")
+        end
+    end
+
+    ok = isempty(errors)
+    if verbose
+        if ok
+            println("✓ Schedule zulässig (Makespan = $(makespan(inst, s)))")
+        else
+            println("✗ Schedule UNZULÄSSIG – $(length(errors)) Fehler:")
+            foreach(e -> println("   - ", e), first(errors, 20))
+            length(errors) > 20 && println("   ... und $(length(errors) - 20) weitere")
+        end
+    end
+    return ok, errors
+end
+=== src/initial.jl
+# =============================================================================
+# initial.jl — Startlösung per Prioritätsregel (Giffler-Thompson-artig)
+# =============================================================================
+#
+# Alle Matheuristik-Varianten sollen mit DERSELBEN Startlösung beginnen.
+# Diese Funktion liefert deterministisch einen zulässigen Schedule.
+#
+# Idee (Listenplanung): Solange noch Operationen offen sind, betrachte für jeden
+# Job seine nächste Operation, berechne ihren frühestmöglichen Start und plane
+# die Operation ein, die am frühesten beginnen kann. Gleichstand wird über die
+# Prioritätsregel aufgelöst:
+#   :spt  – kürzeste Bearbeitungszeit zuerst
+#   :mwkr – meiste verbleibende Arbeit im Job zuerst (oft besser)
+# =============================================================================
+
+"""
+    initial_schedule(inst; rule = :mwkr) -> Schedule
+
+Erzeugt eine deterministische, zulässige Startlösung.
+"""
+function initial_schedule(inst::JSSPInstance; rule::Symbol = :mwkr)
+    start = fill(-1, inst.n, inst.m)
+    next_op = ones(Int, inst.n)        # nächste Operation je Job
+    job_ready = zeros(Int, inst.n)     # Job frei ab
+    mach_ready = zeros(Int, inst.m)    # Maschine frei ab
+    remaining = [sum(inst.ptime[j, :]) for j in 1:inst.n]
+
+    for _ in 1:length(operations(inst))
+        best = nothing
+        best_key = nothing
+        for j in 1:inst.n
+            k = next_op[j]
+            k <= n_ops(inst, j) || continue
+            i = inst.machine[j, k]
+            est = max(job_ready[j], mach_ready[i])
+            prio = rule == :spt  ? inst.ptime[j, k] :
+                   rule == :mwkr ? -remaining[j] :
+                   error("Unbekannte Regel $rule")
+            key = (est, prio, j)          # j als letzter Tiebreaker -> deterministisch
+            if best_key === nothing || key < best_key
+                best, best_key = (j, k), key
+            end
+        end
+        j, k = best
+        i = inst.machine[j, k]
+        start[j, k] = best_key[1]
+        job_ready[j] = mach_ready[i] = start[j, k] + inst.ptime[j, k]
+        remaining[j] -= inst.ptime[j, k]
+        next_op[j] += 1
+    end
+    return Schedule(start)
+end
+=== src/bounds.jl
+# =============================================================================
+# bounds.jl — Untere Schranken für den Makespan (ohne Solver)
+# =============================================================================
+#
+# Ein-Maschinen-Relaxierung: Für jede Maschine i wird nur deren Kapazität
+# beachtet. Jede Operation (j,k) auf i bekommt
+#   Head r = Summe der Bearbeitungszeiten ihrer Job-Vorgänger  (frühester Start)
+#   Tail q = Summe der Bearbeitungszeiten ihrer Job-Nachfolger (Restarbeit danach)
+# Das Problem 1 | r_j, pmtn | max(C_j + q_j) löst der präemptive Jackson-Schedule
+# (immer die verfügbare Operation mit größtem Tail bearbeiten) exakt. Sein Wert ist
+# eine gültige untere Schranke für den Makespan des JSSP; das Maximum über alle
+# Maschinen ist mindestens so stark wie trivial_lower_bound.
+# =============================================================================
+
+"Präemptiver Jackson-Schedule: optimaler Wert von 1 | r_j, pmtn | max(C_j + q_j)."
+function jackson_preemptive(r::Vector{Int}, p::Vector{Int}, q::Vector{Int})
+    n = length(p)
+    rem = copy(p)
+    t, obj = 0, 0
+    while any(>(0), rem)
+        avail = [j for j in 1:n if r[j] <= t && rem[j] > 0]
+        if isempty(avail)                          # Leerlauf bis zur nächsten Freigabe
+            t = minimum(r[j] for j in 1:n if rem[j] > 0)
+            continue
+        end
+        j = avail[argmax(q[avail])]
+        future = [r[l] for l in 1:n if r[l] > t && rem[l] > 0]
+        run = isempty(future) ? rem[j] : min(rem[j], minimum(future) - t)
+        t += run
+        rem[j] -= run
+        rem[j] == 0 && (obj = max(obj, t + q[j]))
+    end
+    return obj
+end
+
+"Ein-Maschinen-Schranke: Maximum des präemptiven Jackson-Schedules über alle Maschinen."
+function one_machine_lower_bound(inst::JSSPInstance)
+    best = 0
+    for i in 1:inst.m
+        ops = ops_on_machine(inst, i)
+        isempty(ops) && continue
+        r = [sum(inst.ptime[j, 1:k-1]; init = 0) for (j, k) in ops]
+        q = [sum(inst.ptime[j, k+1:end]; init = 0) for (j, k) in ops]
+        p = [inst.ptime[j, k] for (j, k) in ops]
+        best = max(best, jackson_preemptive(r, p, q))
+    end
+    return best
+end
+
+"Beste verfügbare kombinatorische untere Schranke (trivial & Ein-Maschinen-Relaxierung)."
+lower_bound(inst::JSSPInstance) = max(trivial_lower_bound(inst), one_machine_lower_bound(inst))
+=== src/model.jl
+# =============================================================================
+# model.jl — Exaktes MIP-Modell (Manne, disjunktiv mit Big-M)
+# =============================================================================
+#
+# Schritt 1 des Assignments.
+#
+# Variablen
+#   S[j,k] ≥ 0          Startzeit von Operation (j,k)
+#   y[a,b] ∈ {0,1}      für jedes Paar a=(j1,k1), b=(j2,k2) auf derselben Maschine:
+#                       1 ⇔ a vor b
+#   Cmax ≥ 0            Makespan
+#
+# Zielfunktion
+#   min Cmax
+#
+# Nebenbedingungen
+#   (1) Job-Reihenfolge:   S[j,k] ≥ S[j,k-1] + p[j,k-1]
+#   (2) Disjunktiv:        S[b] ≥ S[a] + p[a] - M*(1 - y[a,b])
+#                          S[a] ≥ S[b] + p[b] - M*y[a,b]
+#   (3) Makespan:          Cmax ≥ S[j,m] + p[j,m]   für jeden Job j
+#
+# Tipp: M = total_processing_time(inst)
+# Tipp: Für Fix-and-Optimize das Modell EINMAL bauen und y später per
+#       fix(y[...], wert; force = true) / unfix(y[...]) steuern.
+# =============================================================================
+
+using JuMP
+using Gurobi
+
+# Ein Gurobi-Environment für alle Modelle (vermeidet wiederholte Lizenzmeldungen)
+const GRB_ENV = Ref{Gurobi.Env}()
+function gurobi_env()
+    isassigned(GRB_ENV) || (GRB_ENV[] = Gurobi.Env())
+    return GRB_ENV[]
+end
+
+"Alle ungeordneten Paare von Operationen, die auf derselben Maschine laufen."
+function machine_pairs(inst::JSSPInstance)
+    pairs = Tuple{Tuple{Int,Int},Tuple{Int,Int}}[]
+    for i in 1:inst.m
+        ops = ops_on_machine(inst, i)
+        for x in 1:length(ops), z in x+1:length(ops)
+            push!(pairs, (ops[x], ops[z]))
+        end
+    end
+    return pairs
+end
+
+"""
+    build_model(inst; time_limit = 60.0, threads = 4, silent = false, warm_start = nothing)
+
+Baut das JSSP-MIP und gibt das JuMP-Modell zurück. Zugriff auf die Variablen:
+`model[:S][(j,k)]`, `model[:y][(a,b)]` (für `(a,b)` aus `machine_pairs(inst)`),
+`model[:Cmax]`.
+
+`warm_start` (optional, ein `Schedule`) wird als MIP-Start an Gurobi übergeben.
+"""
+function build_model(inst::JSSPInstance; time_limit = 60.0, threads = 4, silent = false,
+                     warm_start::Union{Nothing,Schedule} = nothing)
+    model = Model(() -> Gurobi.Optimizer(gurobi_env()))
+    silent && set_silent(model)              # zuerst, sonst meldet Gurobi "Set parameter ..."
+    set_attribute(model, "TimeLimit", time_limit)
+    set_attribute(model, "Threads", threads)
+
+    ops = operations(inst)
+    pairs = machine_pairs(inst)
+    M = total_processing_time(inst)
+    p = inst.ptime
+
+    # Variablen
+    @variable(model, 0 <= S[ops] <= M)       # S[(j,k)]; obere Schranke M ist stets gültig
+    @variable(model, y[pairs], Bin)          # y[(a,b)] = 1  ⇔  a vor b
+    @variable(model, 0 <= Cmax <= M)
+
+    # Zielfunktion
+    @objective(model, Min, Cmax)
+
+    # (1) Job-Reihenfolge
+    @constraint(model, job_prec[j in 1:inst.n, k in 2:inst.m],
+                S[(j, k)] >= S[(j, k-1)] + p[j, k-1])
+
+    # (2) Disjunktive Maschinenbedingungen
+    @constraint(model, a_before_b[(a, b) in pairs],
+                S[b] >= S[a] + p[a...] - M * (1 - y[(a, b)]))
+    @constraint(model, b_before_a[(a, b) in pairs],
+                S[a] >= S[b] + p[b...] - M * y[(a, b)])
+
+    # (3) Makespan: letzte Operation jedes Jobs
+    @constraint(model, makespan_def[j in 1:inst.n],
+                Cmax >= S[(j, inst.m)] + p[j, inst.m])
+
+    warm_start === nothing || set_warm_start!(model, inst, warm_start)
+    return model
+end
+
+"""
+    precedes(inst, s, a, b) -> Bool
+
+Liegt Operation `a` im Schedule `s` vor `b` (auf derselben Maschine)? Das ist der
+Wert von `y[(a,b)]`, der zu `s` gehört. Gleichstand beim Start (nur bei Dauer 0
+möglich): `a` zuerst, wenn `a` dann auch vor dem Start von `b` endet.
+"""
+precedes(inst::JSSPInstance, s::Schedule, a, b) =
+    (s.start[a...], s.start[a...] + inst.ptime[a...]) <=
+    (s.start[b...], s.start[b...] + inst.ptime[b...])
+
+"""
+    set_warm_start!(model, inst, s::Schedule)
+
+Setzt S, y und Cmax als MIP-Startlösung (z. B. die Lösung aus `initial_schedule`).
+"""
+function set_warm_start!(model::Model, inst::JSSPInstance, s::Schedule)
+    S, y, Cmax = model[:S], model[:y], model[:Cmax]
+    for (j, k) in operations(inst)
+        set_start_value(S[(j, k)], s.start[j, k])
+    end
+    for (a, b) in machine_pairs(inst)
+        set_start_value(y[(a, b)], precedes(inst, s, a, b) ? 1.0 : 0.0)
+    end
+    set_start_value(Cmax, makespan(inst, s))
+    return model
+end
+
+"""
+    schedule_from_model(model, inst) -> Schedule
+
+Liest die Startzeiten aus der aktuellen Lösung. Die Daten sind ganzzahlig, daher
+werden kleine numerische Abweichungen (z. B. 4.9999999) gerundet. Ob das Ergebnis
+zulässig ist, prüft anschließend unabhängig `check_schedule`.
+"""
+function schedule_from_model(model::Model, inst::JSSPInstance)
+    S = model[:S]
+    start = [round(Int, value(S[(j, k)])) for j in 1:inst.n, k in 1:inst.m]
+    return Schedule(start)
+end
+
+# --- Anytime-Performance -------------------------------------------------------
+#
+# Während des Lösens wird per Gurobi-Callback protokolliert, wann sich Incumbent
+# (beste gefundene Lösung) oder Bound (untere Schranke) ändern. Ergebnis ist ein
+# Vektor von Punkten (time, incumbent, bound) – Grundlage für Anytime-Plots.
+# Werte wie bei solve_model: Incumbent gerundet, Bound aufgerundet (Makespan ist
+# ganzzahlig); `missing`, solange noch kein Wert existiert.
+
+const TracePoint = NamedTuple{(:time, :incumbent, :bound),
+                              Tuple{Float64, Union{Missing,Int}, Union{Missing,Int}}}
+
+_clean_inc(x) = (isfinite(x) && abs(x) < 1e90) ? round(Int, x) : missing
+_clean_bnd(x) = (isfinite(x) && abs(x) < 1e90) ? ceil(Int, x - 1e-6) : missing
+
+function _push_trace!(trace::Vector{TracePoint}, t, inc, bnd)
+    if isempty(trace) || !isequal(trace[end].incumbent, inc) || !isequal(trace[end].bound, bnd)
+        push!(trace, (time = Float64(t), incumbent = inc, bound = bnd))
+    end
+end
+
+"Registriert den Callback, der Incumbent/Bound über die Zeit in `trace` schreibt."
+function attach_trace_callback!(model::Model, trace::Vector{TracePoint})
+    function cb(cb_data, cb_where::Cint)
+        cb_where == GRB_CB_MIP || cb_where == GRB_CB_MIPSOL || return
+        t, bst, bnd = Ref{Cdouble}(), Ref{Cdouble}(), Ref{Cdouble}()
+        GRBcbget(cb_data, cb_where, GRB_CB_RUNTIME, t)
+        if cb_where == GRB_CB_MIP
+            GRBcbget(cb_data, cb_where, GRB_CB_MIP_OBJBST, bst)
+            GRBcbget(cb_data, cb_where, GRB_CB_MIP_OBJBND, bnd)
+        else    # neue Lösung gefunden: deren Wert ist evtl. besser als OBJBST
+            sol = Ref{Cdouble}()
+            GRBcbget(cb_data, cb_where, GRB_CB_MIPSOL_OBJ, sol)
+            GRBcbget(cb_data, cb_where, GRB_CB_MIPSOL_OBJBST, bst)
+            GRBcbget(cb_data, cb_where, GRB_CB_MIPSOL_OBJBND, bnd)
+            bst[] = min(bst[], sol[])
+        end
+        _push_trace!(trace, t[], _clean_inc(bst[]), _clean_bnd(bnd[]))
+        return
+    end
+    MOI.set(model, Gurobi.CallbackFunction(), cb)
+    return model
+end
+
+"""
+    solve_model(inst; kwargs...) -> NamedTuple
+
+Löst das Modell und liefert die geforderten Kennzahlen:
+`status, incumbent, bound, gap, runtime, schedule, model`.
+`incumbent` und `bound` sind ganzzahlig (Makespan ist ganzzahlig);
+`gap = (incumbent - bound) / incumbent`. `bound` ist `missing`, falls keine endliche Schranke vorliegt;
+`trace` ist der Anytime-Verlauf: Vektor von `(time, incumbent, bound)`,
+ein Eintrag pro Änderung, plus ein Endpunkt bei `runtime`.
+`incumbent`/`gap` sind `missing` und `schedule` ist `nothing`, wenn keine Lösung
+gefunden wurde. Schlüsselwörter werden an `build_model` durchgereicht
+(z. B. `time_limit`, `silent`, `warm_start`).
+
+`wall_start` (optional, ein `time()`-Wert): gemeinsamer Nullpunkt für Vergleiche
+mit anderen Methoden. Dann zählen `trace`-Zeiten und `runtime` als Wanduhrzeit ab
+`wall_start` (inkl. Modellaufbau), und das Gurobi-Zeitlimit wird um die bereits
+verbrauchte Zeit gekürzt, sodass `time_limit` insgesamt gilt. `build_time` ist die
+Zeit von `wall_start` (bzw. Funktionsbeginn) bis zum Start von Gurobi.
+"""
+function solve_model(inst::JSSPInstance; time_limit = 60.0,
+                     wall_start::Union{Nothing,Float64} = nothing, kwargs...)
+    t0 = something(wall_start, time())
+    model = build_model(inst; time_limit = time_limit, kwargs...)
+    build_time = time() - t0
+    wall_start === nothing ||
+        set_attribute(model, "TimeLimit", max(0.0, time_limit - build_time))
+    trace = TracePoint[]
+    attach_trace_callback!(model, trace)
+    optimize!(model)
+
+    # Alle Daten sind ganzzahlig -> Makespan ganzzahlig. Daher Incumbent runden
+    # (entfernt Rauschen wie 54.99999999) und die Schranke aufrunden (bleibt gültig).
+    found = has_values(model)
+    incumbent = found ? round(Int, objective_value(model)) : missing
+    raw_bound = objective_bound(model)
+    bound = isfinite(raw_bound) ? ceil(Int, raw_bound - 1e-6) : missing
+    gap = (found && bound !== missing) ?
+          (incumbent == 0 ? 0.0 : (incumbent - bound) / incumbent) : missing
+
+    # Endpunkt: Endwerte zum Endzeitpunkt (Callback sieht den letzten Stand evtl. nicht)
+    runtime = solve_time(model)
+    push!(trace, (time = runtime, incumbent = incumbent, bound = bound))
+    if wall_start !== nothing          # auf gemeinsamen Nullpunkt verschieben
+        trace = [(time = tp.time + build_time, incumbent = tp.incumbent, bound = tp.bound)
+                 for tp in trace]
+        runtime += build_time
+    end
+
+    return (
+        status    = termination_status(model),
+        incumbent = incumbent,
+        bound     = bound,
+        gap       = gap,
+        runtime   = runtime,
+        build_time = build_time,
+        trace     = trace,
+        schedule  = found ? schedule_from_model(model, inst) : nothing,
+        model     = model,
+    )
+end
+=== scripts/run_example.jl
+# Ausführen:   julia --project=. scripts/run_example.jl
+# (oder in VS Code: Datei öffnen, "Julia: Execute File" — auch mehrfach hintereinander)
+
+# Projektumgebung aktivieren, falls nicht schon geschehen (sonst fehlt z. B. JuMP).
+import Pkg
+const _ROOT = normpath(joinpath(@__DIR__, ".."))
+Base.active_project() == joinpath(_ROOT, "Project.toml") || Pkg.activate(_ROOT; io = devnull)
+
+# Eigenes Modul: Bei erneutem Ausführen in derselben REPL wird es komplett ersetzt
+# (sonst wären die JSSPLab-Exporte in Main mehrdeutig -> UndefVarError).
+# Variablen danach in der REPL z. B. über JSSPLabExample.inst erreichbar.
+module JSSPLabExample
+
+include(joinpath(@__DIR__, "..", "src", "JSSPLab.jl"))
+using .JSSPLab
+
+datadir = joinpath(@__DIR__, "..", "data", "instances")
+
+for file in ["example3x3.txt", "ft06.txt"]
+    println("\n" * "="^60)
+    inst = read_instance(joinpath(datadir, file); format = :standard)
+    print_instance(inst)
+    println("Triviale untere Schranke: ", trivial_lower_bound(inst))
+
+    s = initial_schedule(inst)
+    print_schedule(inst, s)
+    check_schedule(inst, s)
+
+    # Gegenprobe: Reihenfolgen extrahieren und Schedule daraus neu aufbauen
+    s2 = schedule_from_sequences(inst, machine_sequences(inst, s))
+    println("Neu aufgebaut aus Reihenfolgen: Makespan ", makespan(inst, s2))
+end
+
+# Exaktes MIP (Gurobi) für ft06, mit der Startlösung als Warmstart
+println("\n" * "="^60)
+inst = read_instance(joinpath(datadir, "ft06.txt"))
+res = solve_model(inst; time_limit = 30, silent = true, warm_start = initial_schedule(inst))
+println(res.status, "  Incumbent=", res.incumbent, "  Bound=", res.bound,
+        "  Gap=", res.gap, "  Zeit=", round(res.runtime, digits = 2), "s")
+check_schedule(inst, res.schedule; claimed_makespan = res.incumbent)
+
+end # module JSSPLabExample
+=== scripts/setup.jl
+# Einmalig ausführen (im Projektordner):   julia scripts/setup.jl
+# Legt Project.toml/Manifest.toml an und installiert alle Pakete.
+
+import Pkg
+Pkg.activate(joinpath(@__DIR__, ".."))
+Pkg.add(["JuMP", "Gurobi", "CSV", "DataFrames", "Plots"])
+Pkg.instantiate()
+
+println("\nTeste Gurobi-Lizenz ...")
+using Gurobi
+env = Gurobi.Env()
+println("✓ Gurobi läuft. Setup abgeschlossen.")
+=== test/runtests.jl
+# Ausführen:   julia --project=. test/runtests.jl
+# (oder in VS Code: Datei öffnen, "Julia: Execute File" — auch mehrfach hintereinander)
+
+# Projektumgebung aktivieren, falls nicht schon geschehen (sonst fehlt z. B. JuMP).
+import Pkg
+const _ROOT = normpath(joinpath(@__DIR__, ".."))
+Base.active_project() == joinpath(_ROOT, "Project.toml") || Pkg.activate(_ROOT; io = devnull)
+
+# Eigenes Modul: Bei erneutem Ausführen in derselben REPL wird es komplett ersetzt.
+# Ohne das würde JSSPLab in Main neu definiert und alle Exporte (read_instance, ...)
+# wären mehrdeutig -> UndefVarError.
+module JSSPLabTests
+
+using Test
+include(joinpath(@__DIR__, "..", "src", "JSSPLab.jl"))
+using .JSSPLab
+
+datadir = joinpath(@__DIR__, "..", "data", "instances")
+
+@testset "JSSPLab" begin
+    @testset "Einlesen" begin
+        inst = read_instance(joinpath(datadir, "example3x3.txt"))
+        @test inst.n == 3 && inst.m == 3
+        @test inst.machine[1, :] == [3, 1, 2]     # Job 1: M3 → M1 → M2
+        @test inst.ptime[1, :] == [2, 1, 2]
+
+        ft06 = read_instance(joinpath(datadir, "ft06.txt"))
+        @test ft06.n == 6 && ft06.m == 6
+        @test trivial_lower_bound(ft06) <= 55      # Optimum von ft06 ist 55
+    end
+
+    @testset "Startlösung & Checker" begin
+        for f in ["example3x3.txt", "ft06.txt"]
+            inst = read_instance(joinpath(datadir, f))
+            s = initial_schedule(inst)
+            ok, _ = check_schedule(inst, s; verbose = false)
+            @test ok
+            @test makespan(inst, s) >= trivial_lower_bound(inst)
+        end
+    end
+
+    @testset "Checker erkennt Fehler" begin
+        inst = read_instance(joinpath(datadir, "example3x3.txt"))
+        s = initial_schedule(inst)
+        bad = Schedule(copy(s.start))
+        bad.start[1, 2] = 0                         # verletzt Job-Reihenfolge
+        ok, errs = check_schedule(inst, bad; verbose = false)
+        @test !ok && !isempty(errs)
+
+        ok2, _ = check_schedule(inst, s; claimed_makespan = makespan(inst, s) - 1, verbose = false)
+        @test !ok2                                   # falscher Makespan wird erkannt
+    end
+
+    @testset "JSPLIB" begin
+        names = list_jsplib()
+        @test length(names) == 162
+        for name in names                            # alle Dateien einlesbar & konsistent
+            inst = load_jsplib(name)
+            info = jsplib_info(name)
+            @test (inst.n, inst.m) == (info.jobs, info.machines)
+            info.upper === nothing || @test trivial_lower_bound(inst) <= info.upper   # ta71–80: keine Werte
+        end
+        @test jsplib_info("ft06").optimum == 55
+        @test load_jsplib("ft06").ptime == read_instance(joinpath(datadir, "ft06.txt")).ptime
+        @test jsplib_info("abz8").optimum === nothing && jsplib_info("abz8").lower == 645
+        for name in list_jsplib(max_jobs = 10, max_machines = 10)
+            inst = load_jsplib(name)
+            @test check_schedule(inst, initial_schedule(inst); verbose = false)[1]
+        end
+    end
+
+    @testset "MIP-Modell (Gurobi)" begin
+        for (inst, opt) in [(read_instance(joinpath(datadir, "ft06.txt")), 55),
+                            (load_jsplib("la01"), 666)]
+            for ws in (nothing, initial_schedule(inst))
+                res = solve_model(inst; time_limit = 60, silent = true, warm_start = ws)
+                @test res.incumbent == opt && res.bound == opt
+                @test check_schedule(inst, res.schedule; claimed_makespan = res.incumbent,
+                                     verbose = false)[1]
+            end
+        end
+    end
+
+    @testset "Random Fix-and-Optimize" begin
+        inst = read_instance(joinpath(datadir, "ft06.txt"))
+        start_ms = makespan(inst, initial_schedule(inst))
+
+        # :any und :both liefern zulässige Lösungen ≤ Startlösung
+        for rule in (:any, :both)
+            res = random_fao(inst; time_limit = 3, seed = 1, free_rule = rule)
+            @test check_schedule(inst, res.schedule; claimed_makespan = res.incumbent,
+                                 verbose = false)[1]
+            @test res.incumbent <= start_ms
+            @test res.trace[1].incumbent == start_ms          # Startzeile = Startlösung
+            @test issorted([tp.time for tp in res.trace])
+            @test !isempty(res.iterations)
+        end
+
+        # Statische Schranke, Gap, Status
+        res = random_fao(inst; time_limit = 3, seed = 1)
+        @test res.bound == lower_bound(inst) == 52             # Ein-Maschinen-Schranke
+        @test res.gap ≈ (res.incumbent - 52) / res.incumbent
+        @test res.status == (res.incumbent == 52 ? "OPTIMAL" : "TIME_LIMIT")
+
+        # accept_equal: keine Scheinverbesserungen im Anytime-Verlauf
+        ft10 = load_jsplib("ft10")
+        r = random_fao(ft10; time_limit = 5, seed = 1, accept_equal = true)
+        incs = [tp.incumbent for tp in r.trace]
+        @test all(diff(incs[1:end-1]) .< 0)                    # nur echte Verbesserungen ...
+        @test incs[end] == incs[end-1]                         # ... plus Endzeile
+        @test count(it -> it.improved, r.iterations) == length(r.trace) - 2
+        @test all(it -> !it.improved || it.accepted, r.iterations)
+        @test count(it -> it.accepted, r.iterations) >= count(it -> it.improved, r.iterations)
+
+        # Reproduzierbarkeit: gleicher Seed -> gleiche k und Freigaben (erste 10 Iterationen)
+        function recorded_run(seed)
+            log = Tuple{Int,Vector{Tuple{Int,Int}}}[]
+            sel = (inst, cur, hist, rng, k) -> begin
+                ops = random_release(inst, cur, hist, rng, k)
+                length(log) < 10 && push!(log, (k, sort(ops)))
+                ops
+            end
+            res = random_fao(ft10; time_limit = 2, seed = seed, select_release = sel)
+            return log, [it.k for it in res.iterations[1:10]]
+        end
+        log1, k1 = recorded_run(7)
+        log2, k2 = recorded_run(7)
+        log3, _ = recorded_run(8)
+        @test length(log1) == 10 && log1 == log2 && k1 == k2
+        @test log1 != log3                                     # anderer Seed, andere Freigaben
+
+        # Zeitlimit hart: swv12 (50×10) mit 10 s endet nach ≤ 11 s Wanduhrzeit
+        swv12 = load_jsplib("swv12")
+        t = time()
+        r = random_fao(swv12; time_limit = 10, seed = 1)
+        @test time() - t <= 11
+        @test check_schedule(swv12, r.schedule; claimed_makespan = r.incumbent, verbose = false)[1]
+
+        # Schranke = Optimum (la01): FaO beweist Optimalität und bricht früh ab
+        la01 = load_jsplib("la01")
+        r2 = random_fao(la01; time_limit = 30, seed = 1)
+        @test r2.incumbent >= 666
+        r2.incumbent == 666 && @test r2.status == "OPTIMAL" && r2.runtime < 30
+    end
+
+    @testset "Untere Schranken" begin
+        for name in list_jsplib(only_known_optimum = true)    # Gültigkeit: LB ≤ Optimum
+            inst = load_jsplib(name)
+            @test trivial_lower_bound(inst) <= lower_bound(inst) <= jsplib_info(name).optimum
+        end
+    end
+
+    @testset "Schedule aus Reihenfolgen" begin
+        inst = read_instance(joinpath(datadir, "ft06.txt"))
+        s = initial_schedule(inst)
+        s2 = schedule_from_sequences(inst, machine_sequences(inst, s))
+        @test check_schedule(inst, s2; verbose = false)[1]
+        @test makespan(inst, s2) <= makespan(inst, s)
+    end
+end
+
+end # module JSSPLabTests
