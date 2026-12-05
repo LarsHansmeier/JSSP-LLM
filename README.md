@@ -123,11 +123,3 @@ It reads the final benchmark folders, `calibration_v1`/`calibration_v2` and the 
 
 - **Development:** `src/development/` (Policy D), `scripts/development/` (development benchmark `benchmark_window.jl`, tuning, anytime experiments) and `results/development/` (one folder per developed policy version, e.g. `benchmark_policyB_v2`).
 - **Archive:** `scripts/archive/` and `results/archive/` hold superseded evaluations and figures, smoke tests and the state of the last benchmark queue.
-
-## Repository restructuring (Dec 2026)
-
-Commit 9e5a674 moved all result folders into `results/old:specific/`. After that, the benchmark drivers could no longer find their inputs: they look up `results/benchmark_large_*` directly, so for example `benchmark_large_seeds.jl --dry-run` failed with "no file at results/benchmark_large_v1/reference_values.csv".
-
-The restructuring on branch `refactor/repo-structure` moved the final folders back to `results/` (development and superseded ones into `results/development/` and `results/archive/`). This makes those inputs reachable again.
-
-Nothing else changed functionally. The tests, a deterministic smoke run and the CSV checksums of the figure script were verified before and after (outputs in `scripts/development/verification/baseline/`). The moves are recorded in the git history (merge commit `2e9002f`).
