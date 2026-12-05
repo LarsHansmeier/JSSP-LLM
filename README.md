@@ -8,20 +8,17 @@ Job shop scheduling with a JuMP/Gurobi MIP model and a fix-and-optimize matheuri
 |---|---|
 | `src/` | final solution: model, fix-and-optimize loop, policies A/B/C, checker, instance loader (module `JSSPLab`) |
 | `src/development/` | Policy D (hybrid), developed but not part of the final solution |
-| `scripts/` | final experiments: benchmark drivers, CP-SAT, calibration, report figures, stall check, setup |
+| `scripts/` | final experiments: benchmark drivers, CP-SAT, calibration, report figures (`make_report_figures_v2.jl` with the shared style `report_style.jl`), stall check, setup |
 | `scripts/queues/` | shell chains that ran the final benchmark unattended |
 | `scripts/development/` | development benchmark (60 s; ft10, la21, ta01, swv12), tuning, early anytime experiments, example |
-| `scripts/development/verification/` | smoke run and baseline outputs of the repository restructuring (`REFACTOR_PLAN.md`) |
+| `scripts/development/verification/` | checks: smoke run and before/after outputs of the repository restructuring, replay of the Policy A release budget (`policyA_budget/`) |
 | `scripts/archive/` | superseded scripts (report figures v1) |
 | `results/` | final results: `benchmark_large_*` (3 instance groups × seeds 42/43/44), CP-SAT seed 42 of group v1, three-seed evaluation, calibration, report figures |
 | `results/development/` | development benchmarks of all policy versions and early experiments |
 | `results/archive/` | superseded evaluations (`*_combined*`), smoke tests, queue state, report figures v1 |
 | `data/instances/` | JSPLIB instances and metadata (`jsplib/`), `ft06.txt`, `example3x3.txt` |
 | `test/` | test suite (`runtests.jl`) |
-| `report/archive/` | an outdated report version (zip) |
-| `docs/` | the initial README of the assignment |
-| `prompts/` | documentation of the LLM use |
-| `logs/` | empty |
+| `llm_logs/` | documentation of the LLM use: chat protocols (`chats/`), Claude Code session summaries (`claude_code/`) and raw session transcripts (`claude_code_raw/`) |
 
 ## Where the final solution lives
 
@@ -125,7 +122,7 @@ It reads the final benchmark folders, `calibration_v1`/`calibration_v2` and the 
 ## Development and archived material
 
 - **Development:** `src/development/` (Policy D), `scripts/development/` (development benchmark `benchmark_window.jl`, tuning, anytime experiments) and `results/development/` (one folder per developed policy version, e.g. `benchmark_policyB_v2`).
-- **Archive:** `scripts/archive/` and `results/archive/` hold superseded evaluations and figures, smoke tests and the state of the last benchmark queue. `report/archive/` holds an outdated report version, and `docs/README_initial.md` the initial README.
+- **Archive:** `scripts/archive/` and `results/archive/` hold superseded evaluations and figures, smoke tests and the state of the last benchmark queue.
 
 ## Repository restructuring (Dec 2026)
 
@@ -133,4 +130,4 @@ Commit 9e5a674 moved all result folders into `results/old:specific/`. After that
 
 The restructuring on branch `refactor/repo-structure` moved the final folders back to `results/` (development and superseded ones into `results/development/` and `results/archive/`). This makes those inputs reachable again.
 
-Nothing else changed functionally. The tests, a deterministic smoke run and the CSV checksums of the figure script were verified before and after. `REFACTOR_PLAN.md` lists the plan, the verification and every moved file (old → new).
+Nothing else changed functionally. The tests, a deterministic smoke run and the CSV checksums of the figure script were verified before and after (outputs in `scripts/development/verification/baseline/`). The moves are recorded in the git history (merge commit `2e9002f`).
