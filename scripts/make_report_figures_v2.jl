@@ -40,27 +40,7 @@ const SIZE = Dict("ta21" => "20×20", "yn1" => "20×20", "ta31" => "30×15", "ta
                   "ta51" => "50×15", "ta61" => "50×20", "ta62" => "50×20", "swv11" => "50×10", "swv13" => "50×10",
                   "ta71" => "100×20", "ta72" => "100×20")
 
-const OUR5 = ["gurobi", "random", "PolicyA_ScoreBased_fill", "PolicyB_StructureBased_v2", "PolicyC_Dynamic_v3"]
-const CPSAT = ["CPSAT_1w", "CPSAT_8w"]
-const ALL7 = vcat(OUR5, CPSAT)
-const FAO4 = OUR5[2:5]
-const POL3 = OUR5[3:5]
-const CMP5 = ["random", "PolicyB_StructureBased_v2", "PolicyC_Dynamic_v3", "CPSAT_1w", "CPSAT_8w"]
-const NAME = Dict("gurobi" => "Full model", "random" => "Random", "PolicyA_ScoreBased_fill" => "Policy A",
-                  "PolicyB_StructureBased_v2" => "Policy B", "PolicyC_Dynamic_v3" => "Policy C",
-                  "CPSAT_1w" => "CP-SAT 1 worker", "CPSAT_8w" => "CP-SAT 8 workers")
-const COLOR = Dict("gurobi" => colorant"#8C8C8C", "random" => colorant"#000000",
-                   "PolicyA_ScoreBased_fill" => colorant"#E69F00", "PolicyB_StructureBased_v2" => colorant"#0072B2",
-                   "PolicyC_Dynamic_v3" => colorant"#009E73", "CPSAT_1w" => colorant"#7B3294", "CPSAT_8w" => colorant"#8B1A1A")
-const LS = Dict("gurobi" => :dot, "random" => :dash, "PolicyA_ScoreBased_fill" => :dashdotdot,
-                "PolicyB_StructureBased_v2" => :solid, "PolicyC_Dynamic_v3" => :dashdot,
-                "CPSAT_1w" => :dot, "CPSAT_8w" => :dashdotdot)
-const LW = Dict(m => (m in ("PolicyB_StructureBased_v2", "PolicyC_Dynamic_v3") ? 1.8 : 1.5) for m in ALL7)
-# neighbourhood types coloured by meaning (no method colour reused)
-const TYPE_KIND = Dict("BB" => "block", "CB" => "block", "TW" => "window", "M" => "machine", "MA" => "machine",
-                       "J" => "job", "fallback" => "fallback")
-const KIND_COLOR = Dict("block" => colorant"#88CCEE", "window" => colorant"#DDCC77", "machine" => colorant"#CC6677",
-                        "job" => colorant"#332288", "fallback" => colorant"#DDDDDD")
+include(joinpath(@__DIR__, "report_style.jl")); using .ReportStyle   # colours, line styles, method order, fonts, axis labels
 const TYPES = Dict("PolicyB_StructureBased_v2" => ["BB", "M", "J", "TW"], "PolicyC_Dynamic_v3" => ["CB", "TW", "MA"])
 
 const BENCH = Dict("v1" => ["ta41", "ta61", "swv12", "ta71"], "v2" => ["swv11", "ta31", "ta51", "ta72"],
@@ -256,13 +236,6 @@ function crosscheck(rows, med)
 end
 
 # --- plotting helpers ---------------------------------------------------------------------------------------
-const W = 591; const HALF = 295               # 15 cm / 7.5 cm at 100 px/in (PNG); PDF written at 0.72 scale (pt)
-cm(x) = round(Int, x / 2.54 * 100)
-const BASE = (fontfamily = "Helvetica", guidefontsize = 9, tickfontsize = 9, legendfontsize = 9, titlefontsize = 9,
-              framestyle = :axes, grid = true, gridalpha = 0.18, gridlinewidth = 0.5, gridstyle = :solid,
-              foreground_color_legend = nothing, background_color_legend = nothing, titlelocation = :left)
-const XT_TIME = ([1, 10, 100, 1000], ["1", "10", "100", "1000"])
-const PCT_TICKS = (0:0.2:1, ["0", "20", "40", "60", "80", "100"])
 const WRITTEN = String[]
 
 function save(p, base, data::DataFrame)
@@ -408,7 +381,7 @@ function anytime_panel!(p, S, methods, banded)
     return p
 end
 anytime_axes(; kw...) = plot(; BASE..., xscale = :log10, xlims = (1, T), ylims = (0, 1), legend = false, xticks = XT_TIME,
-                              yticks = PCT_TICKS, xlabel = "time (s, log scale)", ylabel = "gap closed (%)", kw...)
+                              yticks = PCT_TICKS, xlabel = LAB_TIME, ylabel = LAB_GAP_CLOSED, kw...)
 function anytime_data(S, methods)
     d = DataFrame(time = TGRID)
     for m in methods
@@ -470,7 +443,7 @@ function F2_variants(S)
         plot!(r, TGRID, lo; color = COLOR[m], lw = 0.5, alpha = 0.7, label = "")
         plot!(r, TGRID, hi; color = COLOR[m], lw = 0.5, alpha = 0.7, label = "")
         for o in OUR5
-            o == m || plot!(r, TGRID, S[o][2]; color = colorant"#BDBDBD", lw = 0.6, label = "")
+            o == m || plot!(r, TGRID, S[o][2]; color = OTHER_MEDIAN_GREY, lw = 0.6, label = "")
         end
         plot!(r, TGRID, md; color = COLOR[m], ls = LS[m], lw = LW[m], label = "")
         push!(panels, r)
@@ -478,7 +451,7 @@ function F2_variants(S)
     key = plot(; BASE..., framestyle = :none, grid = false, legend = :left, xlims = (0, 1), ylims = (0, 1))
     plot!(key, [NaN], [NaN]; color = :black, lw = 1.6, label = " median")
     plot!(key, Shape([NaN], [NaN]); fillcolor = :grey40, fillalpha = 0.15, linecolor = :grey40, lw = 0.5, label = " 25-75 % band")
-    plot!(key, [NaN], [NaN]; color = colorant"#BDBDBD", lw = 0.6, label = " other medians")
+    plot!(key, [NaN], [NaN]; color = OTHER_MEDIAN_GREY, lw = 0.6, label = " other medians")
     fig = plot(panels..., key; layout = (2, 3), size = (W, round(Int, 300 / 0.72)), left_margin = 2mm, bottom_margin = 1mm)
     save(fig, "F2_anytime_bands_panels", anytime_data(S, OUR5))
 end
@@ -486,7 +459,7 @@ end
 function F3(rows)
     st(g, m) = 100 .* runs_of(rows, g, m).gap
     for (base, ms) in (("F3_gap_by_group", OUR5), ("F3b_gap_by_group_policies", FAO4))
-        p, d = groupbars(st, ms; ylabel = "final primal gap (%)", annotate = true, left_margin = 2mm)
+        p, d = groupbars(st, ms; ylabel = LAB_GAP, annotate = base != "F3_gap_by_group", left_margin = 2mm)
         save(with_legend(p, legend_panel(ms; kind = :bar), 1; frac = 0.1), base, d)
     end
 end
@@ -497,11 +470,11 @@ function anytime_examples(rows, traces, med, methods, base)
         ref = rget(rows, i, 42, "random", :reference)
         g(s, m) = let (t, z) = traces[(i, s, m)]; [100 * (evalstep(t, z, x) - ref) / ref for x in TGRID] end
         q = plot(; BASE..., xscale = :log10, xlims = (1, T), legend = false, title = "$i ($(SIZE[i]))", xticks = XT_TIME,
-                 xlabel = "time (s, log scale)", ylabel = "primal gap (%)")
+                 xlabel = LAB_TIME, ylabel = LAB_GAP)
         ymax = 0.0
         for m in methods
             G = reduce(hcat, [g(s, m) for s in SEEDS]); lo = vec(minimum(G; dims = 2)); hi = vec(maximum(G; dims = 2))
-            plot!(q, TGRID, lo; fillrange = hi, fillalpha = 0.13, fillcolor = COLOR[m], lw = 0, label = "")
+            plot!(q, TGRID, lo; fillrange = hi, fillalpha = 0.13, fillcolor = COLOR[m], lw = 0, linealpha = 0, label = "")
             ymax = max(ymax, maximum(hi))
             ms = mget(med, i, m, :median_seed)
             append!(data, DataFrame(instance = i, method = NAME[m], median_seed = ms, time = TGRID, gap_median_run = g(ms, m),
@@ -651,7 +624,7 @@ function F8(rows, S)
     p = anytime_panel!(anytime_axes(; size = (W, cm(7.5)), left_margin = 2mm), S, CMP5, CMP5)
     save(with_legend(p, legend_panel(CMP5; ncol = 3), 1; frac = 0.15), "F8a_cpsat_anytime", anytime_data(S, CMP5))
     st(g, m) = 100 .* runs_of(rows, g, m).gap
-    q, d = groupbars(st, CMP5; ylabel = "final primal gap (%)", annotate = true, left_margin = 2mm)
+    q, d = groupbars(st, CMP5; ylabel = LAB_GAP, left_margin = 2mm)
     save(with_legend(q, legend_panel(CMP5; kind = :bar, ncol = 3), 1; frac = 0.15), "F8b_cpsat_by_group", d)
     summ = DataFrame()
     for g in vcat(GNAMES, ["All"])
@@ -860,17 +833,18 @@ function F9()
     CSV.write(joinpath(OUT, "F9_policyB_types_dev_tabu.csv"), lost)
     panels = Any[]
     for (pi, lab) in enumerate(("Policy B v2", "Policy B v3"))
-        p = plot(; BASE..., yflip = true, xlims = (0, 1), ylims = (0.45, 4.45), yticks = (1:4, pi == 1 ? DEV_INST : fill("", 4)),
+        p = plot(; BASE..., yflip = true, xlims = (0, 1), ylims = (0.4, 4.6), yticks = (1:4, pi == 1 ? DEV_INST : fill("", 4)),
                  xticks = PCT_TICKS, xlabel = "share of iterations (%)", legend = false, grid = false, title = lab)
         for (j, i) in enumerate(DEV_INST)
-            bbs = only(data[(data.policy .== lab) .& (data.instance .== i) .& (data.type .== "BB"), :share])
-            annotate!(p, 0.005, j - 0.24, text(@sprintf("BB %.1f %%", 100bbs), 7, "Helvetica", :left, :bottom))
             x0 = 0.0
             for r in eachrow(data[(data.policy .== lab) .& (data.instance .== i), :])
                 r.share > 0 || continue
-                rect!(p, x0, x0 + r.share, j - 0.2, j + 0.32, KIND_COLOR[TYPE_KIND[r.type]]; linecolor = :white, lw = 0.8)
-                r.share >= 0.07 && annotate!(p, x0 + r.share / 2, j, text(@sprintf("%.0f", 100r.share), 8, "Helvetica",
-                                                                       r.type == "J" ? :white : :black))
+                rect!(p, x0, x0 + r.share, j - 0.34, j + 0.34, KIND_COLOR[TYPE_KIND[r.type]]; linecolor = :white, lw = 0.8)
+                # integer share inside the segment if it fits: plot width ≈ 225 px (PNG at 100 px/in),
+                # 8 pt digit ≈ 6.2 px, plus 4 px clearance
+                txt = @sprintf("%.0f", 100r.share)
+                r.share * 225 >= 6.2 * length(txt) + 4 && annotate!(p, x0 + r.share / 2, j,
+                    text(txt, 8, "Helvetica", r.type == "J" ? :white : :black))
                 x0 += r.share
             end
         end
@@ -889,8 +863,6 @@ end
 const CAL_INST = ["ta21", "ta41", "ta51", "ta61", "swv12", "ta71"]   # all calibration instances (incl. swv12)
 const CAL_T = [0.5, 1.0, 2.0, 5.0, 7.5, 10.0, 15.0]
 const T_CAP = 15.0
-const CAL_COLOR = Dict("ta21" => colorant"#332288", "ta41" => colorant"#88CCEE", "ta51" => colorant"#44AA99",
-                       "ta61" => colorant"#DDCC77", "swv12" => colorant"#AA4499", "ta71" => colorant"#CC6677")
 cal_dirs() = filter(p -> isfile(joinpath(p[2], "samples.csv")),
                     [42 => joinpath(RES, "calibration_v1"), 43 => joinpath(CAL2, "seed43"), 44 => joinpath(CAL2, "seed44")])
 
@@ -944,9 +916,11 @@ function calibration()
     p = plot(; BASE..., size = (W, cm(8)), xscale = :log10, yscale = :log10, xticks = xt, xlims = (200, 10000), ylims = (0.005, 25),
              yticks = ([0.01, 0.1, 1, 7.5, 15], ["0.01", "0.1", "1", "7.5", "15"]), xlabel = "free y (log scale)",
              ylabel = "median time to optimality (s)", legend = :outerright, left_margin = 2mm)
-    hline!(p, [7.5]; color = :black, ls = :dash, lw = 0.8, label = "7.5 s sub-problem limit")
+    hline!(p, [7.5]; color = :black, ls = :dash, lw = 0.8, label = "7.5 s subproblem limit")
     hline!(p, [T_CAP]; color = :grey50, ls = :dot, lw = 0.8, label = "15 s cap (censored)")
-    vline!(p, [250, 4000]; color = :black, ls = :dashdot, lw = 0.8, label = "benchmark range 250-4000")
+    rlab, rfont = range_label("benchmark range ", 250, 4000)
+    vline!(p, [250, 4000]; color = :black, ls = :dashdot, lw = 0.8, label = rlab)
+    plot!(p; legendfontfamily = rfont)
     for i in CAL_INST
         d = tt[tt.instance .== i, :]; isempty(d) && continue
         lo = clamp.(d.median_t_opt_min, 0.005, T_CAP); hi = clamp.(d.median_t_opt_max, 0.005, T_CAP); md = clamp.(d.median_t_opt_median, 0.005, T_CAP)
@@ -955,8 +929,7 @@ function calibration()
     end
     save(p, "C1_calibration_time_to_opt", tt[:, [:instance, :level, :n_seeds, :median_t_opt_median, :median_t_opt_min, :median_t_opt_max]])
     # C2 / C3: one panel per instance, one line per T; T = 7.5 s dashed with the seed band
-    tgrey = Dict(0.5 => colorant"#DADADA", 1.0 => colorant"#BDBDBD", 2.0 => colorant"#969696", 5.0 => colorant"#737373",
-                 10.0 => colorant"#525252", 15.0 => colorant"#252525")
+    tgrey = CAL_T_GREY
     for (col, base, ylab) in ((:p_imp, "C2_calibration_p_improve", "share improving (%)"),
                               (:rate, "C3_calibration_rate", "makespan reduction per s"))
         panels = Any[]
@@ -971,8 +944,8 @@ function calibration()
                 d = agg[(agg.instance .== i) .& (agg.T .== Tl), :]; isempty(d) && continue
                 if Tl == 7.5
                     length(seeds) > 1 && plot!(q, d.level, d[!, Symbol("$(col)_min")]; fillrange = d[!, Symbol("$(col)_max")],
-                                               fillalpha = 0.25, fillcolor = colorant"#CC6677", lw = 0, label = "")
-                    plot!(q, d.level, d[!, Symbol("$(col)_median")]; color = colorant"#CC6677", ls = :dash, lw = 2, label = "")
+                                               fillalpha = 0.25, fillcolor = CAL_HIGHLIGHT, lw = 0, label = "")
+                    plot!(q, d.level, d[!, Symbol("$(col)_median")]; color = CAL_HIGHLIGHT, ls = :dash, lw = 2, label = "")
                 else
                     plot!(q, d.level, d[!, Symbol("$(col)_median")]; color = tgrey[Tl], lw = 1, label = "")
                 end
@@ -983,7 +956,7 @@ function calibration()
         for Tl in (0.5, 1.0, 2.0, 5.0, 10.0, 15.0)
             plot!(lg, [NaN], [NaN]; color = tgrey[Tl], lw = 1, label = "T = $(Tl) s")
         end
-        plot!(lg, [NaN], [NaN]; color = colorant"#CC6677", ls = :dash, lw = 2, label = "T = 7.5 s" * (length(seeds) > 1 ? " (band: seeds)" : ""))
+        plot!(lg, [NaN], [NaN]; color = CAL_HIGHLIGHT, ls = :dash, lw = 2, label = "T = 7.5 s" * (length(seeds) > 1 ? " (band: seeds)" : ""))
         plot!(lg, [NaN], [NaN]; color = :black, ls = :dashdot, lw = 0.7, label = "250 / 4000 free y")
         fig = plot(panels..., lg, plot(; framestyle = :none, grid = false); layout = (2, 4), size = (W, cm(10)), left_margin = 1mm, bottom_margin = 1mm)
         save(fig, base, agg[:, vcat([:instance, :level, :T, :n_seeds], [Symbol("$(col)_$s") for s in ("median", "min", "max")])])
